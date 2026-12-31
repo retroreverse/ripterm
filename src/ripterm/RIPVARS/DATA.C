@@ -1,0 +1,68 @@
+/* RIP variables and host commands. */
+
+char VarBuf[25];
+char VarBuf2[20];
+char VarBuf3[13];
+int PushWindowValue;
+char PushWindowBuf[54];
+int PushWindowValue2;
+int PushWindowValue3;
+int VarValue;
+char ExpandVarBuf[256];
+int VarValue2 = 0;
+int VarValue3 = 0;
+char AssignFieldData[5] = "$OFF$";
+unsigned char VarFlag5 = 0;
+char VarTxtPleaseEnter[19] = "Please enter: \"%s\"";
+char VarTxtQuery[2] = "?";
+char VarTxtPleaseEnterValue[22] = "Please enter a value!";
+char VarTxtErrorWritingTempFi[27] = "Error writing to temp file";
+char SaveWindowData[35] = "Error writing to temp file.  Count=";
+char DateFmtd[3] = "%d";
+char VarTxtErrorReadingWindow[36] = "Error reading Window from temp-file";
+char VarTxtUnableDetermineCli[31] = "Unable to determine clip sizes";
+char VarTxtRipclipBrd[12] = "RIPCLIP.BRD";
+char VarTxtCannotSaveClipBoar[23] = "Cannot save Clip Board";
+char VarTxtErrorWritingClipBo[25] = "Error writing Clip Board";
+char VarTxtErrorRestoringClip[27] = "Error restoring clip board";
+char VarFmtCannotLoadFontD[21] = "Cannot load Font #%d";
+char VarTxtCannotLoadDefaultS[32] = "Cannot load Default System Font";
+char VarTxtEnterData[23] = "Enter data for \"%s\"...";
+char VarTxtNone[7] = "<NONE>";
+int ExpandVarTable[3] = {
+    27941,9519,12132};
+char DateFmty[3] = "%y";
+int ExpandVarTable2[3] = {
+    18469,9530,14925};
+char DateFmtS[3] = "%S";
+char VarTxtRipscrip015410[15] = "RIPSCRIP015410";
+char DateFmts2[3] = "%s";
+char VarTxtYes[4] = "YES";
+char VarTxtNo[3] = "NO";
+char VarFmt02D[5] = "%02d";
+char VarFmt04D[5] = "%04d";
+int ExpandVarTable3[2] = {
+    25381,25381};
+char DateFmtc[3] = "%c";
+char VarFmt02D02DCCC[17] = "%02d:%02d:%c%c%c";
+char VarFmt04D04DCCC[17] = "%04d:%04d:%c%c%c";
+char DateFmtA[3] = "%A";
+char VarFmt02D02D[10] = "%02d:%02d";
+char VarFmt04D04D[10] = "%04d:%04d";
+char DateFmta2[3] = "%a";
+char DateFmtB[3] = "%B";
+char DateFmtH[3] = "%H";
+char DateFmtI[3] = "%I";
+char DateFmtj[3] = "%j";
+char DateFmtm[3] = "%m";
+char DateFmtM2[3] = "%M";
+char DateFmtp[3] = "%p";
+char DateFmtU[3] = "%U";
+char DateFmtw[3] = "%w";
+char DateFmtW2[3] = "%W";
+char DateFmtY2[3] = "%Y";
+char DateFmtZ[3] = "%Z";
+char VarTxtNone2[5] = "NONE";
+char VarTxtRiptermSav[12] = "RIPTERM.SAV";
+char VarFmtRiptermCSav[14] = "RIPTERM%c.SAV";
+char VarFmtS[6] = "$%s$";

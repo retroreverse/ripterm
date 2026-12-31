@@ -1,0 +1,55 @@
+term	meaning	symbols
+Entry	The command line selects startup files before display and port setup.	main ParseArgs InitTerminal Terminal Quit
+RIP stream	The terminal separates command input from characters sent to the text display.	RipInput RipBuffer RipLength TermChar
+Command syntax	Each of the 62 slots points to an opcode followed by its argument grammar.	RipSyntax FindOpcode ParseRip RipArgs RipText RipCommand
+Quoted bars	A quoted vertical bar travels through the parser as a marker so it cannot end a command.	UnquoteBars RipCommand
+Base 36	Uppercase letters extend the digits used in compact numeric fields.	IsDigit36 Digit36 ReadBase36
+RIP pen	Line style, write mode, fill and text settings are reapplied after temporary drawing.	InitPen ApplyPen PenColor LineMask FillPattern CharSize
+Viewport	The graphics clip rectangle and text cell bounds are independent.	ViewLeft ViewTop ViewRight ViewBottom TextLeft TextTop TextCols TextRows
+Text cells	The selected face determines pixel width and height.	CellWidth CellHeight FontNumber FontWidths FontHeights ScreenX ScreenY
+Planar display	Moving rows and plotting glyphs use separate EGA routines.	CopyPlanes MovePlanes BackPlanes PutGlyph MaskGlyph
+Palette	The attribute controller is accessed through the display adapter status port.	FindCrt CrtStatus RipPalette SavedPalette LoadPalette WriteAttr
+PCX	The startup picture is decoded by row and plane.	ReadPcx DecodePcx PcxRow InitScanLines PlotRow
+ANSI	Escape state and character attributes belong to the current text window.	ReadEscape DoEscape EndEscape DecodeAttr AnsiState
+VT-102	The emulation option selects terminal key sequences and editing behavior.	Vt102 KeyUp KeyDown KeyHome KeyEnd InsertLines DeleteLines
+Character sets	The active set selects the translation applied to a printable character.	ActiveCharset CharsetG0 CharsetG1 LineChars AltChars DrawChar
+Caret	The text cursor and the mouse pointer have separate visibility controls.	HideCaret ShowCaret BlinkCaret HideMouse ShowMouse
+Tab stops	Each column has a flag. Reset places stops eight columns apart.	TabStops ResetAnsi NextTab PrevTab
+Status line	A saved image covers the strip underneath the terminal status display.	SaveStatus RestoreStatus DrawStatus StatusClick
+Scrollback	Old lines can be released when another allocation needs space.	HistoryList HistoryHead HistoryTail HistoryLimit DropHistory GetMemory
+History viewer	Navigation, searching and file output share the scrollback cursor.	HistoryPos ViewHistory FindHistory FindAgain SaveHistory
+Mouse fields	The terminal scans the button records for coordinates or an accelerator.	Buttons ButtonCount HitButton FindHotKey ClickButton
+Button group	Selection and highlighting use a shared group number.	GroupButton InvertGroup SelectGroup SendGroup
+Dialog buttons	These 56-byte records are separate from the larger RIP mouse fields.	ButtonRect ShowButton ShowButtons DoDialog
+Dialog backing	A window can use memory panes or a temporary file for covered screen areas.	SavePanes RestorePanes WritePanes ReadPanes
+Help links	Delimited captions can link a topic or specify a frame.	ShowHelp HelpLine AddLink HelpFrame LinkMark
+Keyboard	A translated BIOS key is used to find the macro assigned to it.	TranslateKey FindMacro MacroHead MacroKeyName
+Host variables	Expansion can use a session value or a persistent database record.	ExpandHost ExpandVar LookupVar GetVariable PutVariable
+Application file	Ten application slots hold the external program settings.	ReadApp WriteApp RunAppMenu EditApps
+Configuration	Startup settings and changes from the modem and general dialogs share the configuration block.	LoadConfig SaveConfig EditModem EditOptions
+Phone directory	Ten rows show a page from the 100-entry phone file.	PhoneBook ReadPhone WritePhone Marked FirstEntry
+Dialer	The selected prefix and suffix are combined with the phone number.	DialString SendDial Dial DialMarked HangUp
+Hayes	AT commands configure modem registers and read responses.	SetRegister ReadRegister AtCommand ReadReply
+Port descriptor	Calls through the active descriptor select driver services.	ComPort OpenUart BindUart CloseUart
+Receive queue	The 4096-position ring leaves one slot free to distinguish empty from full.	ReceiveIrq PeekChar RxSpace RxCount
+Modem signals	DTR and RTS are output controls. CTS and carrier detect are inputs.	SetDtr SetRts TestCts Carrier
+Interrupt entry	Eight entry points select slots in the interrupt table.	IrqEntry IrqEntry7 IrqTable IrqDispatch IrqReturn
+Capture	File logging and printer echo can be controlled separately.	Capture PauseLog CaptureChar LogFile PrintEcho
+ASCII upload	Line and character pacing are configured separately.	SendAsciiFile LineDelay CharacterDelay
+XMODEM	Block number and trailer checks precede the receiver response.	XReceive XSend ReceiveBlock CheckBlockNo CheckBlock SendAck SendNak
+YMODEM	Batch transfer adds file information to the block exchange.	YReceive YSend ReceiveBatch SendBatch
+Kermit	Send-init negotiation sets packet limits and quoting conventions.	KReceiveInit KInitParams KPutPacket KGetPacket KExchange
+ZMODEM	The header selects printable, binary CRC-16 or binary CRC-32 decoding.	ZReadHeader ZHexHeader ZBinHeader ZLongHeader
+ZMODEM restart	The back channel can request retransmission from another file position.	ZBackChannel ZSendFileData ZSendPosition
+Block checks	Character and block routines use the same table for each CRC width.	Crc16Block Crc16Char CrcTable Crc32Block Crc32Char LongCrcTable
+Transfer timers	Timed port operations use millisecond deadlines.	Millis GetTimed PutTimed WriteTimed
+Icon path	The icon search path is resolved separately from the file display operation.	IconPath FindIcon ReadIcon WriteIcon
+Clipboard	The image buffer can also be saved between screen changes.	CopyImage PasteImage SaveClipboard LoadClipboard
+Font file	The font index gives the location of each system face.	OpenFonts ReadFont FontMetrics MakeGlyph
+Swapper	The DOS shell invokes a second entry inside the swap module.	DosShell RunProgram SwapStub SwapExec
+Database	The text variable store uses a data file and a separate index file.	DbInit DbOpen DbName IndexName DbClose
+Index cursor	The current record can be found by key or reached through sequential traversal.	IxFind IxCurrent IxNext IxPrev
+Page cache	The index layer obtains pages from a shared cache and releases them after use.	CacheRead CacheRelease CacheWrite CacheFlush
+Free space	Deleted record space is indexed both by size and by position.	DbFree DbSizeKey DbPosKey DbAlloc
+Shared work area	Dialogs, help and file transfers reuse parts of a far allocation.	AllocWork WorkBuf WorkSeg
+Formatted text	Four rotating 80-character slots allow nested formatting.	Format FormatSlot FormatBuf

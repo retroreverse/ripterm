@@ -1,0 +1,35 @@
+/* Hayes commands and responses. */
+
+extern char HayesLabel1[11];
+int ReplyTime = 0;
+int AtCommandValue = 0;
+char far *ReplyLimit = (char far *)&HayesLabel1;
+int ReplyHook = 0;
+int ReadReplyValue = 0;
+int CancelKey = -1;
+char HayesTxtAtz[4] = "ATZ";
+char HayesTxtAts[4] = "ATS";
+char HayesTxtEqual[2] = "=";
+char HayesTxtAto[4] = "ATO";
+char HayesTxtAtdp[5] = "ATDP";
+char HayesTxtAtdt[5] = "ATDT";
+char HayesTxtAtd[4] = "ATD";
+char HayesTxtText[3] = "A/";
+char HayesTxtAtdp2[5] = "ATDP";
+char HayesTxtAtdt2[5] = "ATDT";
+char HayesTxtAtd2[4] = "ATD";
+char HayesTxtR[2] = "R";
+char HayesTxtAtdp3[5] = "ATDP";
+char HayesTxtAtdt3[5] = "ATDT";
+char HayesTxtAtd3[4] = "ATD";
+char HayesTxtSemi[2] = ";";
+char HayesTxtAta[4] = "ATA";
+char HayesTxtAtc[4] = "ATC";
+char HayesTxtAte[4] = "ATE";
+char HayesTxtAtf[4] = "ATF";
+char HayesTxtAth[4] = "ATH";
+char HayesTxtAtm[4] = "ATM";
+char HayesTxtAtq[4] = "ATQ";
+char HayesTxtAtx[4] = "ATX";
+char HayesTxtAtv[4] = "ATV";
+char HayesLabel1[11] = "OK\000ATS\000?";

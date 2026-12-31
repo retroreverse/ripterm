@@ -1,0 +1,287 @@
+order	legacy	module	group	attributes	switches	segment	start_hex	code_bytes	stub_hex	c	asm	data	globals	purpose
+1	M001	RIPTERM	root		-d -O1 -k	RIPTERM_TEXT	06F07	56		1	0		0	Program entry
+2	M002	RIPSTYLE	root		-d -O1 -k	RIPSTYLE_TEXT	06F3F	122		3	0	DATA.C	1	Line style and RIP error handling
+3	M003	HOTKEY	root		-d -O1 -k	HOTKEY_TEXT	06FB9	398		8	0		0	Button shortcuts and tab stops
+4	M004	ARTWORK	root			ARTWORK_TEXT	07147	0		0	0	DATA.C	16	Button images and RIP commands
+5	M005	RIPINIT	root		-d -O1 -k	RIPINIT_TEXT	07147	160		4	0		0	Drawing defaults and graph storage
+6	M006	RIPUTIL	root		-d -O1 -k	RIPUTIL_TEXT	071E7	1083		23	0		0	Character cells and drawing aids
+7	M007	TERMVARS	root			TERMVARS_TEXT	07622	0		0	0	DATA.C	1474	Session state and terminal defaults
+8	M008	STATUS	root		-d -O1 -k	STATUS_TEXT	07622	2306		13	0	DATA.C	20	Terminal status line
+9	M009	EGASCAN	root	assembled		EGASCAN_TEXT	07F24	349		0	4		0	EGA palette and scan line access
+10	M010	ANSI	root		-d -O2 -k	ANSI_TEXT	08081	8619		13	0	DATA.C	9	ANSI escape sequences and text attributes
+11	M011	KEYMAP	root		-d -O1 -k	KEYMAP_TEXT	0A22C	292		2	0	DATA.C	605	Keyboard translation and macro lookup
+12	M012	HISTORY	root		-d -O2 -k	HISTORY_TEXT	0A350	1016		6	0		0	Scrollback storage and heap management
+13	M013	SCROLL	root		-d -O2 -k	SCROLL_TEXT	0A748	2052		6	0	DATA.C	3	Planar text scrolling
+14	M014	FONTREAD	root		-d -O1 -k	FONTREAD_TEXT	0AF4C	173		1	0	DATA.C	3	Disk font index and glyph data
+15	M015	VECTOR	root			VECTOR_TEXT	0AFF9	550		1	0	DATA.C	2	Stroked line drawing
+16	M016	BUTTON	root			BUTTON_TEXT	0B21F	5781		1	0	DATA.C	11	RIP button labels and icons
+17	M017	RIPVARS	root		-d -O1 -k	RIPVARS_TEXT	0C8B4	8565		34	0	DATA.C	63	RIP variables and host commands
+18	M018	BTNGRP	root		-d -O1 -k	BTNGRP_TEXT	0EA29	3238		14	0	DATA.C	1	Button groups and base 36 fields
+19	M019	RIPPARSE	root			RIPPARSE_TEXT	0F6CF	977		3	0		0	RIPscrip opcodes and numeric fields
+20	M020	XFERWIN	root		-d -O1 -k	XFERWIN_TEXT	0FAA0	6235		27	0	DATA.C	18	Transfer display and path handling
+21	M021	PRINTER	root		-d -O1 -k	PRINTER_TEXT	112FB	664		10	0	DATA.C	6	Printer echo and error recovery
+22	M022	SOUND	root		-d -O1 -k	SOUND_TEXT	11593	741		9	0		0	Terminal bells and alerts
+23	M023	UART	root		-d -O1 -k	UART_TEXT	11878	4069		29	0	DATA.C	6	Serial port driver and flow control
+24	M024	COMCHECK	root		-d -O1 -k	COMCHECK_TEXT	1285D	21		1	0		0	Serial driver callback
+25	M025	UARTIRQ	root			UARTIRQ_TEXT	12872	96		0	1		0	Interrupt driven receive queue
+26	M026	XFER	root		-d -O1 -k	XFER_TEXT	128D2	1377		7	0	DATA.C	10	File transfer buffers and callbacks
+27	M027	TXWAIT	root			TXWAIT_TEXT	12E33	669		2	0	DATA.C	4	Timed serial output
+28	M028	ICONBTN	root			ICONBTN_TEXT	130D0	3070		1	0	DATA.C	4	Icon button states
+29	M029	FOCUS	root		-d -O1 -k	FOCUS_TEXT	13CCE	261		3	0		0	Button selection outline
+30	M030	RIPRESET	root		-d -O1 -k	RIPRESET_TEXT	13DD3	725		5	0	DATA.C	2	RIP screen and graphics state
+31	M031	VIEWPORT	root		-d -O1 -k	VIEWPORT_TEXT	140A8	477		3	0		0	Text and graphics windows
+32	M032	MOUSEKEY	root		-d -O1 -k	MOUSEKEY_TEXT	14285	549		1	0		0	Terminal mouse actions
+33	M033	RIPFILE	root		-d -O1 -k	RIPFILE_TEXT	144AA	543		1	0		0	Local RIP file playback
+34	M034	SENDKEY	root		-d -O1 -k	SENDKEY_TEXT	146C9	603		22	0	DATA.C	21	Terminal key sequences
+35	M035	TERMINAL	root			TERMINAL_TEXT	14924	2214		1	0		0	Terminal input loop
+36	M036	MOUSEBTN	root		-d -O1 -k	MOUSEBTN_TEXT	151CA	2094		4	0	DATA.C	5	Button tracking and activation
+37	M037	WORDWRAP	root		-d -O1 -k	WORDWRAP_TEXT	159F8	597		4	0	DATA.C	2	Graphics text layout
+38	M038	CURSOR	root		-d -O1 -k	CURSOR_TEXT	15C4D	851		10	0	DATA.C	1	Text caret and mouse visibility
+39	M039	TERMOUT	root		-d -O1 -k	TERMOUT_TEXT	15FA0	1934		6	0	DATA.C	1	Terminal display and capture
+40	M040	RIPSCRIP	root		-d -O1 -k	RIPSCRIP_TEXT	1672E	6820		2	0	DATA.C	2	RIPscrip command dispatch
+41	M041	FILEINFO	root			FILEINFO_TEXT	181D2	535		1	0	DATA.C	12	Host file queries
+42	M042	HOSTKEY	root		-d -O1 -k	HOSTKEY_TEXT	183E9	579		3	0		0	Host command scanning
+43	M043	RIPINPUT	root			RIPINPUT_TEXT	1862C	532		0	1		0	Incoming RIP stream
+44	M044	GLYPH	root		-d -O1 -k	GLYPH_TEXT	18840	982		2	0	DATA.C	16	Text font metrics and raster data
+45	M045	DOSPATH	root			DOSPATH_TEXT	18C16	233		1	0		0	DOS filename checks
+46	M046	RIPTABLE	root		-d -O1 -k	RIPTABLE_TEXT	18CFF	282		3	0	DATA.C	1	RIP parameter tables
+47	M047	RIPDRAW	root		-d -O1 -k	RIPDRAW_TEXT	18E19	375		2	0		0	RIP line and border drawing
+48	M048	RIPFIELD	root		-d -O1 -k	RIPFIELD_TEXT	18F90	414		2	0	DATA.C	2	RIP field storage and delimiters
+49	M049	ICONPATH	root		-d -O1 -k	ICONPATH_TEXT	1912E	225		2	0	DATA.C	5	Help and icon search paths
+50	M050	CLIPBRD	root		-d -O1 -k	CLIPBRD_TEXT	1920F	500		3	0	DATA.C	5	Icon output and image clipboard
+51	M051	ICON	root		-d -O1 -k	ICON_TEXT	19403	1037		2	0	DATA.C	7	Icon file display
+52	M052	SHELL	root		-d -O1 -k	SHELL_TEXT	19810	794		2	0	DATA.C	13	DOS shell and graphics restart
+53	M053	EXECVARS	root			EXECVARS_TEXT	19B2A	0		0	0	DATA.C	12	Program launch defaults
+54	M054	CORNERS	root		-d -O1 -k	CORNERS_TEXT	19B2A	105		1	0		0	Two tone rectangle corners
+55	M055	SWAP	root	word		SWAP_TEXT	19B94	5661		0	1	DATA.C	17	Program swap and DOS execution
+56	M059	FLUSHCOM	library			FLUSHCOM_TEXT	20D3A	62		1	0		0	Receive queue purge
+57	M060	ESCAPE	library		-d -O1 -k	ESCAPE_TEXT	20D78	11		1	0	DATA.C	1	Transfer escape key
+58	M061	PORT	library		-d -O1 -k	PORT_TEXT	20D83	715		12	0	DATA.C	7	Port list and default driver entries
+59	M062	SIGNALS	library		-d -O1 -k	SIGNALS_TEXT	2104E	125		4	0		0	Modem signal tests
+60	M063	RXEMPTY	library		-d -O1 -k	RXEMPTY_TEXT	210CB	65		1	0		0	Receive queue test
+61	M064	TXEMPTY	library		-d -O1 -k	TXEMPTY_TEXT	2110C	97		1	0		0	Transmit queue test
+62	M065	RXWAIT	library		-d -O1 -k	RXWAIT_TEXT	2116D	125		1	0		0	Timed receive
+63	M066	COMSTR	library		-d -O1 -k	COMSTR_TEXT	211EA	147		1	0		0	Serial string output
+64	M067	COMHOOK	library		-d -O1 -k	COMHOOK_TEXT	2127D	788		3	0	DATA.C	2	Serial driver hooks
+65	M068	FILETIME	library		-d -O1 -k	FILETIME_TEXT	21591	1442		5	0		0	Transfer dates and DOS file times
+66	M069	BIOSDATA	library		-d -O1 -k	BIOSDATA_TEXT	21B33	27		1	0	DATA.C	2	BIOS data area
+67	M070	COMALLOC	library		-d -O1 -k	COMALLOC_TEXT	21B4E	295		10	0		0	Driver and transfer memory
+68	M071	CRC16	library		-d -O1 -k	CRC16_TEXT	21C75	105		2	0	DATA.C	1	CCITT block and character checks
+69	M072	CRC32	library		-d -O1 -k	CRC32_TEXT	21CDE	204		2	0	DATA.C	1	Long block and character checks
+70	M073	COMLIMIT	library			COMLIMIT_TEXT	21DAA	0		0	0	DATA.C	1	Port count
+71	M074	FILEHOOK	library		-d -O1 -k	FILEHOOK_TEXT	21DAA	43		2	0	DATA.C	1	Transfer file open hook
+72	M075	TICKS	library		-d -O1 -k	TICKS_TEXT	21DD5	141		2	0		0	Serial delay timers
+73	M076	DOSVER	library			DOSVER_TEXT	21E62	112		1	0	DATA.C	3	DOS environment test
+74	M077	FILELIST	library		-d -O1 -k	FILELIST_TEXT	21ED2	1612		4	0		0	Batch transfer file list
+75	M078	HAYES	library		-d -O1 -k	HAYES_TEXT	2251E	2538		43	0	DATA.C	32	Hayes commands and responses
+76	M079	PORTTAB	library		-d -O1 -k	PORTTAB_TEXT	22F08	79		1	0		0	Port descriptor lookup
+77	M080	IRQLEVEL	library		-d -O1 -k	IRQLEVEL_TEXT	22F57	41		1	0		0	Interrupt controller priority
+78	M081	COMTABLE	library			COMTABLE_TEXT	22F80	0		0	0	DATA.C	5	Serial port descriptors
+79	M082	COMPARAM	library		-d -O1 -k	COMPARAM_TEXT	22F80	976		2	0		0	Serial communication settings
+80	M083	COMIDLE	library		-d -O1 -k	COMIDLE_TEXT	23350	35		2	0	DATA.C	1	Multitasker time slices
+81	M084	IRQ	library		-d -O1 -k	IRQ_TEXT	23373	1283		4	0	DATA.C	1	Interrupt vectors and masks
+82	M085	KEYBOARD	library		-d -O1 -k	KEYBOARD_TEXT	23876	724		12	0	DATA.C	10	BIOS keyboard and break handling
+83	M086	CANCEL	library		-d -O1 -k	CANCEL_TEXT	23B4A	67		2	0	DATA.C	1	Transfer cancellation
+84	M087	MSTIMER	library			MSTIMER_TEXT	23B8D	155		1	0	DATA.C	6	BIOS tick conversion
+85	M088	TIMESLCE	library		-d -O1 -k	TIMESLCE_TEXT	23C28	251		4	0	DATA.C	2	Windows and DESQview idle calls
+86	M089	XFERKEY	library		-d -O1 -k	XFERKEY_TEXT	23D23	123		2	0	DATA.C	1	Keyboard input during transfers
+87	M090	COMERROR	library			COMERROR_TEXT	23D9E	741		1	0	DATA.C	1	Communication port errors
+88	M091	IODELAY	library	assembled word		IODELAY_TEXT	24084	1		0	1		0	Port access delay
+89	M092	PORTIO	library	assembled word		PORTIO_TEXT	24086	46		0	4		0	Interrupt control and port access
+90	M093	IRQSTUB	library	assembled word		IRQSTUB_TEXT	240B4	153		0	3	DATA.ASM	8	Interrupt entry and dispatch
+91	M094	KEYTEST	library	assembled word		KEYTEST_TEXT	2414E	24		0	1		0	BIOS key status
+92	M095	LISTNEXT	library		-N	LISTNEXT_TEXT	24166	107		1	0		0	Forward list traversal
+93	M096	GETIMAGE	library		-N	GETIMAGE_TEXT	241D1	107		2	0		0	Image allocation and capture
+94	M097	GETLIMIT	library		-N	GETLIMIT_TEXT	2423C	93		1	0	DATA.C	4	Mouse movement limits
+95	M098	GUIVARS	library	segment=CONST		GUIVARS_TEXT	24299	0		0	0	DATA.ASM	23	Mouse and dialog defaults
+96	M099	HELPCALL	library		-N	HELPCALL_TEXT	24299	49		1	0		0	Context help hook
+97	M100	HOTLABEL	library		-N	HOTLABEL_TEXT	242CA	431		3	0	DATA.C	4	Accelerator keys in labels
+98	M101	FILLBOX	library		-N	FILLBOX_TEXT	24479	141		1	0		0	Filled panel
+99	M102	BEVEL	library		-N	BEVEL_TEXT	24506	586		3	0		0	Raised and recessed edges
+100	M103	ZOOM	library		-N	ZOOM_TEXT	24750	489		1	0		0	Window border animation
+101	M104	RIM	library		-N	RIM_TEXT	24939	173		1	0		0	Window outline
+102	M105	LISTADD	library		-N	LISTADD_TEXT	249E6	314		1	0		0	Insert a list node
+103	M106	LISTDEL	library		-N	LISTDEL_TEXT	24B20	335		1	0		0	Remove a list node
+104	M107	LISTFREE	library		-N	LISTFREE_TEXT	24C6F	200		1	0		0	Dispose of a list
+105	M108	LISTFWD	library		-N	LISTFWD_TEXT	24D37	105		1	0		0	Forward list offset
+106	M109	MOUSTAT	library		-N	MOUSTAT_TEXT	24DA0	96		1	0	DATA.C	6	Mouse driver coordinates
+107	M110	WORDEND	library		-N	WORDEND_TEXT	24E00	55		1	0		0	Word boundary
+108	M111	DEFTYPE	library		-N	DEFTYPE_TEXT	24E37	212		1	0		0	Default file extension
+109	M112	STRIPDIR	library		-N	STRIPDIR_TEXT	24F0B	113		1	0	DATA.C	1	File name without drive or path
+110	M113	OUTLINE	library		-N	OUTLINE_TEXT	24F7C	44		1	0		0	Raised outline
+111	M114	FRAME	library		-N	FRAME_TEXT	24FA8	80		1	0		0	Beveled frame
+112	M115	RAISEBOX	library		-N	RAISEBOX_TEXT	24FF8	44		1	0		0	Raised corners
+113	M116	HELPKEY	library		-N	HELPKEY_TEXT	25024	67		1	0		0	F1 key test
+114	M117	ESCKEY	library		-N	ESCKEY_TEXT	25067	106		1	0		0	Escape key test
+115	M118	LISTPUT	library		-N	LISTPUT_TEXT	250D1	445		1	0		0	Append a list node
+116	M119	LISTPREV	library		-N	LISTPREV_TEXT	2528E	109		1	0		0	Backward list traversal
+117	M120	LISTBACK	library		-N	LISTBACK_TEXT	252FB	106		1	0		0	Backward list offset
+118	M121	MOVEMOU	library		-N	MOVEMOU_TEXT	25365	36		1	0		0	Pointer placement
+119	M122	LIMITMOU	library		-N	LIMITMOU_TEXT	25389	49		1	0		0	Pointer movement limits
+120	M123	FREEMOU	library		-N	FREEMOU_TEXT	253BA	51		1	0		0	Full screen pointer range
+121	M124	GETMOUSE	library		-N	GETMOUSE_TEXT	253ED	67		1	0		0	Mouse buttons and position
+122	M125	INITMOU	library		-N	INITMOU_TEXT	25430	82		1	0		0	Mouse detection
+123	M126	SHOWMOU	library		-N	SHOWMOU_TEXT	25482	67		1	0		0	Show the mouse pointer
+124	M127	HIDEMOU	library		-N	HIDEMOU_TEXT	254C5	50		1	0		0	Hide the mouse pointer
+125	M128	RIGHTBTN	library		-N	RIGHTBTN_TEXT	254F7	65		1	0		0	Right mouse button
+126	M129	LEFTBTN	library		-N	LEFTBTN_TEXT	25538	65		1	0		0	Left mouse button
+127	M130	TRIM	library		-N	TRIM_TEXT	25579	50		1	0		0	Strip surrounding spaces
+128	M131	POLLKEY	library		-N	POLLKEY_TEXT	255AB	133		1	0		0	Dialog key input
+129	M132	TODAY	library		-N	TODAY_TEXT	25630	74		1	0		0	Packed DOS date
+130	M133	EXISTS	library		-N	EXISTS_TEXT	2567A	72		1	0	DATA.C	1	File open test
+131	M134	YESNO	library		-N	YESNO_TEXT	256C2	85		1	0	DATA.C	2	Confirmation dialog
+132	M135	STRCOUNT	library		-N	STRCOUNT_TEXT	25717	56		1	0		0	Count occurrences of a character
+133	M136	TMPNAME	library		-N	TMPNAME_TEXT	2574F	49		1	0	DATA.C	3	Temporary file sequence
+134	M137	SETZOOM	library		-N	SETZOOM_TEXT	25780	22		1	0		0	Window animation switch
+135	M138	LOWRIM	library		-N	LOWRIM_TEXT	25796	44		1	0		0	Recessed outline
+136	M139	PTRON	library		-N	PTRON_TEXT	257C2	46		1	0		0	Enable driver cursor
+137	M140	PTROFF	library		-N	PTROFF_TEXT	257F0	46		1	0		0	Disable driver cursor
+138	M141	SETPOS	library		-N	SETPOS_TEXT	2581E	67		1	0		0	Mouse driver position
+139	M142	MOUSHOWN	library		-N	MOUSHOWN_TEXT	25861	34		1	0		0	Pointer visibility
+140	M143	MOUSW	library		-N	MOUSW_TEXT	25883	41		1	0		0	Pointer switch
+141	M144	MOUPAGE	library		-N	MOUPAGE_TEXT	258AC	61		1	0		0	Pointer display page
+142	M145	MOUCALL	library		-N	MOUCALL_TEXT	258E9	56		1	0		0	Mouse driver service
+143	M146	XLIMIT	library		-N	XLIMIT_TEXT	25921	91		1	0		0	Horizontal pointer range
+144	M147	YLIMIT	library		-N	YLIMIT_TEXT	2597C	91		1	0		0	Vertical pointer range
+145	M148	PANEL	library		-N	PANEL_TEXT	259D7	109		1	0		0	Patterned rectangle
+146	M149	QUAD	library		-N	QUAD_TEXT	25A44	96		1	0		0	Four sided polygon
+147	M150	INDENT	library		-N	INDENT_TEXT	25AA4	71		1	0		0	Leading space count
+148	M151	MAXLABEL	library		-N	MAXLABEL_TEXT	25AEB	110		1	0		0	Longest visible label
+149	M152	SKIPSP	library		-N	SKIPSP_TEXT	25B59	78		1	0		0	Skip leading spaces
+150	M153	WORDS	library		-N	WORDS_TEXT	25BA7	84		1	0		0	Word count
+151	M154	CHOMP	library		-N	CHOMP_TEXT	25BFB	109		1	0		0	Remove line terminators
+152	M155	RTRIM	library		-N	RTRIM_TEXT	25C68	81		1	0		0	Trim trailing blanks
+153	M156	LTRIM	library		-N	LTRIM_TEXT	25CB9	98		1	0		0	Trim leading blanks
+154	M157	FORMAT	library		-N	FORMAT_TEXT	25D1B	88		1	0	DATA.C	2	Rotating string buffers
+155	M158	SWAPINT	library		-N	SWAPINT_TEXT	25D73	51		1	0		0	Exchange integers
+156	M159	PERCENT	library		-N	PERCENT_TEXT	25DA6	47		1	0		0	Percentage calculation
+157	M160	SETHELP	library		-N	SETHELP_TEXT	25DD5	29		1	0		0	Install help handler
+158	M161	SETMOUSE	library		-N	SETMOUSE_TEXT	25DF2	22		1	0		0	Enable mouse services
+159	M314	EGABLIT	last	para class=		EGABLIT_TEXT	39CE0	1434		0	10		0	Planar screen moves and glyph output
+160	V001	CHOOSE	overlay		-d -O1 -k -Yo	CHOOSE_TEXT	3A290	2384	29610	5	0	DATA.C	3	Selection lists and accelerators
+161	V002	MESSAGE	overlay			MESSAGE_TEXT	3AC60	1120	29650	1	0	DATA.C	2	Message box
+162	V003	QUESTION	overlay			QUESTION_TEXT	3B100	896	29680	1	0		0	Two button prompt
+163	V004	MOUSE	overlay		-d -O1 -k -Yo	MOUSE_TEXT	3B4C0	21	296B0	1	0		0	Dialog mouse setup
+164	V005	PROMPT	overlay			PROMPT_TEXT	3B4E0	689	296E0	1	0	DATA.C	1	Line input dialog
+165	V006	NOTICE	overlay		-d -O1 -k -Yo	NOTICE_TEXT	3B7C0	438	29710	1	0	DATA.C	1	Status pop up
+166	V007	WINDOW	overlay		-d -O1 -k -Yo	WINDOW_TEXT	3B990	2413	29740	15	0	DATA.C	3	Dialog backing store
+167	V008	DLGKEY	overlay		-d -O1 -k -Yo	DLGKEY_TEXT	3C370	1666	297B0	4	0		0	Dialog key and mouse actions
+168	V009	DIALOG	overlay		-d -O1 -k -Yo	DIALOG_TEXT	3CA30	2649	297F0	6	0	DATA.C	3	Dialog button layout and captions
+169	V010	TEXTSIZE	overlay			TEXTSIZE_TEXT	3D500	149	29830	1	0	DATA.C	1	Visible label dimensions
+170	V011	WORKBUF	overlay		-d -O1 -k -Yo	WORKBUF_TEXT	3D5B0	32	29860	1	0		0	Shared work space
+171	V012	TITLE	overlay		-d -O1 -k -Yo	TITLE_TEXT	3D5E0	385	29890	3	0		0	Dialog title area
+172	V013	TABORDER	overlay			TABORDER_TEXT	3D780	286	298C0	2	0		0	Dialog traversal
+173	V014	ERROR	overlay		-d -O1 -k -Yo	ERROR_TEXT	3D8B0	223	298F0	1	0	DATA.C	6	Error display and exit prompt
+174	V015	LOWMEM	overlay		-d -O1 -k -Yo	LOWMEM_TEXT	3D9B0	93	29920	1	0	DATA.C	2	Memory warning
+175	V016	EDITLINE	overlay		-d -O1 -k -Yo	EDITLINE_TEXT	3DA20	3263	29950	14	0	DATA.C	13	Text field editing
+176	V017	DLGHOOK	overlay		-d -O1 -k -Yo	DLGHOOK_TEXT	3E7A0	19	299C0	1	0		0	Dialog callback
+177	V018	APPS	overlay		-d -O1 -k -Yo	APPS_TEXT	3E7C0	2410	299F0	11	0	DATA.C	89	External application menu and editor
+178	V019	SCRIPT	overlay		-d -O1 -k -Yo	SCRIPT_TEXT	3F1F0	1057	29A50	2	0	DATA.C	5	Command choices and local scripts
+179	V020	PREFIX	overlay		-d -O1 -k -Yo	PREFIX_TEXT	3F650	1706	29A80	3	0	DATA.C	75	Modem dial strings
+180	V021	ABOUT	overlay		-d -O1 -k -Yo	ABOUT_TEXT	3FD80	2631	29AB0	4	0	DATA.C	61	Product and color display
+181	V022	SAVFIELD	overlay		-d -O1 -k -Yo	SAVFIELD_TEXT	40870	995	29AF0	4	0	DATA.C	1	Field file input and output
+182	V023	VARDB	overlay		-d -O1 -k -Yo	VARDB_TEXT	40C80	1743	29B30	7	0	DATA.C	31	Persistent text variables
+183	V024	CMDLINE	overlay		-d -O1 -k -Yo	CMDLINE_TEXT	413C0	2430	29B80	7	0	DATA.C	44	Command line and first run directories
+184	V025	ASCII	overlay		-d -O1 -k -Yo	ASCII_TEXT	41E50	888	29BD0	5	0	DATA.C	8	ASCII file transmission
+185	V026	AUTORECV	overlay		-d -O1 -k -Yo	AUTORECV_TEXT	42220	3779	29C10	3	1	DATA.C	7	Host transfer requests
+186	V027	TRANSFER	overlay		-d -O1 -k -Yo	TRANSFER_TEXT	431E0	6478	29C50	7	0	DATA.C	29	File transfer menus
+187	V028	CONFIG	overlay		-d -O1 -k -Yo	CONFIG_TEXT	44D40	1072	29CA0	2	0	DATA.C	12	Configuration file
+188	V029	RESOURCE	overlay		-d -O1 -k -Yo	RESOURCE_TEXT	451D0	1235	29CD0	4	0	DATA.C	51	Button and status images
+189	V030	KERMIT	overlay		-d -O1 -k -Yo	KERMIT_TEXT	456F0	6451	29D10	25	0	DATA.C	34	Kermit packet transfer
+190	V031	XYMODEM	overlay		-d -O1 -k -Yo	XYMODEM_TEXT	47140	6761	29DB0	27	0	DATA.C	22	XMODEM and YMODEM block transfer
+191	V032	FIRSTUSE	overlay		-d -O1 -k -Yo	FIRSTUSE_TEXT	48CA0	900	29E60	3	0	DATA.C	25	First run serial and printer setup
+192	V033	COMMANDS	overlay		-d -O1 -k -Yo	COMMANDS_TEXT	49090	754	29E90	13	0	DATA.C	13	Terminal menu commands
+193	V034	SCROLLBK	overlay		-d -O1 -k -Yo	SCROLLBK_TEXT	493C0	5045	29F00	37	0	DATA.C	31	Scrollback viewer and output
+194	V035	MENU	overlay		-d -O1 -k -Yo	MENU_TEXT	4A870	5960	29FE0	15	0	DATA.C	6	Pull down menus and context help
+195	V036	PCX	overlay		-d -O1 -k -Yo	PCX_TEXT	4C100	1074	2A050	6	0	DATA.C	5	PCX title screen
+196	V037	DIAL	overlay		-d -O1 -k -Yo	DIAL_TEXT	4C580	6249	2A090	15	0	DATA.C	78	Modem dialing and hangup
+197	V038	PHONE	overlay		-d -O1 -k -Yo	PHONE_TEXT	4DF90	7022	2A100	31	0	DATA.C	28	Dialing directory window
+198	V039	PHONEIO	overlay		-d -O1 -k -Yo	PHONEIO_TEXT	4FC80	5786	2A1C0	22	0	DATA.C	66	Phone files and printed listings
+199	V040	PHONEED	overlay		-d -O1 -k -Yo	PHONEED_TEXT	514B0	3319	2A250	3	0	DATA.C	96	Phone entry dialog
+200	V041	HELP	overlay		-d -O1 -k -Yo	HELP_TEXT	52250	6724	2A280	18	0	DATA.C	29	Help topics and links
+201	V042	STARTUP	overlay		-d -O1 -k -Yo	STARTUP_TEXT	53DD0	2674	2A300	6	0	DATA.C	22	Terminal initialization
+202	V043	TITLEPIC	overlay		-d -O1 -k -Yo	TITLEPIC_TEXT	54950	1293	2A340	5	0	DATA.C	5	Startup display
+203	V044	ASCIIOPT	overlay		-d -O1 -k -Yo	ASCIIOPT_TEXT	54EE0	1110	2A380	3	0	DATA.C	35	ASCII upload delays
+204	V045	MODEM	overlay		-d -O1 -k -Yo	MODEM_TEXT	55390	3633	2A3B0	5	0	DATA.C	115	Modem setup dialog
+205	V046	CAPTURE	overlay		-d -O1 -k -Yo	CAPTURE_TEXT	56280	694	2A3F0	2	0	DATA.C	15	Session log controls
+206	V047	MACRO	overlay		-d -O1 -k -Yo	MACRO_TEXT	56560	6910	2A420	38	0	DATA.C	85	Keyboard macro editor
+207	V048	PORTEDIT	overlay		-d -O1 -k -Yo	PORTEDIT_TEXT	581E0	693	2A500	2	0	DATA.C	31	Serial port setup
+208	V049	SWITCHES	overlay		-d -O1 -k -Yo	SWITCHES_TEXT	584D0	374	2A530	5	0	DATA.C	10	Terminal mode switches
+209	V050	MOVEDATA	overlay		-d -O1 -k -Yo	MOVEDATA_TEXT	58660	2134	2A570	6	0	DATA.C	37	Icon and font installation
+210	V051	COMSETUP	overlay		-d -O1 -k -Yo	COMSETUP_TEXT	58FA0	946	2A5B0	6	0	DATA.C	10	Display adapter and serial startup
+211	V052	ZMODEM	overlay		-d -O1 -k -Yo	ZMODEM_TEXT	59390	9297	2A5F0	33	0	DATA.C	61	ZMODEM frames and file transfer
+212	V053	EXIT	overlay		-d -O1 -k -Yo	EXIT_TEXT	5B9A0	584	2A670	4	0	DATA.C	3	Terminal shutdown
+213	V054	INFO	overlay		-d -O1 -k -Yo	INFO_TEXT	5BC30	818	2A6B0	3	0	DATA.C	8	Session and system information
+214	V055	FONTS	overlay		-d -O1 -k -Yo	FONTS_TEXT	5BFB0	571	2A6E0	4	0	DATA.C	5	System font selection
+215	V056	OPTIONS	overlay		-d -O1 -k -Yo	OPTIONS_TEXT	5C210	2178	2A720	4	0	DATA.C	136	General setup dialog
+216	V057	IXCREATE	overlay		-d -O1 -k -Yo	IXCREATE_TEXT	5CB40	525	2A760	1	0		0	Index file creation
+217	V058	IXCURSOR	overlay		-d -O1 -k -Yo	IXCURSOR_TEXT	5CD80	91	2A790	1	0		0	Current index position
+218	V059	IXTERM	overlay			IXTERM_TEXT	5CDF0	161	2A7C0	1	0		0	Index shutdown
+219	V060	IXCLOSE	overlay			IXCLOSE_TEXT	5CEA0	237	2A7F0	1	0		0	Close an index
+220	V061	IXFIND	overlay		-d -O1 -k -Yo	IXFIND_TEXT	5CFA0	154	2A820	1	0		0	Index key lookup
+221	V062	IXLOCATE	overlay		-d -O1 -k -Yo	IXLOCATE_TEXT	5D050	195	2A850	1	0		0	Key and record lookup
+222	V063	IXFLUSH	overlay			IXFLUSH_TEXT	5D120	177	2A880	1	0		0	Flush index pages
+223	V064	IXREAD	overlay		-d -O1 -k -Yo	IXREAD_TEXT	5D1E0	348	2A8B0	1	0		0	Current key data
+224	V065	IXLENGTH	overlay		-d -O1 -k -Yo	IXLENGTH_TEXT	5D350	254	2A8E0	1	0		0	Current key length
+225	V066	IXCHANGE	overlay			IXCHANGE_TEXT	5D460	1179	2A910	2	0		0	Key replacement
+226	V067	IXDELETE	overlay		-d -O1 -k -Yo	IXDELETE_TEXT	5D930	1411	2A940	6	0		0	Index key deletion
+227	V068	IXNEXT	overlay		-d -O1 -k -Yo	IXNEXT_TEXT	5DEF0	101	2A980	1	0		0	Next index entry
+228	V069	IXOPEN	overlay		-d -O1 -k -Yo	IXOPEN_TEXT	5DF60	342	2A9B0	1	0		0	Open an index
+229	V070	IXPREV	overlay		-d -O1 -k -Yo	IXPREV_TEXT	5E0D0	101	2A9E0	1	0		0	Previous index entry
+230	V071	IXLAST	overlay		-d -O1 -k -Yo	IXLAST_TEXT	5E140	101	2AA10	1	0		0	Last index entry
+231	V072	IXRECORD	overlay			IXRECORD_TEXT	5E1B0	227	2AA40	1	0		0	Current record number
+232	V073	IXSEARCH	overlay			IXSEARCH_TEXT	5E2A0	448	2AA70	1	0		0	Index search path
+233	V074	IXSTEP	overlay		-d -O1 -k -Yo	IXSTEP_TEXT	5E470	244	2AAA0	1	0		0	Advance index cursor
+234	V075	IXHEAD	overlay		-d -O1 -k -Yo	IXHEAD_TEXT	5E570	112	2AAD0	1	0		0	First leaf position
+235	V076	IXBACK	overlay			IXBACK_TEXT	5E5F0	362	2AB00	1	0		0	Retreat index cursor
+236	V077	IXTAIL	overlay		-d -O1 -k -Yo	IXTAIL_TEXT	5E770	201	2AB30	1	0		0	Last leaf position
+237	V078	IXADD	overlay		-d -O1 -k -Yo	IXADD_TEXT	5E840	2122	2AB60	8	0		0	Index key insertion
+238	V079	IXFILE	overlay		-d -O1 -k -Yo	IXFILE_TEXT	5F0E0	1448	2ABB0	8	0	DATA.C	2	Index file headers
+239	V080	IXCHECK	overlay		-d -O1 -k -Yo	IXCHECK_TEXT	5F6B0	25	2AC00	1	0		0	Index key size check
+240	V081	INDEX	overlay		-d -O1 -k -Yo	INDEX_TEXT	5F6D0	322	2AC30	6	0	DATA.C	6	Index buffer settings
+241	V082	IXROOT	overlay		-d -O1 -k -Yo	IXROOT_TEXT	5F820	792	2AC70	3	0		0	Index root changes
+242	V083	IXINSERT	overlay		-d -O1 -k -Yo	IXINSERT_TEXT	5FB60	686	2ACA0	2	0		0	Page insertion
+243	V084	IXSPLIT	overlay		-d -O1 -k -Yo	IXSPLIT_TEXT	5FE30	2585	2ACD0	8	0		0	Page splitting and redistribution
+244	V085	IXLEFT	overlay		-d -O1 -k -Yo	IXLEFT_TEXT	608B0	1730	2AD20	6	0		0	Left sibling redistribution
+245	V086	IXRIGHT	overlay		-d -O1 -k -Yo	IXRIGHT_TEXT	60FB0	1489	2AD60	6	0		0	Right sibling redistribution
+246	V087	IXREMOVE	overlay		-d -O1 -k -Yo	IXREMOVE_TEXT	615C0	1586	2ADA0	4	0		0	Page deletion and balance
+247	V088	IXMERGE	overlay		-d -O1 -k -Yo	IXMERGE_TEXT	61C30	1378	2ADE0	5	0		0	Index page merging
+248	V089	IXPAGE	overlay			IXPAGE_TEXT	621D0	313	2AE20	1	0		0	Page allocation
+249	V090	IXMOVE	overlay		-d -O1 -k -Yo	IXMOVE_TEXT	62320	5543	2AE50	18	0		0	Key and slot transfers
+250	V091	IXHANDLE	overlay		-d -O1 -k -Yo	IXHANDLE_TEXT	63950	413	2AED0	3	0	DATA.C	2	Open index handles
+251	V092	IXSLOT	overlay		-d -O1 -k -Yo	IXSLOT_TEXT	63B00	2014	2AF00	7	0		0	Page slot storage
+252	V093	IXSPACE	overlay		-d -O1 -k -Yo	IXSPACE_TEXT	64310	521	2AF50	4	0		0	Index page space
+253	V094	IXKEY	overlay		-d -O1 -k -Yo	IXKEY_TEXT	64520	1924	2AF90	10	0		0	Index key comparisons
+254	V095	IXNODE	overlay		-d -O1 -k -Yo	IXNODE_TEXT	64CC0	1273	2AFF0	10	0	DATA.C	1	Index page links
+255	V096	CACHE	overlay		-d -O1 -k -Yo	CACHE_TEXT	651E0	2939	2B050	17	0	DATA.C	3	Index page cache
+256	V097	PAGEIO	overlay		-d -O1 -k -Yo	PAGEIO_TEXT	65DD0	196	2B0D0	2	0		0	Index page transfers
+257	V098	CHAIN	overlay		-d -O1 -k -Yo	CHAIN_TEXT	65EA0	247	2B100	3	0		0	Handle chains
+258	V099	DBFIND	overlay		-d -O1 -k -Yo	DBFIND_TEXT	65FA0	428	2B130	2	0		0	Database key lookup
+259	V100	DBDONE	overlay			DBDONE_TEXT	66160	157	2B160	1	0		0	Database shutdown
+260	V101	DBUPDATE	overlay		-d -O1 -k -Yo	DBUPDATE_TEXT	66210	1187	2B190	4	0		0	Record replacement
+261	V102	DBREPAIR	overlay		-d -O1 -k -Yo	DBREPAIR_TEXT	666F0	159	2B1D0	1	0		0	Missing index recovery
+262	V103	DBCREATE	overlay		-d -O1 -k -Yo	DBCREATE_TEXT	667A0	854	2B200	5	0		0	Database creation
+263	V104	DBDELETE	overlay		-d -O1 -k -Yo	DBDELETE_TEXT	66B40	698	2B240	4	0		0	Remove a record
+264	V105	DBINDEX	overlay		-d -O1 -k -Yo	DBINDEX_TEXT	66E20	1112	2B280	5	0		0	Rebuild a database index
+265	V106	DBBUFFER	overlay		-d -O1 -k -Yo	DBBUFFER_TEXT	672B0	330	2B2C0	1	0	DATA.C	2	Database buffer allocation
+266	V107	DBFIELD	overlay		-d -O1 -k -Yo	DBFIELD_TEXT	67410	75	2B2F0	1	0		0	Named field lookup
+267	V108	DBOPEN	overlay		-d -O1 -k -Yo	DBOPEN_TEXT	67470	2566	2B320	13	0		0	Database and index setup
+268	V109	DBCLOSE	overlay		-d -O1 -k -Yo	DBCLOSE_TEXT	67EF0	778	2B390	4	0		0	Database cleanup
+269	V110	DBLOOKUP	overlay		-d -O1 -k -Yo	DBLOOKUP_TEXT	68220	118	2B3D0	1	0		0	Find an open database
+270	V111	DBFILES	overlay		-d -O1 -k -Yo	DBFILES_TEXT	682A0	126	2B400	2	0	DATA.C	2	Database file names
+271	V112	DBEXT	overlay		-d -O1 -k -Yo	DBEXT_TEXT	68330	134	2B430	1	0		0	File type suffix
+272	V113	DBFLUSH	overlay			DBFLUSH_TEXT	683C0	136	2B460	1	0		0	Flush database index
+273	V114	FULLPATH	overlay		-d -O1 -k -Yo	FULLPATH_TEXT	68450	1728	2B490	7	0	DATA.C	6	DOS path expansion
+274	V115	DBNEXT	overlay			DBNEXT_TEXT	68B60	481	2B4E0	2	0		0	Database traversal
+275	V116	DBFIRST	overlay		-d -O1 -k -Yo	DBFIRST_TEXT	68D60	399	2B510	2	0		0	First database record
+276	V117	DBREAD	overlay		-d -O1 -k -Yo	DBREAD_TEXT	68F00	878	2B540	5	0	DATA.C	3	Record input and field unpacking
+277	V118	DBSIZE	overlay		-d -O1 -k -Yo	DBSIZE_TEXT	692A0	323	2B580	2	0		0	Database record size
+278	V119	DBSELECT	overlay		-d -O1 -k -Yo	DBSELECT_TEXT	693F0	152	2B5B0	1	0		0	Select database index
+279	V120	DBKEY	overlay		-d -O1 -k -Yo	DBKEY_TEXT	69490	82	2B5E0	1	0		0	Database key type
+280	V121	DBSCRAP	overlay		-d -O1 -k -Yo	DBSCRAP_TEXT	694F0	344	2B610	1	0	DATA.C	2	Database scratch area
+281	V122	DBSCHEMA	overlay		-d -O1 -k -Yo	DBSCHEMA_TEXT	69660	57	2B640	1	0		0	Database field definitions
+282	V123	DBWRITE	overlay		-d -O1 -k -Yo	DBWRITE_TEXT	696A0	750	2B670	6	0		0	Record output and field lengths
+283	V124	DBSPACE	overlay		-d -O1 -k -Yo	DBSPACE_TEXT	699B0	2325	2B6B0	18	0	DATA.C	2	Free record space by size and position
+284	V125	DBADDKEY	overlay		-d -O1 -k -Yo	DBADDKEY_TEXT	6A330	205	2B730	2	0	DATA.C	7	Record index updates
+285	V126	DBPACK	overlay		-d -O1 -k -Yo	DBPACK_TEXT	6A410	173	2B760	1	0		0	Build a composite key
+286	V127	DBINIT	overlay		-d -O1 -k -Yo	DBINIT_TEXT	6A4D0	75	2B790	1	0	DATA.C	5	Database startup

@@ -1,0 +1,23 @@
+/* DTR DSR. */
+
+extern int far PortIn();
+extern int far PortOut();
+
+int far DtrDsr(char far *port, int value)
+{
+    int status;
+    char far *uart;
+
+    uart = (*(char far * far *)port);
+    if (value) {
+        (*(int far *)(uart + 20)) = 1;
+        (*(int far *)(uart + 22)) = 32;
+    } else {
+        (*(int far *)(uart + 20)) = 0;
+        (*(int far *)(uart + 22)) = 0;
+    }
+    status = PortIn((*(int far *)(uart + 10)) + 4);
+    status |= 1;
+    PortOut((*(int far *)(uart + 10)) + 4, status);
+    return 0;
+}

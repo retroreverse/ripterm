@@ -1,0 +1,1853 @@
+; RIPterm modules in link order.
+; module name group [attributes] : compiler switches
+; Each source names its entry point.  Public lists give overlay order.
+module RIPTERM root : -d -O1 -k
+  MAIN.C main
+module RIPSTYLE root : -d -O1 -k
+  SOLIDPEN.C SolidPen
+  CHARSIZE.C SetCharSize
+  ICONERR.C IconError
+  DATA.C
+module HOTKEY root : -d -O1 -k
+  HOTKEY.C FindHotKey
+  PREVTAB.C PrevTab
+  NEXTTAB.C NextTab
+  LASTCHAR.C LastRipChar
+  SENDLINE.C SendLine
+  CLRREPLY.C ResetReply
+  PAUSPORT.C PausePort
+  RESUPORT.C ResumePort
+module ARTWORK root
+  DATA.C
+module RIPINIT root : -d -O1 -k
+  SAMEPATT.C SamePattern
+  INITPEN.C InitPen
+  FULLMOU.C FullMouse
+  GRAPHMEM.C _graphgetmem
+module RIPUTIL root : -d -O1 -k
+  SENDCTRL.C SendControl
+  WRITATTR.C WriteAttr
+  UNQUOTE.C Unquote
+  UNQUBARS.C UnquoteBars
+  COLPIXEL.C ColPixels
+  ROWPIXEL.C RowPixels
+  CELLHEIG.C CellHeight
+  CELLWIDT.C CellWidth
+  SCREENX.C ScreenX
+  SCREENY.C ScreenY
+  HASTEXT.C HasText
+  FINNOCAS.C FindNoCase
+  JUSTLEFT.C JustifyLeft
+  SYSTFACE.C SystemFace
+  BEGIPAIN.C BeginPaint
+  ENDPAINT.C EndPaint
+  COLOTEXT.C ColorText
+  BTNCOLOR.C ButtonColor
+  FREEBLK.C FreeBlock
+  CARRIER.C Carrier
+  SORTCORN.C SortCorners
+  KEYWAITI.C KeyWaiting
+  ICONSTRI.C IconStride
+module TERMVARS root
+  DATA.C
+module STATUS root : -d -O1 -k
+  SAVESTAT.C SaveStatus
+  RESTSTAT.C RestoreStatus
+  COVESTAT.C CoverStatus
+  FRAMSTAT.C FrameStatus
+  PRESSTAT.C PressStatus
+  STATKEY.C StatusClick
+  STATDIVI.C StatusDivider
+  LINKSTAT.C LinkStatus
+  STATTEXT.C StatusText
+  DRAWSTAT.C DrawStatus
+  TOGSTAT.C ToggleStatus
+  SHOWSTAT.C ShowStatus
+  HIDESTAT.C HideStatus
+  DATA.C
+module EGASCAN root assembled
+  MAPPAL.ASM MapPalette
+  SETPAL.ASM SetPalette
+  INSCALIN.ASM InitScanLines
+  PLOTROW.ASM PlotRow
+module ANSI root : -d -O2 -k
+  DECOATTR.C DecodeAttr
+  RESEANSI.C ResetAnsi
+  ENDESCAP.C EndEscape
+  READESCA.C ReadEscape
+  BACKFILL.C BackFill
+  DOESCAPE.C DoEscape : -d -O2 -O-v -k
+  ERASESCR.C EraseScreen
+  ERASLINE.C EraseLine
+  INSCHARS.C InsertChars
+  DELCHARS.C DeleteChars
+  INSLINES.C InsertLines
+  DELLINES.C DeleteLines
+  BRIGHINK.C BrightInk
+  DATA.C
+module KEYMAP root : -d -O1 -k
+  XLATKEY.C TranslateKey
+  FINDMACR.C FindMacro
+  DATA.C
+module HISTORY root : -d -O2 -k
+  DROPHIST.C DropHistory
+  GETMEM.C GetMemory
+  NEHISLIN.C NewHistoryLine
+  LAHISLIN.C LastHistoryLine
+  ADHISTEX.C AddHistoryText
+  HISTSIZE.C HistorySize
+module SCROLL root : -d -O2 -k
+  FILLPLAN.C FillPlanes
+  MOVROWUP.C MoveRowsUp
+  MOROWDOW.C MoveRowsDown
+  SCROLLUP.C ScrollUp
+  SCRLDOWN.C ScrollDown
+  SHIFTWIN.C ShiftWindow
+  DATA.C
+module FONTREAD root : -d -O1 -k
+  READFONT.C ReadFont
+  DATA.C
+module VECTOR root
+  DRAWVECT.C DrawVector : -d -O1 -k
+  DATA.C
+module BUTTON root
+  DRAWBTN.C DrawButton : -d -O1 -k
+  DATA.C
+module RIPVARS root : -d -O1 -k
+  MOUSECOL.C MouseColumn
+  MOUSEROW.C MouseRow
+  ASSIFIEL.C AssignField
+  VALINAME.C ValidName
+  SPLIFIEL.C SplitField
+  LIMITEXT.C LimitText
+  EXPAHOST.C ExpandHost
+  CHARDELA.C CharDelay
+  CLRFIELD.C ClearFields
+  COPYFIEL.C CopyField
+  SKIPFIEL.C SkipField
+  FREEFIEL.C FreeFields
+  ALLOFIEL.C AllocFields
+  SENDHOST.C SendHost
+  HOSTCMD.C HostCommand
+  LOOKUVAR.C LookupVar
+  READVAR.C ReadVar
+  SETVAR.C SetVar
+  STOREVAR.C StoreVar
+  ASKVALUE.C AskValue
+  PARSPROM.C ParsePrompt
+  PARSEVAR.C ParseVar
+  SAVEWIN.C SaveWindow
+  LOADWIN.C LoadWindow
+  PUSHWIN.C PushWindow
+  POPWIN.C PopWindow
+  NEXTTOKE.C NextToken
+  SAVECLIP.C SaveClipboard
+  CLRCLIP.C ClearClipboard
+  LOADCLIP.C LoadClipboard
+  SATEXSTA.C SaveTextState
+  RETEXSTA.C RestoreTextState
+  EXPANVAR.C ExpandVar
+  SENDSTR.C SendString
+  DATA.C
+module BTNGRP root : -d -O1 -k
+  ISDIGI36.C IsDigit36
+  DIGIT36.C Digit36
+  CHKDIGIT.C CheckDigits
+  REABAS36.C ReadBase36
+  BUTTONAT.C ButtonAt
+  GROUPBTN.C GroupButton
+  MARKBTN.C MarkButton
+  INVEGROU.C InvertGroup
+  INVERBTN.C InvertButton
+  SELGROUP.C SelectGroup
+  SABTNTEX.C SaveButtonText
+  JOBTNTEX.C JoinButtonText
+  SENDGROU.C SendGroup
+  BTNCMD.C ButtonCommand
+  DATA.C
+module RIPPARSE root
+  OPCODE.C FindOpcode : -d -O1 -k
+  DIGITS.C ScanDigits : -d -O1 -k
+  PARSERIP.C ParseRip : -d -O1 -k
+module XFERWIN root : -d -O1 -k
+  SHADEBOX.C ShadeBox
+  RAISEBOX.C RaisedBox
+  INSETBOX.C InsetBox
+  FILEFRAM.C FileFrame
+  PROGRBAR.C ProgressBar : -d -O1 -k -B
+  CLRFIELD.C ClearField
+  FIELTEXT.C FieldText
+  FIELDINK.C FieldInk
+  FILEFIEL.C FileField
+  SHOWNUM.C ShowNumber
+  SHOWTIME.C ShowTime
+  SHOWRATE.C ShowRate
+  XFERMSG.C XferMessage
+  XFERSTAT.C XferStatus
+  DOSCLOCK.C DosClock
+  STARCLOC.C StartClock
+  UPDAXFER.C UpdateXfer
+  SAMEFILE.C SameFile : -d -O1 -k -Z-
+  OPENSTRE.C OpenStream
+  OPENDOWN.C OpenDownload
+  OPENUPLO.C OpenUpload
+  WORKING.C Working
+  RECVNAME.C ReceiveName
+  SENDNAME.C SendName
+  UNIQNAME.C UniqueName
+  JOINPATH.C JoinPath
+  CLEAPATH.C CleanPath
+  DATA.C
+module PRINTER root : -d -O1 -k
+  PRINERRO.C PrintError
+  PRINCHAR.C PrintChar
+  PRINLINE.C PrintLine
+  PRNREADY.C PrinterReady
+  PRNTIMEO.C PrinterTimeout
+  PRNOFFLI.C PrinterOffline
+  PRNPAPER.C PrinterPaper
+  PRNBUSY.C PrinterBusy
+  PRNDONE.C PrinterDone
+  ECHOPRN.C EchoPrinter
+  DATA.C
+module SOUND root : -d -O1 -k
+  TERMBELL.C TermBell
+  KEYCLICK.C KeyClick
+  CHIRP.C Chirp
+  WARNBELL.C WarningBell
+  THUMP.C Thump
+  RINGBELL.C RingBell
+  TRILL.C Trill
+  TONEDOWN.C ToneDown
+  TONEUP.C ToneUp
+module UART root : -d -O1 -k
+  MODESTAT.C ModemStatus
+  LINEERRO.C LineErrors
+  CLRERROR.C ClearErrors
+  SETLINE.C SetLine
+  INITUART.C InitUart
+  SETDTR.C SetDtr
+  SETRTS.C SetRts
+  RESTUART.C RestoreUart
+  CLOSUART.C CloseUart
+  WRITCHAR.C WriteChar
+  WRITEBUF.C WriteBuffer
+  WAITTX.C WaitTx
+  TXSPACE.C TxSpace
+  TXCOUNT.C TxCount
+  RXSPACE.C RxSpace
+  RXCOUNT.C RxCount
+  RTSCTS.C RtsCts
+  DTRDSR.C DtrDsr
+  READBUF.C ReadBuffer
+  PEEKCHAR.C PeekChar
+  STOPINPU.C StopInput
+  COPYRING.C CopyRing
+  HOOKUART.C HookUart
+  BINDUART.C BindUart
+  OPENUART.C OpenUart
+  SETHW.C SetHardware
+  GETHW.C GetHardware
+  SETFIFO.C SetFifo
+  SETTRIGG.C SetTrigger
+  DATA.C
+module COMCHECK root : -d -O1 -k
+  PORTCHK.C PortCheck
+module UARTIRQ root
+  RECVIRQ.ASM ReceiveIrq
+module XFER root : -d -O1 -k
+  STARXFER.C StartXfer
+  XFERLOG.C XferLog
+  ENDXFER.C EndXfer
+  WAITINPU.C WaitInput
+  OPXFEFIL.C OpenXferFile
+  ABORXFER.C AbortXfer
+  BASENAME.C BaseName
+  DATA.C
+module TXWAIT root
+  PUTTIMED.C PutTimed : -d -O1 -k
+  WRITTIME.C WriteTimed : -d -O1 -k
+  DATA.C
+module ICONBTN root
+  PAICOBTN.C PaintIconButton : -d -O1 -k
+  DATA.C
+module FOCUS root : -d -O1 -k
+  FOCURECT.C FocusRect
+  FOCUSON.C FocusOn
+  FOCUSOFF.C FocusOff
+module RIPRESET root : -d -O1 -k
+  CLEARRIP.C ClearRip
+  APPLYPEN.C ApplyPen
+  LOADPAL.C LoadPalette
+  SELFONT.C SelectFont
+  RESETSCR.C ResetScreen
+  DATA.C
+module VIEWPORT root : -d -O1 -k
+  TEXTWIN.C TextWindow
+  CLRGRAPH.C ClearGraphics
+  CLRVIEW.C ClearView
+module MOUSEKEY root : -d -O1 -k
+  MOUCLICK.C MouseAction
+module RIPFILE root : -d -O1 -k
+  PLAYRIP.C PlayRip
+module SENDKEY root : -d -O1 -k
+  SENDKEYS.C SendKeys
+  SENDASCI.C SendAscii
+  KEYUP.C KeyUp
+  KEYDOWN.C KeyDown
+  KEYLEFT.C KeyLeft
+  KEYRIGHT.C KeyRight
+  KEYHOME.C KeyHome
+  KEYEND.C KeyEnd
+  KEYINS.C KeyIns
+  KEYDEL.C KeyDel
+  KEYPGUP.C KeyPgUp
+  KEYPGDN.C KeyPgDn
+  KEYESCP.C KeyEscP
+  KEYESCQ.C KeyEscQ
+  KEYESCR.C KeyEscR
+  KEYESCS.C KeyEscS
+  KEYESCT.C KeyEscT
+  KEYESCU.C KeyEscU
+  KEYMENU.C KeyMenu
+  KEYUPLOA.C KeyUpload
+  KEYDOWNL.C KeyDownload
+  KEYESCL.C KeyEscL
+  DATA.C
+module TERMINAL root
+  TERMINAL.C Terminal : -d -O1 -k
+module MOUSEBTN root : -d -O1 -k
+  HITBTN.C HitButton
+  TRACKBTN.C TrackButton
+  FLASHBTN.C FlashButton
+  CLICKBTN.C ClickButton
+  DATA.C
+module WORDWRAP root : -d -O1 -k
+  DRAWWORD.C DrawWords
+  MEASFACE.C MeasureFace
+  RESEMARG.C ResetMargins
+  WRAPTEXT.C WrapText
+  DATA.C
+module CURSOR root : -d -O1 -k
+  ERASSTAT.C EraseStatus
+  REFRSTAT.C RefreshStatus
+  SUSPEMOU.C SuspendMouse
+  POLLMOU.C PollMouse
+  RESUMMOU.C ResumeMouse
+  CARERECT.C CaretRect
+  PAINCARE.C PaintCaret
+  SHOWCARE.C ShowCaret
+  BLINCARE.C BlinkCaret
+  HIDECARE.C HideCaret
+  DATA.C
+module TERMOUT root : -d -O1 -k
+  CAPTCHAR.C CaptureChar
+  DRAWCHAR.C DrawChar : -d -O2 -k
+  ECHOCHAR.C EchoChar : -d -O2 -k
+  TERMCHAR.C TermChar : -d -O2 -k
+  SENDCHAR.C SendChar : -d -O2 -k
+  APPENRIP.C AppendRip
+  DATA.C
+module RIPSCRIP root : -d -O1 -k
+  POLYLINE.C Polyline
+  RIPCMD.C RipCommand
+  DATA.C
+module FILEINFO root
+  FILEQUER.C FileQuery : -d -O1 -k
+  DATA.C
+module HOSTKEY root : -d -O1 -k
+  HOSTPTR.C HostPointer
+  UPPEHOST.C UpperHost
+  FOLDREPL.C FoldReply
+module RIPINPUT root
+  RIPINPUT.ASM RipInput
+module GLYPH root : -d -O1 -k
+  FONTMETR.C FontMetrics
+  MAKEGLYP.C MakeGlyph : -d -O2 -k
+  DATA.C
+module DOSPATH root
+  CHKPATH.C CheckPath : -d -O1 -k
+module RIPTABLE root : -d -O1 -k
+  PARATABL.C ParamTable
+  SCANPARA.C ScanParam
+  PARASIZE.C ParamSize
+  DATA.C
+module RIPDRAW root : -d -O1 -k
+  DRAWBORD.C DrawBorder
+  DRAWLINE.C DrawLine
+module RIPFIELD root : -d -O1 -k
+  FRRIPFIE.C FreeRipFields
+  FINDFIEL.C FindField
+  DATA.C
+module ICONPATH root : -d -O1 -k
+  ICONPATH.C IconPath
+  FINDICON.C FindIcon
+  DATA.C
+module CLIPBRD root : -d -O1 -k
+  WRITICON.C WriteIcon
+  COPYIMG.C CopyImage
+  PASTEIMG.C PasteImage
+  DATA.C
+module ICON root : -d -O1 -k
+  MISSICON.C MissingIcon
+  READICON.C ReadIcon
+  DATA.C
+module SHELL root : -d -O1 -k
+  DOSSHELL.C DosShell
+  RUNPROGR.C RunProgram
+  DATA.C
+module EXECVARS root
+  DATA.C
+module CORNERS root : -d -O1 -k
+  BOXCORNE.C BoxCorners
+module SWAP root word
+  SWAPSTUB.ASM SwapStub
+  DATA.C
+module FLUSHCOM library
+  FLUSINPU.C FlushInput : -d -O1 -k
+module ESCAPE library : -d -O1 -k
+  SETESCAP.C SetEscape
+  DATA.C
+module PORT library : -d -O1 -k
+  NOCTRL.C NoControl
+  NOSTATUS.C NoStatus
+  NOCMD.C NoCommand
+  NOCOUNT.C NoCount
+  NOREQUES.C NoRequest
+  NODUMP.C NoDump
+  CLOSPORT.C ClosePort
+  CLPORERR.C ClearPortError
+  CLOSPOR2.C ClosePorts
+  LINKPORT.C LinkPort
+  UNLIPORT.C UnlinkPort
+  ERROPORT.C ErrorPort
+  DATA.C
+module SIGNALS library : -d -O1 -k
+  TESTDSR.C TestDsr
+  TESTCARR.C TestCarrier
+  TESTRING.C TestRing
+  TESTCTS.C TestCts
+module RXEMPTY library : -d -O1 -k
+  RXEMPTY.C RxEmpty
+module TXEMPTY library : -d -O1 -k
+  TXEMPTY.C TxEmpty
+module RXWAIT library : -d -O1 -k
+  GETTIMED.C GetTimed
+module COMSTR library : -d -O1 -k
+  PORTSTR.C PortString
+module COMHOOK library : -d -O1 -k
+  NULLHOOK.C NullHook
+  SEPORHOO.C SetPortHook
+  CAPORHOO.C CallPortHook
+  DATA.C
+module FILETIME library : -d -O1 -k
+  JULIADAY.C JulianDay
+  SPLIDATE.C SplitDate
+  CLOSSTAM.C CloseStamped
+  FILESTAM.C FileStamp
+  PACKDATE.C PackDate
+module BIOSDATA library : -d -O1 -k
+  BIOSSEGM.C BiosSegment
+  DATA.C
+module COMALLOC library : -d -O1 -k
+  ALLOCHAN.C AllocChannel
+  FREECHAN.C FreeChannel
+  ALLOPORT.C AllocPort
+  FREEPORT.C FreePort
+  ALLOCRX.C AllocRx
+  FREERX.C FreeRx
+  ALLOCTX.C AllocTx
+  FREETX.C FreeTx
+  ALLOXFER.C AllocXfer
+  FREEXFER.C FreeXfer
+module CRC16 library : -d -O1 -k
+  CRC16BLK.C Crc16Block
+  CRC16CHA.C Crc16Char
+  DATA.C
+module CRC32 library : -d -O1 -k
+  CRC32BLK.C Crc32Block
+  CRC32CHA.C Crc32Char
+  DATA.C
+module COMLIMIT library
+  DATA.C
+module FILEHOOK library : -d -O1 -k
+  FILEOPEN.C FileOpen
+  SEFILOPE.C SetFileOpen
+  DATA.C
+module TICKS library : -d -O1 -k
+  WAITTICK.C WaitTicks
+  WAITMILL.C WaitMillis
+module DOSVER library
+  DOSENVIR.C DosEnvironment : -d -O1 -k
+  DATA.C
+module FILELIST library : -d -O1 -k
+  NEFILLIS.C NewFileList
+  NEFILSPE.C NextFileSpec
+  BUFILLIS.C BuildFileList
+  FRFILLIS.C FreeFileList
+module HAYES library : -d -O1 -k
+  MODERESE.C ModemReset
+  APPENNUM.C AppendNumber
+  SETREG.C SetRegister
+  AUTOANSW.C AutoAnswer
+  RINGCOUN.C RingCount
+  ESCACHAR.C EscapeChar
+  RETUCHAR.C ReturnChar
+  FEEDCHAR.C FeedChar
+  ERASCHAR.C EraseChar
+  DIALWAIT.C DialWait
+  CARRWAIT.C CarrierWait
+  COMMWAIT.C CommaWait
+  CARRTIME.C CarrierTime
+  DROPTIME.C DropTime
+  TONETIME.C ToneTime
+  GUARTIME.C GuardTime
+  READS13.C ReadS13
+  READS14.C ReadS14
+  READS15.C ReadS15
+  GOONLINE.C GoOnline
+  DIALMETH.C DialMethod
+  DIALNUM.C DialNumber
+  REDIAL.C Redial
+  DIALREVE.C DialReverse
+  DIALCMD.C DialCommand
+  ANSWER.C Answer
+  MODEOPTI.C ModemOption
+  ATCARRIE.C AtCarrier
+  ATECHO.C AtEcho
+  ATDUPLEX.C AtDuplex
+  ATHOOK.C AtHook
+  ATSPEAKE.C AtSpeaker
+  ATQUIET.C AtQuiet
+  ATRESULT.C AtResult
+  ATVERBOS.C AtVerbose
+  SEREPTIM.C SetReplyTime
+  SEREPHOO.C SetReplyHook
+  SEESCKEY.C SetCancelKey
+  SEMODTIM.C SetModemTime
+  ATCMD.C AtCommand
+  WRITECMD.C WriteCommand
+  READREGI.C ReadRegister
+  READREPL.C ReadReply
+  DATA.C
+module PORTTAB library : -d -O1 -k
+  PORTINFO.C PortInfo
+module IRQLEVEL library : -d -O1 -k
+  IRQPRIOR.C IrqPriority
+module COMTABLE library
+  DATA.C
+module COMPARAM library : -d -O1 -k
+  PORTPARA.C PortParam
+  PARSLINE.C ParseLine
+module COMIDLE library : -d -O1 -k
+  COMIDLE.C ComIdle
+  SEIDLHOO.C SetIdleHook
+  DATA.C
+module IRQ library : -d -O1 -k
+  RELEIRQS.C ReleaseIrqs
+  INSTIRQ.C InstallIrq
+  FINDIRQ.C FindIrq
+  REMOVIRQ.C RemoveIrq
+  DATA.C
+module KEYBOARD library : -d -O1 -k
+  COUNBREA.C CountBreak
+  RESTBREA.C RestoreBreak
+  SETBREAK.C SetBreak
+  ENHAKEYS.C EnhancedKeys
+  INITKEYS.C InitKeys
+  CHKBREAK.C CheckBreak
+  READKEY.C ReadKey
+  KEYREADY.C KeyReady
+  KEYFLAGS.C KeyFlags
+  PEEKKEY.C PeekKey
+  RESEKEYS.C ResetKeys
+  BASIKEYS.C BasicKeys
+  DATA.C
+module CANCEL library : -d -O1 -k
+  CHKESC.C CheckCancel
+  SEESCHOO.C SetCancelHook
+  DATA.C
+module MSTIMER library
+  MILLIS.C Millis : -d -O1 -k
+  DATA.C
+module TIMESLCE library : -d -O1 -k
+  HASWINDO.C HasWindows
+  HADESVIE.C HasDesqView
+  YIELWIND.C YieldWindows
+  YIDESVIE.C YieldDesqView
+  DATA.C
+module XFERKEY library : -d -O1 -k
+  XFERKEY.C XferKey
+  SEXFEKEY.C SetXferKey
+  DATA.C
+module COMERROR library
+  PORTERRO.C PortError : -d -O1 -k
+  DATA.C
+module IODELAY library assembled word
+  IODELAY.ASM IoDelay
+module PORTIO library assembled word
+  IRQON.ASM IrqOn
+  IRQOFF.ASM IrqOff
+  PORTIN.ASM PortIn
+  PORTOUT.ASM PortOut
+module IRQSTUB library assembled word
+  IRQRETUR.ASM IrqReturn
+  IRQDISPA.ASM IrqDispatch
+  IRQENTRY.ASM IrqEntry
+  DATA.ASM
+module KEYTEST library assembled word
+  BIKEYREA.ASM BiosKeyReady
+module LISTNEXT library : -N
+  LISTNEXT.C ListNext
+module GETIMAGE library : -N
+  IMGALLOC.C ImageAllocator
+  GETIMAGE.C GetImage
+module GETLIMIT library : -N
+  GETBOUND.C GetBounds
+  DATA.C
+module GUIVARS library segment=CONST
+  DATA.ASM
+module HELPCALL library : -N
+  CALLHELP.C CallHelp
+module HOTLABEL library : -N
+  LABECOLO.C LabelColors
+  DRAWLABE.C DrawLabel
+  PLAILABE.C PlainLabel
+  DATA.C
+module FILLBOX library : -N
+  FILLPANE.C FillPanel
+module BEVEL library : -N
+  BEVEL.C Bevel
+  RAISEDGE.C RaiseEdge
+  LOWEEDGE.C LowerEdge
+module ZOOM library : -N
+  ZOOMBOX.C ZoomBox
+module RIM library : -N
+  DRAWRIM.C DrawRim
+module LISTADD library : -N
+  LISTADD.C ListAdd
+module LISTDEL library : -N
+  LISTDEL.C ListDelete
+module LISTFREE library : -N
+  LISTFREE.C ListFree
+module LISTFWD library : -N
+  LISTFORW.C ListForward
+module MOUSTAT library : -N
+  READMOU.C ReadMouse
+  DATA.C
+module WORDEND library : -N
+  WORDEND.C WordEnd
+module DEFTYPE library : -N
+  DEFEXT.C DefaultExt
+module STRIPDIR library : -N
+  STRIPDIR.C StripDir
+  DATA.C
+module OUTLINE library : -N
+  RAISERIM.C RaisedRim
+module FRAME library : -N
+  DRAWFRAM.C DrawFrame
+module RAISEBOX library : -N
+  RAISCORN.C RaisedCorners
+module HELPKEY library : -N
+  HELPKEY.C HelpKey
+module ESCKEY library : -N
+  ESCAPKEY.C EscapeKey
+module LISTPUT library : -N
+  LISTAPPE.C ListAppend
+module LISTPREV library : -N
+  LISTPREV.C ListPrev
+module LISTBACK library : -N
+  LISTBACK.C ListBack
+module MOVEMOU library : -N
+  MOVEMOU.C MoveMouse
+module LIMITMOU library : -N
+  LIMITMOU.C LimitMouse
+module FREEMOU library : -N
+  FREEMOU.C FreeMouse
+module GETMOUSE library : -N
+  GETMOUSE.C GetMouse
+module INITMOU library : -N
+  INITMOU.C InitMouse
+module SHOWMOU library : -N
+  SHOWMOU.C ShowMouse
+module HIDEMOU library : -N
+  HIDEMOU.C HideMouse
+module RIGHTBTN library : -N
+  RIGHTBTN.C RightButton
+module LEFTBTN library : -N
+  LEFTBTN.C LeftButton
+module TRIM library : -N
+  TRIM.C Trim
+module POLLKEY library : -N
+  POLLKEY.C PollKey
+module TODAY library : -N
+  TODAY.C Today
+module EXISTS library : -N
+  FILEEXIS.C FileExists
+  DATA.C
+module YESNO library : -N
+  YESNO.C YesNo
+  DATA.C
+module STRCOUNT library : -N
+  COUNCHAR.C CountChar
+module TMPNAME library : -N
+  TEMPNAME.C TempName
+  DATA.C
+module SETZOOM library : -N
+  SETZOOM.C SetZoom
+module LOWRIM library : -N
+  SUNKERIM.C SunkenRim
+module PTRON library : -N
+  PTRON.C PointerOn
+module PTROFF library : -N
+  PTROFF.C PointerOff
+module SETPOS library : -N
+  SEMOUPOS.C SetMousePos
+module MOUSHOWN library : -N
+  MOUSHOWN.C MouseShown
+module MOUSW library : -N
+  MOUSWITC.C MouseSwitch
+module MOUPAGE library : -N
+  MOUPAGE.C MousePage
+module MOUCALL library : -N
+  MOUCALL.C MouseCall
+module XLIMIT library : -N
+  LIMITX.C LimitX
+module YLIMIT library : -N
+  LIMITY.C LimitY
+module PANEL library : -N
+  PANEL.C Panel
+module QUAD library : -N
+  FILLQUAD.C FillQuad
+module INDENT library : -N
+  INDENT.C Indent
+module MAXLABEL library : -N
+  MAXLABEL.C MaxLabel
+module SKIPSP library : -N
+  SKIPSPAC.C SkipSpaces
+module WORDS library : -N
+  COUNWORD.C CountWords
+module CHOMP library : -N
+  STRIPEOL.C StripEol
+module RTRIM library : -N
+  TRIMRIGH.C TrimRight
+module LTRIM library : -N
+  TRIMLEFT.C TrimLeft
+module FORMAT library : -N
+  FORMAT.C Format
+  DATA.C
+module SWAPINT library : -N
+  SWAPINT.C SwapInt
+module PERCENT library : -N
+  PERCENT.C Percent
+module SETHELP library : -N
+  SETHELP.C SetHelp
+module SETMOUSE library : -N
+  SETMOUSE.C SetMouse
+module EGABLIT last para class=
+  COPYPLAN.ASM CopyPlanes
+  MOVEPLAN.ASM MovePlanes
+  BACKPLAN.ASM BackPlanes
+  SETSHIFT.ASM SetShift
+  CLRSHIFT.ASM ClearShift
+  PUTGLYPH.ASM PutGlyph
+  PLOTGLYP.ASM PlotGlyph
+  MASKGLYP.ASM MaskGlyph
+  BLITGLYP.ASM BlitGlyph
+  XORGLYPH.ASM XorGlyph
+module CHOOSE overlay : -d -O1 -k -Yo
+  CHOICEAT.C ChoiceAt
+  SAVECHOI.C SaveChoice
+  CHOIKEYS.C ChoiceKeys
+  FINDCHOI.C FindChoice
+  CHOOSE.C Choose
+  DATA.C
+  public ChoiceAt SaveChoice ChoiceKeys FindChoice Choose
+module MESSAGE overlay
+  MESSAGE.C Message : -d -O1 -k
+  DATA.C
+  public Message
+module QUESTION overlay
+  QUESTION.C Question : -d -O1 -k
+  public Question
+module MOUSE overlay : -d -O1 -k -Yo
+  DLGMOU.C DialogMouse
+  public DialogMouse
+module PROMPT overlay
+  PROMPT.C Prompt : -d -O1 -k
+  DATA.C
+  public Prompt
+module NOTICE overlay : -d -O1 -k -Yo
+  NOTICE.C Notice
+  DATA.C
+  public Notice
+module WINDOW overlay : -d -O1 -k -Yo
+  FREEWIN.C FreeWindow
+  HIDEWIN.C HideWindow
+  NEWWIN.C NewWindow
+  CLOSEWIN.C CloseWindow
+  OPENWIN.C OpenWindow
+  SHOWWIN.C ShowWindow
+  WRITPANE.C WritePanes
+  READPANE.C ReadPanes
+  FREEPANE.C FreePanes
+  SAVEPANE.C SavePanes
+  RESTPANE.C RestorePanes
+  SPLIPANE.C SplitPanes
+  SIZEPANE.C SizePanes
+  ALLOPANE.C AllocPanes
+  INITPANE.C InitPanes
+  DATA.C
+  public WritePanes ReadPanes FreePanes SavePanes RestorePanes SplitPanes
+  public SizePanes AllocPanes InitPanes NewWindow ShowWindow HideWindow
+  public OpenWindow FreeWindow CloseWindow
+module DLGKEY overlay : -d -O1 -k -Yo
+  DLGKEY.C DialogKey
+  BTNKEY.C ButtonKey : -d -O1 -k -Yo -Z
+  DEFBTN.C DefaultButton
+  DODIALOG.C DoDialog : -d -O1 -k
+  public DialogKey ButtonKey DefaultButton DoDialog
+module DIALOG overlay : -d -O1 -k -Yo
+  BTNRECT.C ButtonRect
+  SHOWBTN.C ShowButton : -d -O1 -k
+  FRBTNIMG.C FreeButtonImage
+  SHOWBUTT.C ShowButtons
+  PAINLABE.C PaintLabel
+  BTNLABEL.C ButtonLabel
+  DATA.C
+  public ButtonRect ShowButton FreeButtonImage ShowButtons PaintLabel
+  public ButtonLabel
+module TEXTSIZE overlay
+  LABESIZE.C LabelSize : -d -O1 -k -Yo
+  DATA.C
+  public LabelSize
+module WORKBUF overlay : -d -O1 -k -Yo
+  ALLOWORK.C AllocWork
+  public AllocWork
+module TITLE overlay : -d -O1 -k -Yo
+  TITLFRAM.C TitleFrame
+  TITLRECT.C TitleRect
+  DRAWTITL.C DrawTitle
+  public TitleFrame TitleRect DrawTitle
+module TABORDER overlay
+  NEXTBTN.C NextButton : -d -O1 -k -Yo
+  PREVBTN.C PrevButton : -d -O1 -k -Yo
+  public NextButton PrevButton
+module ERROR overlay : -d -O1 -k -Yo
+  ERRORBOX.C ErrorBox
+  DATA.C
+  public ErrorBox
+module LOWMEM overlay : -d -O1 -k -Yo
+  LOWMEM.C LowMemory
+  DATA.C
+  public LowMemory
+module EDITLINE overlay : -d -O1 -k -Yo
+  EDITMODE.C EditMode
+  EDITMETR.C EditMetrics
+  EDITLINE.C EditLine
+  EDITCHAR.C EditChar
+  MOVECARE.C MoveCaret
+  EDITCARE.C EditCaret
+  BLANCELL.C BlankCell
+  EDITKEY.C EditKey
+  EDITPRIN.C EditPrint
+  SHOWEDIT.C ShowEdit
+  EDITPRI2.C EditPrintf
+  SHOWENT.C ShowEntry
+  PAINEDIT.C PaintEdit
+  PAINTENT.C PaintEntry
+  DATA.C
+  public EditMetrics EditLine EditChar MoveCaret EditCaret BlankCell EditKey
+  public EditPrint ShowEdit EditPrintf ShowEntry PaintEdit PaintEntry
+  public EditMode
+module DLGHOOK overlay : -d -O1 -k -Yo
+  DLGHOOK.C DialogHook
+  public DialogHook
+module APPS overlay : -d -O1 -k -Yo
+  RUAPPMEN.C RunAppMenu
+  RUNAPP.C RunApp
+  CREAAPPS.C CreateApps
+  OPENAPPS.C OpenApps
+  READAPP.C ReadApp
+  WRITEAPP.C WriteApp
+  LISTAPPS.C ListApps
+  EDITAPPS.C EditApps
+  INAPPBUT.C InitAppButtons
+  REAPPBUT.C ReadAppButtons
+  EDITAPP.C EditApp
+  DATA.C
+  public RunAppMenu EditApps EditApp CreateApps OpenApps ReadApp WriteApp
+  public ReadAppButtons InitAppButtons ListApps RunApp
+module SCRIPT overlay : -d -O1 -k -Yo
+  HOSTCHOI.C HostChoice
+  SCRINAME.C ScriptName
+  DATA.C
+  public ScriptName HostChoice
+module PREFIX overlay : -d -O1 -k -Yo
+  GETPREFI.C GetPrefixes
+  PUTPREFI.C PutPrefixes
+  EDITPREF.C EditPrefixes
+  DATA.C
+  public EditPrefixes GetPrefixes PutPrefixes
+module ABOUT overlay : -d -O1 -k -Yo
+  ABOULINE.C AboutLines
+  ABOUTEXT.C AboutText
+  ABOUPANE.C AboutPanel
+  ABOUTBOX.C AboutBox : -d -O1 -k
+  DATA.C
+  public AboutBox AboutLines AboutText AboutPanel
+module SAVFIELD overlay : -d -O1 -k -Yo
+  WRITFIEL.C WriteField
+  READFIEL.C ReadField
+  SAVEFIEL.C SaveFields
+  LOADFIEL.C LoadFields
+  DATA.C
+  public LoadFields SaveFields WriteField ReadField
+module VARDB overlay : -d -O1 -k -Yo
+  OPENVARS.C OpenVariables
+  CLOSVARS.C CloseVariables
+  GETVAR.C GetVariable
+  PUTVAR.C PutVariable
+  DEFVAR.C DefineVariable
+  LISTVARS.C ListVariables
+  SHOWVARS.C ShowVariables
+  DATA.C
+  public GetVariable PutVariable OpenVariables ListVariables ShowVariables
+  public DefineVariable CloseVariables
+module CMDLINE overlay : -d -O1 -k -Yo
+  ARGS.C ParseArgs
+  BANNER.C Banner
+  USAGE.C Usage
+  INSTICON.C InstallIcons
+  INSTFONT.C InstallFonts
+  TESTDIR.C TestDir
+  CHKDIRS.C CheckDirs
+  DATA.C
+  public CheckDirs InstallIcons TestDir Usage Banner ParseArgs InstallFonts
+module ASCII overlay : -d -O1 -k -Yo
+  LINENUM.C LineNumber
+  ASCISTAT.C AsciiStatus
+  ASCIPOLL.C AsciiPoll
+  ASCIDELA.C AsciiDelay
+  ASCIISND.C SendAsciiFile : -d -O1 -k
+  DATA.C
+  public AsciiPoll LineNumber AsciiStatus AsciiDelay SendAsciiFile
+module AUTORECV overlay : -d -O1 -k -Yo
+  UPDAHELP.C UpdateHelp
+  RECEFILE.C ReceivedFile
+  AUTOXFER.ASM AutoTransfer
+  HOSTXFER.C HostTransfer
+  DATA.C
+  public HostTransfer AutoTransfer ReceivedFile UpdateHelp
+module TRANSFER overlay : -d -O1 -k -Yo
+  RUNEXTEN.C RunExtension
+  XFERLABE.C TransferLabels
+  XFERWIN.C TransferWindow : -d -O1 -k
+  RUBOUT.C Rubout
+  AUTOZMOD.C AutoZmodem : -d -O1 -k
+  DOWNLOAD.C Download : -d -O1 -k
+  UPLOAD.C Upload : -d -O1 -k
+  DATA.C
+  public AutoZmodem Download TransferLabels Upload TransferWindow
+  public RunExtension Rubout
+module CONFIG overlay : -d -O1 -k -Yo
+  SAVECONF.C SaveConfig
+  LOADCONF.C LoadConfig
+  DATA.C
+  public SaveConfig LoadConfig
+module RESOURCE overlay : -d -O1 -k -Yo
+  LOADRESO.C LoadResource
+  BINDIMAG.C BindImages
+  FREEIMAG.C FreeImages
+  READRESO.C ReadResources
+  DATA.C
+  public LoadResource ReadResources BindImages FreeImages
+module KERMIT overlay : -d -O1 -k -Yo
+  KRECEIVE.C KermitReceive
+  KSEND.C KermitSend
+  KRECEIV2.C KReceive
+  KRECINIT.C KReceiveInit
+  KRECFILE.C KReceiveFile
+  KPARDATE.C KParseDate
+  KATTRIBU.C KAttributes
+  KRECDATA.C KReceiveData
+  KINITACK.C KInitAck
+  KACK.C KAck
+  KREPEACK.C KRepeatAck
+  KREPINIT.C KRepeatInit
+  KWRIDATA.C KWriteData
+  KSEND2.C KSend
+  KSENFILE.C KSendFile
+  KSENDHDR.C KSendHeader
+  KREADATA.C KReadData
+  KEXCHANG.C KExchange
+  KPUTPKT.C KPutPacket
+  KGETPKT.C KGetPacket
+  KCHECKSU.C KChecksum
+  KINIPARA.C KInitParams
+  KRETRY.C KRetry
+  KSETPARA.C KSetParams
+  KERROR.C KError
+  DATA.C
+  public KermitReceive KermitSend KPutPacket KGetPacket KInitParams KRetry
+  public KSetParams KError KReceive KSend KReceiveInit KReceiveFile
+  public KReceiveData KInitAck KAck KRepeatAck KRepeatInit KWriteData
+  public KSendFile KSendHeader KReadData KExchange KChecksum
+module XYMODEM overlay : -d -O1 -k -Yo
+  YRECEIVE.C YReceive
+  YSEND.C YSend
+  XRECV1K.C XReceive1K
+  XSEND1K.C XSend1K
+  XRECEIVE.C XReceive
+  XSEND.C XSend
+  RECVBLOC.C ReceiveBlocks
+  SENDBLOC.C SendBlocks
+  SENDBATC.C SendBatch
+  SENDBLK.C SendBlock
+  SENDCHK.C SendCheck
+  SENBLKNO.C SendBlockNo
+  SEBLKTYP.C SendBlockType
+  AWAISTAR.C AwaitStart
+  LOADBLK.C LoadBlock
+  AWAITACK.C AwaitAck
+  SENDEOT.C SendEot
+  RECVBATC.C ReceiveBatch
+  RECVBLK.C ReceiveBlock
+  CHKBLKNO.C CheckBlockNo
+  CHKBLK.C CheckBlock
+  READCHK.C ReadCheck
+  REBLKDAT.C ReadBlockData
+  REABLKNO.C ReadBlockNo
+  REBLKTYP.C ReadBlockType
+  SENDNAK.C SendNak
+  SENDACK.C SendAck
+  DATA.C
+  public YReceive YSend XReceive XReceive1K XSend XSend1K ReceiveBatch
+  public ReceiveBlocks SendBatch SendBlocks CheckBlockNo ReadBlockNo
+  public ReadCheck ReadBlockType ReadBlockData ReceiveBlock SendAck SendNak
+  public CheckBlock AwaitAck AwaitStart LoadBlock SendBlock SendBlockNo
+  public SendCheck SendEot SendBlockType
+module FIRSTUSE overlay : -d -O1 -k -Yo
+  ASKNUM.C AskNumber
+  FIRSSETU.C FirstSetup : -d -O1 -k
+  SETUPPRN.C SetupPrinter
+  DATA.C
+  public AskNumber FirstSetup SetupPrinter
+module COMMANDS overlay : -d -O1 -k -Yo
+  CLRTERM.C ClearTerminal
+  RESETWIN.C ResetWindow
+  RESETEXT.C ResetText
+  RESET.C ResetTerminal
+  INITMODE.C InitModem
+  INITANSW.C InitAnswer
+  REMOFILE.C RemoveFiles
+  CLEATEMP.C CleanTemp
+  HELPIDX.C HelpIndex
+  WRITSETU.C WriteSetup
+  XFERERRO.C TransferError
+  COMMANUM.C CommaNumber
+  CHKLPT.C CheckPrinter
+  DATA.C
+  public CommaNumber TransferError InitAnswer InitModem ClearTerminal
+  public ResetWindow HelpIndex WriteSetup ResetText ResetTerminal CleanTemp
+  public CheckPrinter RemoveFiles
+module SCROLLBK overlay : -d -O1 -k -Yo
+  HISTBOTT.C HistoryBottom
+  HISTTOP.C HistoryTop
+  EARLLINE.C EarlierLine
+  LATELINE.C LaterLine
+  EARLPAGE.C EarlierPage
+  LATEPAGE.C LaterPage
+  CLHISVIE.C ClearHistoryView
+  HISTINK.C HistoryInk
+  HIGHTEXT.C HighlightText
+  HISTTEXT.C HistoryText
+  DRAWHIST.C DrawHistory
+  SCRLHIST.C ScrollHistory
+  HISTDOWN.C HistoryDown
+  HISTUP.C HistoryUp
+  HISTBELL.C HistoryBell
+  OPHISFIL.C OpenHistoryFile
+  CLHISFIL.C CloseHistoryFile
+  WRHISCHA.C WriteHistoryChar
+  OUTPHIST.C OutputHistory
+  SAVEPAGE.C SavePage
+  SAVEHIST.C SaveHistory
+  SEARHIST.C SearchHistory
+  POSHIST.C PositionHistory
+  FINDHIST.C FindHistory
+  FINDAGAI.C FindAgain
+  PRINHIST.C PrintHistory
+  HISTEND.C HistoryEnd
+  HISTHOME.C HistoryHome
+  HISTPGDN.C HistoryPgDn
+  HISTPGUP.C HistoryPgUp
+  HISTNEXT.C HistoryNext
+  HISTPREV.C HistoryPrev
+  CLRSEARC.C ClearSearch
+  VIEWHIST.C ViewHistory
+  HISTINFO.C HistoryInfo
+  FREEHIST.C FreeHistory
+  SCHISBAC.C ScrollHistoryBack
+  DATA.C
+  public CloseHistoryFile OpenHistoryFile FindAgain FindHistory LaterLine
+  public HistoryBottom HistoryTop LaterPage EarlierPage EarlierLine
+  public WriteHistoryChar OutputHistory PositionHistory SearchHistory
+  public ClearHistoryView ClearSearch FreeHistory HighlightText HistoryText
+  public DrawHistory HistoryDown HistoryUp HistoryNext HistoryEnd HistoryBell
+  public HistoryHome HistoryPgDn HistoryPgUp PrintHistory SavePage
+  public HistoryPrev SaveHistory ScrollHistoryBack HistoryInk ViewHistory
+  public HistoryInfo ScrollHistory
+module MENU overlay : -d -O1 -k -Yo
+  MOUMENU.C MouseMenu
+  HILIITEM.C HiliteItem
+  ITEMAT.C ItemAt
+  MENUAT.C MenuAt
+  PULLDOWN.C PullDown
+  DROPMENU.C DropMenu
+  MENUBAR.C MenuBar
+  FIRSITEM.C FirstItem
+  LASTITEM.C LastItem
+  NEXTITEM.C NextItem
+  PREVITEM.C PrevItem
+  KEMENBAR.C KeyMenuBar
+  MENULOCK.C MenuLocks
+  MENUHELP.C MenuHelp
+  PICKHELP.C PickHelp
+  DATA.C
+  public ItemAt MenuAt DropMenu HiliteItem MouseMenu PullDown PickHelp
+  public KeyMenuBar MenuHelp MenuBar MenuLocks FirstItem LastItem NextItem
+  public PrevItem
+module PCX overlay : -d -O1 -k -Yo
+  HUGEOFFS.C HugeOffset
+  READPCX.C ReadPcx
+  PAINTPCX.C PaintPcx
+  DECODPCX.C DecodePcx
+  PCXROW.C PcxRow
+  PCXTITLE.C PcxTitle
+  DATA.C
+  public HugeOffset ReadPcx PaintPcx DecodePcx PcxRow PcxTitle
+module DIAL overlay : -d -O1 -k -Yo
+  DIALDEFA.C DialDefaults
+  HANGUP.C HangUp
+  DIALFIEL.C DialField
+  DIALLABE.C DialLabels
+  DIALTEXT.C DialText
+  DIALMSG.C DialMessage
+  DIALSTAT.C DialStatus
+  NEXTNUM.C NextNumber
+  DIALSTR.C DialString
+  SENDDIAL.C SendDial
+  DIAL.C Dial : -d -O1 -k
+  SYSTEDIR.C SystemDir
+  MANUDIAL.C ManualDial
+  DIALMARK.C DialMarked
+  CLRENT.C ClearEntry
+  DATA.C
+  public NextNumber DialMarked Dial ManualDial DialStatus HangUp ClearEntry
+  public DialText DialDefaults DialMessage DialLabels SystemDir DialField
+  public DialString SendDial
+module PHONE overlay : -d -O1 -k -Yo
+  LIMIPAGE.C LimitPage
+  NUMMARK.C CountMarked
+  MARKEENT.C MarkedEntry
+  MARKENT.C MarkEntry : -d -O1 -k
+  SEPHOROW.C SetPhoneRow
+  CLRROWS.C ClearRows
+  PAINROWS.C PaintRows
+  SHOWROWS.C ShowRows
+  NODIR.C NoDirectory
+  NOSELECT.C NoSelection
+  FMTENT.C FormatEntry
+  LOADPAGE.C LoadPage
+  SELROW.C SelectRow
+  PHONHOME.C PhoneHome
+  PHONEEND.C PhoneEnd
+  PHONPGUP.C PhonePgUp
+  PHONPGDN.C PhonePgDn
+  PHONEUP.C PhoneUp : -d -O1 -k
+  PHONDOWN.C PhoneDown : -d -O1 -k
+  ERASENTR.C EraseEntries
+  MARKRANG.C MarkRange
+  PAINMARK.C PaintMarks
+  CLRMARKS.C ClearMarks
+  SHOWMARK.C ShowMarks
+  PHONEFMT.C PhoneFormat
+  PHONHELP.C PhoneHelp
+  EDITENTR.C EditEntries
+  ROWTEXT.C RowText
+  FREEROWS.C FreeRows
+  ALLOROWS.C AllocRows
+  PHONBOOK.C PhoneBook : -d -O1 -k
+  DATA.C
+  public SetPhoneRow CountMarked MarkedEntry RowText LoadPage FormatEntry
+  public SelectRow PaintMarks MarkEntry ClearRows PhoneBook NoDirectory
+  public PaintRows EditEntries NoSelection LimitPage PhoneDown PhoneEnd
+  public PhoneHelp PhoneHome MarkRange PhonePgDn PhonePgUp PhoneFormat
+  public ClearMarks PhoneUp EraseEntries ShowRows ShowMarks FreeRows
+  public AllocRows
+module PHONEIO overlay : -d -O1 -k -Yo
+  OPENLIST.C OpenListing
+  CLOSLIST.C CloseListing
+  LISTCHAR.C ListingChar
+  PRINTENT.C PrintEntry
+  LISTTEXT.C ListingText
+  PRINTDIR.C PrintDirectory
+  SEARCENT.C SearchEntry
+  POSENT.C PositionEntry
+  FINDENT.C FindEntry
+  OVERWRIT.C Overwrite
+  MERGEDIR.C MergeDirectory
+  ENTUSED.C EntryUsed
+  READDIR.C ReadDirectory
+  COPYENTR.C CopyEntries
+  LOADDIR.C LoadDirectory
+  READPHON.C ReadPhone
+  READENT.C ReadEntry
+  WRTPHONE.C WritePhone
+  WRITEENT.C WriteEntry
+  INITDIR.C InitDirectory
+  OPENDIR.C OpenDirectory
+  CLOSEDIR.C CloseDirectory
+  DATA.C
+  public InitDirectory CloseListing SearchEntry EntryUsed ReadPhone
+  public WritePhone MergeDirectory Overwrite OpenListing OpenDirectory
+  public PrintEntry ReadEntry ReadDirectory ListingText ListingChar
+  public WriteEntry CloseDirectory LoadDirectory FindEntry PrintDirectory
+  public CopyEntries PositionEntry
+module PHONEED overlay : -d -O1 -k -Yo
+  GETENTRY.C GetEntry : -d -O1 -k
+  PUTENTRY.C PutEntry
+  EDITPHON.C EditEntry : -d -O1 -k
+  DATA.C
+  public EditEntry PutEntry GetEntry
+module HELP overlay : -d -O1 -k -Yo
+  CLRTOPIC.C ClearTopics
+  FINDTOPI.C FindTopic
+  PUSHTOPI.C PushTopic
+  POPTOPIC.C PopTopic
+  ADDLINK.C AddLink
+  FREELINK.C FreeLinks
+  SELLINK.C SelectLink
+  CLRLINK.C ClearLink
+  NEXTLINK.C NextLink
+  PREVLINK.C PrevLink
+  LINKUP.C LinkUp
+  LINKDOWN.C LinkDown
+  SHOWHELP.C ShowHelp : -d -O1 -k
+  HELPBOX.C HelpFrame
+  HELPLINE.C HelpLine
+  OPENHELP.C OpenHelp
+  READHELP.C ReadHelp
+  CLOSHELP.C CloseHelp
+  DATA.C
+  public ReadHelp AddLink LinkDown PrevLink NextLink LinkUp FindTopic
+  public PopTopic OpenHelp PushTopic ClearTopics SelectLink CloseHelp
+  public FreeLinks HelpFrame ShowHelp ClearLink HelpLine
+module STARTUP overlay : -d -O1 -k -Yo
+  NEEDMEM.C NeedMemory
+  INITBUFF.C InitBuffers
+  COUNLINE.C CountLines
+  STARGRAP.C StartGraphics
+  CLRALLOC.C ClearAlloc
+  INITTERM.C InitTerminal : -d -O1 -k
+  DATA.C
+  public ClearAlloc InitBuffers StartGraphics CountLines InitTerminal
+  public NeedMemory
+module TITLEPIC overlay : -d -O1 -k -Yo
+  TITLPANE.C TitlePanel
+  CENTTITL.C CenterTitle
+  TITLESCR.C TitleScreen
+  SHOWTITL.C ShowTitle
+  WAITTITL.C WaitTitle
+  DATA.C
+  public WaitTitle TitleScreen ShowTitle CenterTitle TitlePanel
+module ASCIIOPT overlay : -d -O1 -k -Yo
+  GETDELAY.C GetDelays
+  PUTDELAY.C PutDelays
+  EDITDELA.C EditDelays : -d -O1 -k
+  DATA.C
+  public EditDelays PutDelays GetDelays
+module MODEM overlay : -d -O1 -k -Yo
+  STORMODE.C StoreModem
+  LOADMODE.C LoadModem
+  GETMODEM.C GetModem
+  APPLMODE.C ApplyModem
+  EDITMODE.C EditModem
+  DATA.C
+  public ApplyModem GetModem EditModem StoreModem LoadModem
+module CAPTURE overlay : -d -O1 -k -Yo
+  PAUSELOG.C PauseLog
+  CAPTURE.C Capture
+  DATA.C
+  public PauseLog Capture
+module MACRO overlay : -d -O1 -k -Yo
+  MACRLINE.C MacroLine
+  SEMACROW.C SetMacroRow
+  CLMACROW.C ClearMacroRows
+  DRAWMACR.C DrawMacros
+  SHOWMACR.C ShowMacros
+  FREEMACR.C FreeMacro
+  SAMEMACR.C SameMacro
+  ADDMACRO.C AddMacro
+  INITMACR.C InitMacros
+  UNMAMACR.C UnmarkMacros
+  MACRHOME.C MacroHome
+  MACROEND.C MacroEnd
+  MACPAGUP.C MacroPageUp
+  MAPAGDOW.C MacroPageDown
+  SHMARDOW.C ShiftMarksDown
+  MACROUP.C MacroUp
+  SHIMARUP.C ShiftMarksUp
+  MACRDOWN.C MacroDown
+  MACRTEXT.C MacroText
+  CLRMACRO.C ClearMacros
+  COUNMACR.C CountMacros
+  POSMACRO.C PositionMacro
+  REMOMACR.C RemoveMacro
+  DELMACRO.C DeleteMacros
+  COPYMACR.C CopyMacro
+  NEWMACRO.C NewMacro
+  EDITMACR.C EditMacro
+  EDITMARK.C EditMarked
+  SAVEMACR.C SaveMacros
+  READKEYS.C ReadMacros
+  LOADMACR.C LoadMacros
+  FRMACROW.C FreeMacroRows
+  ALMACROW.C AllocMacroRows
+  MACRODLG.C MacroDialog
+  PEMACKEY.C PeekMacroKey
+  GEMACKEY.C GetMacroKey
+  KEYNAME.C KeyName
+  MAKEYNAM.C MacroKeyName
+  DATA.C
+  public PeekMacroKey GetMacroKey KeyName MacroKeyName MacroLine SetMacroRow
+  public InitMacros CountMacros FreeMacro DeleteMacros EditMacro LoadMacros
+  public ReadMacros MacroDown MacroPageDown MacroPageUp MacroEnd MacroHome
+  public SameMacro MacroUp ClearMacros SaveMacros MacroText NewMacro AddMacro
+  public CopyMacro PositionMacro UnmarkMacros ClearMacroRows RemoveMacro
+  public DrawMacros EditMarked ShowMacros MacroDialog ShiftMarksDown
+  public ShiftMarksUp FreeMacroRows AllocMacroRows
+module PORTEDIT overlay : -d -O1 -k -Yo
+  EDITPORT.C EditPorts
+  PORTADDR.C PortAddress
+  DATA.C
+  public PortAddress EditPorts
+module SWITCHES overlay : -d -O1 -k -Yo
+  TOGANSI.C ToggleAnsi
+  TOGRIP.C ToggleRip
+  TOGDOORW.C ToggleDoorway
+  TOGLOCK.C ToggleLock
+  TOGPRN.C TogglePrinter
+  DATA.C
+  public ToggleDoorway ToggleLock ToggleAnsi ToggleRip TogglePrinter
+module MOVEDATA overlay : -d -O1 -k -Yo
+  COPYFILE.C CopyFile
+  MOVEPROM.C MovePrompt
+  MOVEICON.C MoveIcon : -d -O1 -k
+  MOVEICO2.C MoveIcons
+  MOVEFONT.C MoveFont : -d -O1 -k
+  MOVEFON2.C MoveFonts
+  DATA.C
+  public CopyFile MoveIcon MoveIcons MoveFont MoveFonts MovePrompt
+module COMSETUP overlay : -d -O1 -k -Yo
+  FINDCRT.C FindCrt
+  PARICHAR.C ParityChar
+  SEPORMOD.C SetPortMode
+  REPORMOD.C ResetPortMode
+  STARPORT.C StartPort
+  REOPPORT.C ReopenPort
+  DATA.C
+  public StartPort ReopenPort ParityChar FindCrt SetPortMode ResetPortMode
+module ZMODEM overlay : -d -O1 -k -Yo
+  ZSEND.C ZmodemSend
+  ZRECEIVE.C ZmodemReceive
+  ZOPELINK.C ZOpenLink
+  ZFILINFO.C ZFileInfo
+  ZCLOLINK.C ZCloseLink
+  ZREAFILE.C ZReadFile
+  ZBACCHAN.C ZBackChannel
+  ZSENFRAM.C ZSendFrame
+  ZSENFILE.C ZSendFile
+  ZSEFIDAT.C ZSendFileData
+  ZSEND2.C ZSend
+  ZGEFINAM.C ZGetFileName
+  ZSENDPOS.C ZSendPosition
+  ZPOS.C ZPosition
+  ZREFIDAT.C ZReadFileData : -d -O1 -k
+  ZRECEIV2.C ZReceive
+  ZREADHDR.C ZReadHeader
+  ZGETPAD.C ZGetPad
+  ZHDRTYPE.C ZHeaderType
+  ZHEXHDR.C ZHexHeader
+  ZBINHDR.C ZBinHeader
+  ZLONGHDR.C ZLongHeader
+  ZREADHEX.C ZReadHex
+  ZGETCHAR.C ZGetChar
+  ZPUTBINA.C ZPutBinary
+  ZPUTHEX.C ZPutHex
+  ZPUTDATA.C ZPutData
+  ZQUOTE.C ZQuote
+  ZPUTCHAR.C ZPutChar
+  ZREACHAR.C ZReadChar
+  ZRECRC16.C ZReadCrc16
+  ZRECRC32.C ZReadCrc32
+  ZREADATA.C ZReadData
+  DATA.C
+  public ZmodemReceive ZmodemSend ZReceive ZSend ZReadHeader ZPutData
+  public ZReadData ZPutBinary ZPutHex ZGetChar ZReadHex ZGetPad ZHeaderType
+  public ZHexHeader ZBinHeader ZLongHeader ZQuote ZPutChar ZReadChar
+module EXIT overlay : -d -O1 -k -Yo
+  CLOSTERM.C CloseTerminal
+  ENDGRAPH.C EndGraphics
+  QUIT.C Quit
+  ASKEXIT.C AskExit
+  DATA.C
+  public AskExit Quit EndGraphics CloseTerminal
+module INFO overlay : -d -O1 -k -Yo
+  PORTSTAT.C PortStatus
+  MOUFIELD.C MouseFields
+  MEMINFO.C MemoryInfo
+  DATA.C
+  public MemoryInfo MouseFields PortStatus
+module FONTS overlay : -d -O1 -k -Yo
+  OPENFONT.C OpenFonts
+  CLOSFONT.C CloseFonts
+  FINDFONT.C FindFont
+  FONTMENU.C FontMenu
+  DATA.C
+  public OpenFonts FindFont FontMenu CloseFonts
+module OPTIONS overlay : -d -O1 -k -Yo
+  ENDSLASH.C EndSlash
+  GETOPTS.C GetOptions
+  PUTOPTS.C PutOptions
+  EDITOPTS.C EditOptions
+  DATA.C
+  public EditOptions EndSlash GetOptions PutOptions
+module IXCREATE overlay : -d -O1 -k -Yo
+  IXCREATE.C IxCreate
+  public IxCreate
+module IXCURSOR overlay : -d -O1 -k -Yo
+  IXCURREN.C IxCurrent
+  public IxCurrent
+module IXTERM overlay
+  IXDONE.C IxDone : -d -O1 -k
+  public IxDone
+module IXCLOSE overlay
+  IXCLOSE.C IxClose : -d -O1 -k
+  public IxClose
+module IXFIND overlay : -d -O1 -k -Yo
+  IXFIND.C IxFind
+  public IxFind
+module IXLOCATE overlay : -d -O1 -k -Yo
+  IXLOCATE.C IxLocate
+  public IxLocate
+module IXFLUSH overlay
+  IXFLUSH.C IxFlush : -d -O1 -k -Yo
+  public IxFlush
+module IXREAD overlay : -d -O1 -k -Yo
+  IXREAKEY.C IxReadKey
+  public IxReadKey
+module IXLENGTH overlay : -d -O1 -k -Yo
+  IXKEYLEN.C IxKeyLength
+  public IxKeyLength
+module IXCHANGE overlay
+  IXCHANGE.C IxChange : -d -O1 -k -Yo
+  IXCHKKEY.C IxCheckKey : -d -O1 -k -Yo
+  public IxChange IxCheckKey
+module IXDELETE overlay : -d -O1 -k -Yo
+  IXDELETE.C IxDelete
+  IXREMOVE.C IxRemove
+  IXPRUNE.C IxPrune
+  IXREMCHI.C IxRemoveChild
+  IXLEFSLO.C IxLeftSlot
+  IXRIGSLO.C IxRightSlot
+  public IxDelete IxRemove IxPrune IxRemoveChild IxLeftSlot IxRightSlot
+module IXNEXT overlay : -d -O1 -k -Yo
+  IXNEXT.C IxNext
+  public IxNext
+module IXOPEN overlay : -d -O1 -k -Yo
+  IXOPEN.C IxOpen
+  public IxOpen
+module IXPREV overlay : -d -O1 -k -Yo
+  IXPREV.C IxPrev
+  public IxPrev
+module IXLAST overlay : -d -O1 -k -Yo
+  IXLAST.C IxLast
+  public IxLast
+module IXRECORD overlay
+  IXRECORD.C IxRecord : -d -O1 -k -Yo
+  public IxRecord
+module IXSEARCH overlay
+  IXSEARCH.C IxSearch : -d -O1 -k
+  public IxSearch
+module IXSTEP overlay : -d -O1 -k -Yo
+  IXSTEP.C IxStep
+  public IxStep
+module IXHEAD overlay : -d -O1 -k -Yo
+  IXHEAD.C IxHead
+  public IxHead
+module IXBACK overlay
+  IXBACK.C IxBack : -d -O1 -k -Yo
+  public IxBack
+module IXTAIL overlay : -d -O1 -k -Yo
+  IXTAIL.C IxTail
+  public IxTail
+module IXADD overlay : -d -O1 -k -Yo
+  IXADD.C IxAdd
+  IXFIRKEY.C IxFirstKey
+  IXINSERT.C IxInsert
+  IXDESCEN.C IxDescend
+  IXINSCHI.C IxInsertChild
+  IXCHIPAG.C IxChildPage
+  IXCHISLO.C IxChildSlot
+  IXPROMOT.C IxPromote
+  public IxAdd IxPromote IxFirstKey IxInsert IxDescend IxInsertChild
+  public IxChildPage IxChildSlot
+module IXFILE overlay : -d -O1 -k -Yo
+  IXNEWFIL.C IxNewFile
+  IXFINFIL.C IxFindFile
+  IXFREFIL.C IxFreeFile
+  IXREAHDR.C IxReadHeader
+  IXWRIHDR.C IxWriteHeader
+  IXINIHDR.C IxInitHeader
+  IXVALFIL.C IxValidFile
+  IXHDRSUM.C IxHeaderSum
+  DATA.C
+  public IxHeaderSum IxNewFile IxFindFile IxFreeFile IxReadHeader
+  public IxInitHeader IxWriteHeader IxValidFile
+module IXCHECK overlay : -d -O1 -k -Yo
+  IXKEYFIT.C IxKeyFits
+  public IxKeyFits
+module INDEX overlay : -d -O1 -k -Yo
+  IXINIT.C IxInit
+  IXPAGSIZ.C IxPageSize
+  IXBUFCOU.C IxBufferCount
+  IXADDBUF.C IxAddBuffers
+  IXDROBUF.C IxDropBuffers
+  IXRESET.C IxReset
+  DATA.C
+  public IxAddBuffers IxBufferCount IxPageSize IxInit IxDropBuffers IxReset
+module IXROOT overlay : -d -O1 -k -Yo
+  IXGROROO.C IxGrowRoot
+  IXSHRROO.C IxShrinkRoot
+  IXNEWROO.C IxNewRoot
+  public IxGrowRoot IxShrinkRoot IxNewRoot
+module IXINSERT overlay : -d -O1 -k -Yo
+  IXINSPAG.C IxInsertPage
+  IXPUTKEY.C IxPutKey
+  public IxPutKey IxInsertPage
+module IXSPLIT overlay : -d -O1 -k -Yo
+  IXSPLIT.C IxSplit
+  IXPARKEY.C IxParentKey
+  IXDIVIDE.C IxDivide
+  IXSPLLEF.C IxSplitLeft
+  IXSPLRIG.C IxSplitRight
+  IXSPLPAG.C IxSplitPage
+  IXLEFSIZ.C IxLeftSize
+  IXRIGSIZ.C IxRightSize
+  public IxParentKey IxSplit IxDivide IxSplitLeft IxSplitRight IxSplitPage
+  public IxLeftSize IxRightSize
+module IXLEFT overlay : -d -O1 -k -Yo
+  IXTRYLEF.C IxTryLeft
+  IXHASLEF.C IxHasLeft
+  IXMOVLEF.C IxMoveLeft
+  IXLEALEF.C IxLeafLeft
+  IXBRALEF.C IxBranchLeft
+  IXTAKLEF.C IxTakeLeft
+  public IxTryLeft IxHasLeft IxMoveLeft IxLeafLeft IxBranchLeft IxTakeLeft
+module IXRIGHT overlay : -d -O1 -k -Yo
+  IXTRYRIG.C IxTryRight
+  IXHASRIG.C IxHasRight
+  IXMOVRIG.C IxMoveRight
+  IXLEARIG.C IxLeafRight
+  IXBRARIG.C IxBranchRight
+  IXTAKRIG.C IxTakeRight
+  public IxTryRight IxHasRight IxMoveRight IxLeafRight IxBranchRight
+  public IxTakeRight
+module IXREMOVE overlay : -d -O1 -k -Yo
+  IXDELPAG.C IxDeletePage
+  IXDROKEY.C IxDropKey
+  IXBALANC.C IxBalance
+  IXREBALA.C IxRebalance
+  public IxBalance IxDropKey IxDeletePage IxRebalance
+module IXMERGE overlay : -d -O1 -k -Yo
+  IXJOIN.C IxJoin
+  IXMERGE.C IxMerge
+  IXRELPAG.C IxReleasePage
+  IXROOM.C IxRoom
+  IXJOISIZ.C IxJoinSize
+  public IxJoin IxMerge IxReleasePage IxJoinSize IxRoom
+module IXPAGE overlay
+  IXALLPAG.C IxAllocPage : -d -O1 -k -Yo
+  public IxAllocPage
+module IXMOVE overlay : -d -O1 -k -Yo
+  IXMOVKEY.C IxMoveKeys
+  IXMOVLIN.C IxMoveLinks
+  IXCOPPAR.C IxCopyParent
+  IXMOVSLO.C IxMoveSlots
+  IXMOVDAT.C IxMoveData
+  IXCOPDAT.C IxCopyData
+  IXADJOFF.C IxAdjustOffsets
+  IXPACPAG.C IxPackPage
+  IXFIXCOU.C IxFixCounts
+  IXJOIPAG.C IxJoinPages
+  IXJOILIN.C IxJoinLinks
+  IXJOISLO.C IxJoinSlots
+  IXJOIPAR.C IxJoinParent
+  IXJOIDAT.C IxJoinData
+  IXAPPDAT.C IxAppendData
+  IXJOIOFF.C IxJoinOffsets
+  IXPACJOI.C IxPackJoin
+  IXJOICOU.C IxJoinCounts
+  public IxJoinPages IxMoveKeys IxMoveLinks IxCopyParent IxMoveSlots
+  public IxMoveData IxCopyData IxAdjustOffsets IxPackPage IxFixCounts
+  public IxJoinLinks IxJoinSlots IxJoinParent IxJoinData IxAppendData
+  public IxJoinOffsets IxPackJoin IxJoinCounts
+module IXHANDLE overlay : -d -O1 -k -Yo
+  IXNEWHAN.C IxNewHandle
+  IXFREHAN.C IxFreeHandle : -d -O1 -k
+  IXVALID.C IxValid
+  DATA.C
+  public IxValid IxNewHandle IxFreeHandle
+module IXSLOT overlay : -d -O1 -k -Yo
+  IXERASLO.C IxEraseSlot
+  IXMAKSLO.C IxMakeSlot
+  IXCLOGAP.C IxCloseGap
+  IXERAKEY.C IxEraseKey
+  IXERADAT.C IxEraseData
+  IXOPEGAP.C IxOpenGap
+  IXSTOKEY.C IxStoreKey
+  public IxMakeSlot IxEraseSlot IxCloseGap IxEraseKey IxEraseData IxOpenGap
+  public IxStoreKey
+module IXSPACE overlay : -d -O1 -k -Yo
+  IXUSED.C IxUsed
+  IXFRESPA.C IxFreeSpace
+  IXENTSIZ.C IxEntrySize
+  IXSPANEE.C IxSpaceNeeded : -d -O1 -k
+  public IxFreeSpace IxEntrySize IxUsed IxSpaceNeeded
+module IXKEY overlay : -d -O1 -k -Yo
+  IXCOMPAR.C IxCompare
+  IXCOMREC.C IxCompareRecord
+  IXFINSLO.C IxFindSlot
+  IXKEYSPA.C IxKeySpace
+  IXSLOSPA.C IxSlotSpace
+  IXKEYSIZ.C IxKeySize
+  IXKEYOFF.C IxKeyOffset
+  IXEQUAL.C IxEqual
+  IXCOMSLO.C IxCompareSlot
+  IXSCAPAG.C IxScanPage : -d -O1 -k
+  public IxCompare IxCompareSlot IxEqual IxKeySpace IxSlotSpace IxFindSlot
+  public IxCompareRecord IxKeyOffset IxScanPage IxKeySize
+module IXNODE overlay : -d -O1 -k -Yo
+  IXFOLLOW.C IxFollow
+  IXPARENT.C IxParent
+  IXCHILD.C IxChild
+  IXLINK.C IxLink
+  IXSIBLIN.C IxSibling
+  IXNEIGHB.C IxNeighbor
+  IXUNLINK.C IxUnlink
+  IXFREPAG.C IxFreePage
+  IXINIBRA.C IxInitBranch
+  IXINILEA.C IxInitLeaf
+  DATA.C
+  public IxNeighbor IxSibling IxChild IxLink IxFreePage IxUnlink IxInitLeaf
+  public IxInitBranch IxParent IxFollow
+module CACHE overlay : -d -O1 -k -Yo
+  CACHINIT.C CacheInit
+  CACHDONE.C CacheDone
+  CACHGROW.C CacheGrow
+  CACHSHRI.C CacheShrink
+  CACHOPEN.C CacheOpen
+  CACHCLOS.C CacheClose
+  CACHREAD.C CacheRead
+  CACHENEW.C CacheNew
+  CACHWRIT.C CacheWrite
+  CACHRELE.C CacheRelease
+  CACHFLUS.C CacheFlush
+  CACHFIND.C CacheFind
+  CACHVICT.C CacheVictim
+  CACHTOUC.C CacheTouch
+  CACHUNLI.C CacheUnlink
+  CACHAPPE.C CacheAppend
+  CACHFRON.C CacheFront
+  DATA.C
+  public CacheClose CacheNew CacheGrow CacheDone CacheFlush CacheRead
+  public CacheInit CacheOpen CacheWrite CacheRelease CacheShrink CacheFind
+  public CacheVictim CacheTouch CacheUnlink CacheAppend CacheFront
+module PAGEIO overlay : -d -O1 -k -Yo
+  READPAGE.C ReadPage
+  WRITPAGE.C WritePage
+  public ReadPage WritePage
+module CHAIN overlay : -d -O1 -k -Yo
+  CHAINADD.C ChainAdd
+  CHAIFIND.C ChainFind
+  CHAIREMO.C ChainRemove
+  public ChainAdd ChainRemove ChainFind
+module DBFIND overlay : -d -O1 -k -Yo
+  DBFIND.C DbFind
+  DBSEAKEY.C DbSearchKey
+  public DbFind DbSearchKey
+module DBDONE overlay
+  DBDONE.C DbDone : -d -O1 -k
+  public DbDone
+module DBUPDATE overlay : -d -O1 -k -Yo
+  DBUPDATE.C DbUpdate
+  DBRESIZE.C DbResize
+  DBREWRIT.C DbRewrite
+  DBCHAKEY.C DbChangeKeys
+  public DbUpdate DbResize DbRewrite DbChangeKeys
+module DBREPAIR overlay : -d -O1 -k -Yo
+  DBREPAIR.C DbRepair
+  public DbRepair
+module DBCREATE overlay : -d -O1 -k -Yo
+  DBCREATE.C DbCreate
+  DBCREIDX.C DbCreateIndex
+  DBCREFIL.C DbCreateFile
+  DBWRIHDR.C DbWriteHeader
+  DBIDXHDR.C DbIndexHeader
+  public DbCreate DbCreateIndex DbCreateFile DbWriteHeader DbIndexHeader
+module DBDELETE overlay : -d -O1 -k -Yo
+  DBDELETE.C DbDelete
+  DBRELEAS.C DbRelease
+  DBDELKEY.C DbDeleteKey
+  DBDELKE2.C DbDeleteKeys
+  public DbDelete DbDeleteKey DbRelease DbDeleteKeys
+module DBINDEX overlay : -d -O1 -k -Yo
+  DBREINDE.C DbReindex
+  DBKEYSPE.C DbKeySpec
+  DBIDXREC.C DbIndexRecords
+  DBFIELIS.C DbFieldList
+  DBFIEOFF.C DbFieldOffset
+  public DbReindex DbKeySpec DbIndexRecords DbFieldList DbFieldOffset
+module DBBUFFER overlay : -d -O1 -k -Yo
+  DBBUFFER.C DbBuffer
+  DATA.C
+  public DbBuffer
+module DBFIELD overlay : -d -O1 -k -Yo
+  DBFIELD.C DbField
+  public DbField
+module DBOPEN overlay : -d -O1 -k -Yo
+  DBOPEN.C DbOpen
+  DBOPEIDX.C DbOpenIndex : -d -O1 -k
+  DBNEW.C DbNew
+  DBOPEFIL.C DbOpenFile
+  DBREAHDR.C DbReadHeader
+  DBOPEKEY.C DbOpenKeys
+  DBNEWKEY.C DbNewKey
+  DBNEWIDX.C DbNewIndex
+  DBREASPE.C DbReadSpec
+  DBPARSPE.C DbParseSpec
+  DBCOUFIE.C DbCountFields
+  DBFIENUM.C DbFieldNumber
+  DBCOMPAR.C DbCompare
+  public DbOpen DbOpenKeys DbOpenIndex DbNew DbOpenFile DbReadHeader
+  public DbNewKey DbNewIndex DbReadSpec DbParseSpec DbCountFields
+  public DbFieldNumber DbCompare
+module DBCLOSE overlay : -d -O1 -k -Yo
+  DBCLOSE.C DbClose
+  DBCLOKEY.C DbCloseKeys
+  DBCLOIDX.C DbCloseIndex
+  DBCLOFIL.C DbCloseFile
+  public DbClose DbCloseFile DbCloseIndex DbCloseKeys
+module DBLOOKUP overlay : -d -O1 -k -Yo
+  DBLOOKUP.C DbLookup
+  public DbLookup
+module DBFILES overlay : -d -O1 -k -Yo
+  DBNAME.C DbName
+  IDXNAME.C IndexName
+  DATA.C
+  public DbName IndexName
+module DBEXT overlay : -d -O1 -k -Yo
+  FILESUFF.C FileSuffix
+  public FileSuffix
+module DBFLUSH overlay
+  DBFLUSH.C DbFlush : -d -O1 -k -Z-
+  public DbFlush
+module FULLPATH overlay : -d -O1 -k -Yo
+  FULLPATH.C FullPath
+  PATHDRIV.C PathDrive
+  CURRDRIV.C CurrentDrive
+  PATHPART.C PathParts
+  CURREDIR.C CurrentDir
+  PATHDIR.C PathDir
+  PATHFILE.C PathFile
+  DATA.C
+  public FullPath CurrentDrive CurrentDir PathDrive PathFile PathDir
+  public PathParts
+module DBNEXT overlay
+  DBNEXT.C DbNext : -d -O1 -k -Yo
+  DBADVANC.C DbAdvance : -d -O1 -k -Yo
+  public DbNext DbAdvance
+module DBFIRST overlay : -d -O1 -k -Yo
+  DBFIRST.C DbFirst
+  DBFIRUSE.C DbFirstUsed
+  public DbFirst DbFirstUsed
+module DBREAD overlay : -d -O1 -k -Yo
+  DBREAD.C DbRead
+  DBLOAD.C DbLoad
+  DBFREREC.C DbFreeRecord
+  READDATA.C DbReadData
+  DBUNPACK.C DbUnpack
+  DATA.C
+  public DbRead DbLoad DbFreeRecord DbReadData DbUnpack
+module DBSIZE overlay : -d -O1 -k -Yo
+  DBSIZE.C DbSize
+  READSIZE.C DbReadSize
+  public DbSize DbReadSize
+module DBSELECT overlay : -d -O1 -k -Yo
+  DBSELECT.C DbSelect
+  public DbSelect
+module DBKEY overlay : -d -O1 -k -Yo
+  DBKEYTYP.C DbKeyType
+  public DbKeyType
+module DBSCRAP overlay : -d -O1 -k -Yo
+  DBSCRATC.C DbScratch
+  DATA.C
+  public DbScratch
+module DBSCHEMA overlay : -d -O1 -k -Yo
+  DBSCHEMA.C DbSchema
+  public DbSchema
+module DBWRITE overlay : -d -O1 -k -Yo
+  DBWRITE.C DbWrite
+  DBSTORE.C DbStore
+  WRITEDAT.C DbWriteData
+  WRITSIZE.C DbWriteSize
+  DBLENGTH.C DbLengths
+  DBTOTAL.C DbTotal
+  public DbWrite DbStore DbLengths DbTotal DbWriteSize DbWriteData
+module DBSPACE overlay : -d -O1 -k -Yo
+  DBALLOC.C DbAlloc
+  DBFREE.C DbFree
+  DBGETBLK.C DbGetBlock
+  DBCOMBIN.C DbCombine
+  DBADJACE.C DbAdjacent
+  DBBESFIT.C DbBestFit
+  DBADDSIZ.C DbAddSize
+  DBADDPOS.C DbAddPos
+  DBREMBLK.C DbRemoveBlock
+  DBDROSIZ.C DbDropSize
+  DBDROPOS.C DbDropPos
+  DBSPLBLK.C DbSplitBlock
+  DBCHASIZ.C DbChangeSize
+  DBCHAPOS.C DbChangePos
+  DBSIZKEY.C DbSizeKey
+  DBPOSKEY.C DbPosKey
+  DBUNPSIZ.C DbUnpackSize
+  DBUNPPOS.C DbUnpackPos
+  DATA.C
+  public DbFree DbAlloc DbGetBlock DbCombine DbAdjacent DbBestFit DbAddSize
+  public DbAddPos DbRemoveBlock DbDropSize DbDropPos DbSplitBlock
+  public DbChangeSize DbChangePos DbSizeKey DbPosKey DbUnpackSize DbUnpackPos
+module DBADDKEY overlay : -d -O1 -k -Yo
+  DBADDKEY.C DbAddKeys : -d -O1 -k -Z-
+  DBADDKE2.C DbAddKey
+  DATA.C
+  public DbAddKey DbAddKeys
+module DBPACK overlay : -d -O1 -k -Yo
+  DBPACKEY.C DbPackKey
+  public DbPackKey
+module DBINIT overlay : -d -O1 -k -Yo
+  DBINIT.C DbInit
+  DATA.C
+  public DbInit

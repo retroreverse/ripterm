@@ -1,0 +1,256 @@
+/* Prompt for a download protocol and receive files from the host. */
+
+#include <string.h>
+
+extern char far *TransferBuf;
+extern void far *ComPort;
+extern char RecoveryOff, TransferPending;
+extern char ReceiveProtocols[];
+extern char far *SendProtocols[];
+extern char UploadList[];
+extern void far *UploadTail;
+extern int XferMode, XferwinValue5, TransferValue;
+extern char TransferTxtDownload[], TransferTxtDownloadWindow[];
+extern char TransferTxtTransferBuffers[], TransferTxtDownloadProtocols[];
+extern char TransferTxtEnterFilenameRece[], TransferTxtBlank[];
+extern char TransferTxtSpecifyOnlyOneFil[];
+extern void far *XferWindow;
+extern void far FullMouse();
+extern char far *far GetMemory();
+extern void far XferStatus();
+extern void far StartClock();
+extern void far UpdateXfer();
+extern void far OpenStream();
+extern void far OpenUpload();
+extern void far RingBell();
+extern void far Trill();
+extern int far TestCarrier();
+extern void far SetFileOpen();
+extern void far ListDelete();
+extern void far ShowMouse();
+extern void far HideMouse();
+extern void far TrimRight();
+extern void far TrimLeft();
+extern void far farfree();
+extern int far Choose();
+extern void far Message();
+extern int far Prompt();
+extern void far CloseWindow();
+extern void far LowMemory();
+extern int far KermitReceive();
+extern int far YReceive();
+extern int far XReceive1K();
+extern int far XReceive();
+extern void far TransferError();
+extern void far Capture();
+extern int far ZmodemReceive();
+
+void far RunExtension() {}
+void far *far TransferWindow() {}
+
+void far Download(void)
+{
+    char far *probe;
+    int framed;
+    char name[128];
+    int status, proto;
+
+    framed = 1;
+    XferMode = 0;
+    proto = Choose(100, 90, 10, ReceiveProtocols,
+                   TransferTxtDownloadProtocols, 0, -1);
+    FullMouse();
+    if (proto < 0 || proto == 9)
+        return;
+    TransferValue = 1;
+    if (proto == 0) {
+        Capture();
+        return;
+    }
+    *TransferBuf = 0;
+    name[0] = 0;
+    if (proto != 5 && proto != 6 && proto != 7 && proto != 8) {
+        framed = 0;
+        for (;;) {
+            if (!Prompt(50, 40, name, 60, TransferTxtEnterFilenameRece, -1))
+                return;
+            TrimLeft(name);
+            TrimRight(name);
+            strupr(name);
+            if (strstr(name, TransferTxtBlank))
+                Message(-1, TransferTxtSpecifyOnlyOneFil);
+            else
+                break;
+        }
+        strcpy(TransferBuf, name);
+    }
+    if (proto == 8)
+        framed = 0;
+    XferwinValue5 = framed;
+    if ((XferWindow = TransferWindow(SendProtocols[proto],
+                                     TransferTxtDownload, 0,
+                                     framed)) == NULL) {
+        LowMemory(0L, TransferTxtDownloadWindow);
+        return;
+    }
+    StartClock();
+    if ((probe = GetMemory(1600)) == NULL) {
+        LowMemory(0L, TransferTxtTransferBuffers);
+        CloseWindow(XferWindow);
+        XferWindow = NULL;
+        ShowMouse();
+        return;
+    }
+    farfree(probe);
+    SetFileOpen(OpenUpload);
+    HideMouse();
+    if (TestCarrier(ComPort) == 0x80) {
+        switch (proto) {
+        case 1:
+            if ((status = XReceive(ComPort, TransferBuf, XferStatus,
+                                   UpdateXfer, 1007, 27, 1008, 1006, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 2:
+            if ((status = XReceive(ComPort, TransferBuf, XferStatus,
+                                   UpdateXfer, 1007, 27, 1006, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 3:
+            if ((status = XReceive1K(ComPort, TransferBuf, XferStatus,
+                                     UpdateXfer, 1007, 27, 1006, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 4:
+            if ((status = XReceive1K(ComPort, TransferBuf, XferStatus,
+                                     UpdateXfer, 1007, 27, 1006, 1011,
+                                     0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 5:
+            if ((status = YReceive(ComPort, XferStatus, UpdateXfer,
+                                   1007, 27, 1006, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 6:
+            if ((status = YReceive(ComPort, XferStatus, UpdateXfer,
+                                   1007, 27, 1006, 1011, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 7:
+            XferMode = 1;
+            if (RecoveryOff) {
+                if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
+                                            1007, 27, 1006, 1014, 0)) < 0) {
+                    RingBell();
+                    TransferError(status, 1);
+                }
+            } else {
+                if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
+                                            1007, 27, 1006, 1014, 1013,
+                                            0)) < 0) {
+                    RingBell();
+                    TransferError(status, 1);
+                }
+            }
+            TransferPending = 1;
+            break;
+        case 8:
+            if ((status = KermitReceive(ComPort, XferStatus, UpdateXfer,
+                                        1007, 27, 1006, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        }
+    } else {
+        switch (proto) {
+        case 1:
+            if ((status = XReceive(ComPort, TransferBuf, XferStatus,
+                                   UpdateXfer, 1007, 27, 1008, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 2:
+            if ((status = XReceive(ComPort, TransferBuf, XferStatus,
+                                   UpdateXfer, 1007, 27, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 3:
+            if ((status = XReceive1K(ComPort, TransferBuf, XferStatus,
+                                     UpdateXfer, 1007, 27, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 4:
+            if ((status = XReceive1K(ComPort, TransferBuf, XferStatus,
+                                     UpdateXfer, 1007, 27, 1011, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 5:
+            if ((status = YReceive(ComPort, XferStatus, UpdateXfer,
+                                   1007, 27, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 6:
+            if ((status = YReceive(ComPort, XferStatus, UpdateXfer,
+                                   1007, 27, 1011, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        case 7:
+            XferMode = 1;
+            if (RecoveryOff) {
+                if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
+                                            1007, 27, 1014, 0)) < 0) {
+                    RingBell();
+                    TransferError(status, 1);
+                }
+            } else {
+                if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
+                                            1007, 27, 1014, 1013, 0)) < 0) {
+                    RingBell();
+                    TransferError(status, 1);
+                }
+            }
+            TransferPending = 1;
+            break;
+        case 8:
+            if ((status = KermitReceive(ComPort, XferStatus, UpdateXfer,
+                                        1007, 27, 0)) < 0) {
+                RingBell();
+                TransferError(status, 1);
+            }
+            break;
+        }
+    }
+    if (status >= 0)
+        Trill();
+    SetFileOpen(OpenStream);
+    if (status < 0 && UploadTail)
+        ListDelete(UploadList, UploadTail, 1);
+    CloseWindow(XferWindow);
+    ShowMouse();
+    RunExtension();
+}

@@ -1,0 +1,14 @@
+/* Named field lookup. */
+
+extern int far stricmp();
+
+long far DbField(long name, char far *fields)
+{
+    while (fields && (*(long far *)fields)) {
+        if (!(stricmp(name, (*(long far *)fields)))) {
+            return (*(long far *)fields);
+        }
+        (*(int *)(char *)&fields) += 4;
+    }
+    return 0L;
+}

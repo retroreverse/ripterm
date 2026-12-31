@@ -1,0 +1,36 @@
+/* Kermit packet transfer. */
+
+unsigned char KEmpty = 0;
+char KTxtReceivedInitialSPa[26] = "Received initial S packet";
+char KTxtTimeoutWaitingInit[32] = "Timeout waiting for init packet";
+char KTxtFunnyPacket[13] = "Funny packet";
+char KTxtProtocolError[15] = "Protocol error";
+char KTxtReceivedDuplicateS[33] = "Received duplicate S-Init packet";
+char KTxtReceivedDuplicateZ[40] = "Received duplicate Z-End-of-file packet";
+char KFmtStrippedNameS[18] = "Stripped name: %s";
+char KTxtReceivedBreakComma[23] = "Received break command";
+char KTxtTimeoutWaitingBOrF[34] = "Timeout waiting for B or F packet";
+char KTxtAbortedFromRemoteE[24] = "Aborted from remote end";
+char KFmt9S9S[8] = "%9s %9s";
+char KParseDateData[5] = "00:00";
+char KTxt00[4] = ":00";
+char KFmt4D2D2D[10] = "%4d%2d%2d";
+char KFmt2D2D2D[12] = "%2d:%2d:%2d";
+char KTxtReceivedDuplicateF[38] = "Received duplicate File Header packet";
+char KTxtClosingFile[13] = "Closing file";
+char KTxtTimeoutWaitingData[32] = "Timeout waiting for Data packet";
+char KTxtReceivedAnPacket[23] = "Received an 'A' packet";
+char KFmtReceivedBlockLd[19] = "Received block %ld";
+char KTxtReceivedDuplicateD[30] = "Received duplicate data block";
+char KTxtSendingSInitPacket[22] = "Sending S-init packet";
+char KTxtNone[7] = "<none>";
+char KFmtSendingFileS[16] = "Sending file %s";
+char KFmtSendingPacketD[18] = "Sending packet %d";
+char KTxtSendingEndFilePack[27] = "Sending end of file packet";
+char KFmt04D02D02D02D02D02D[28] = "%04d%02d%02d %02d:%02d:%02d";
+char KFmtPacketS[13] = "A Packet: %s";
+char KFmt010Ld[7] = "%010ld";
+char KTxtReceivedBadAckPack[33] = "Received a bad ACK packet number";
+char KTxtReceivedNakPacket[22] = "Received a Nak packet";
+char KTxtTimedOutWaitingPac[29] = "Timed out waiting for packet";
+char KTxtErrorSendingBuffer[21] = "Error sending buffer";

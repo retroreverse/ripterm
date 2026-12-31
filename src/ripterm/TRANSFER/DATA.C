@@ -1,0 +1,31 @@
+/* File transfer menus. */
+
+char TransferTxtCantOpenApplicati[28] = "Can't open application file";
+char TransferFmtCantReadApplicati[32] = "Can't read application node #%d";
+char TransferTxtFilename[9] = "FILENAME";
+char TransferFmtRunS[8] = "Run %s?";
+char TransferTxtFilename2[9] = "Filename";
+char TransferTxtFileSize[10] = "File Size";
+char TransferTxtBytesSent[11] = "Bytes Sent";
+char TransferTxtBytesRead[11] = "Bytes Read";
+char TransferTxtRemaining[10] = "Remaining";
+char TransferTxtElapsedTime[13] = "Elapsed Time";
+char TransferTxtTimeRemaining[15] = "Time Remaining";
+char TransferTxtApproxCps[11] = "Approx CPS";
+char TransferTxtErrorRetries[14] = "Error Retries";
+char TransferTxtBlockNumber[13] = "Block Number";
+char TransferFmtSS[6] = "%s %s";
+char TransferTxtColon[2] = ":";
+char TransferTxtPressEscAbortTran[30] = "Press <ESC> to abort transfer";
+char TransferTxtZModem[8] = "Z-Modem";
+char TransferTxtDownload[9] = "Download";
+char TransferTxtDownloadWindow[16] = "Download Window";
+char TransferTxtTransferBuffers[17] = "Transfer Buffers";
+char TransferTxtDownloadProtocols[19] = "Download Protocols";
+char TransferTxtEnterFilenameRece[29] = "Enter a filename to receive:";
+char TransferTxtBlank[2] = " ";
+char TransferTxtSpecifyOnlyOneFil[30] = "Specify only one file, please";
+char TransferTxtUploadProtocols[17] = "Upload Protocols";
+char TransferTxtUploadWhatFileS[21] = "Upload what file(s)?";
+char TransferTxtUpload[7] = "Upload";
+char TransferTxtUploadWindow[15] = "Upload Window";

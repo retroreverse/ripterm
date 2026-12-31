@@ -1,0 +1,17 @@
+build/
+ref/
+work/
+toolchain
+__pycache__/
+*.pyc
+*.tmp
+.editing/
+*.EXE
+*.DLL
+*.OBJ
+*.LIB
+*.COM
+*.OVL
+*.OVR
+*.BGI
+*.ZIP

@@ -1,0 +1,1247 @@
+module	order	source	language	function	offset_hex	code_bytes	scope	public_order	switches
+RIPTERM	1	MAIN.C	C	main	0000	56	public		-d -O1 -k
+RIPSTYLE	1	SOLIDPEN.C	C	SolidPen	0000	30	public		-d -O1 -k
+RIPSTYLE	2	CHARSIZE.C	C	SetCharSize	001E	32	public		-d -O1 -k
+RIPSTYLE	3	ICONERR.C	C	IconError	003E	60	public		-d -O1 -k
+HOTKEY	1	HOTKEY.C	C	FindHotKey	0000	132	public		-d -O1 -k
+HOTKEY	2	PREVTAB.C	C	PrevTab	0084	53	public		-d -O1 -k
+HOTKEY	3	NEXTTAB.C	C	NextTab	00B9	65	public		-d -O1 -k
+HOTKEY	4	LASTCHAR.C	C	LastRipChar	00FA	33	public		-d -O1 -k
+HOTKEY	5	SENDLINE.C	C	SendLine	011B	30	public		-d -O1 -k
+HOTKEY	6	CLRREPLY.C	C	ResetReply	0139	30	public		-d -O1 -k
+HOTKEY	7	PAUSPORT.C	C	PausePort	0157	28	public		-d -O1 -k
+HOTKEY	8	RESUPORT.C	C	ResumePort	0173	27	public		-d -O1 -k
+RIPINIT	1	SAMEPATT.C	C	SamePattern	0000	38	public		-d -O1 -k
+RIPINIT	2	INITPEN.C	C	InitPen	0026	83	public		-d -O1 -k
+RIPINIT	3	FULLMOU.C	C	FullMouse	0079	25	public		-d -O1 -k
+RIPINIT	4	GRAPHMEM.C	C	_graphgetmem	0092	14	public		-d -O1 -k
+RIPUTIL	1	SENDCTRL.C	C	SendControl	0000	98	public		-d -O1 -k
+RIPUTIL	2	WRITATTR.C	C	WriteAttr	0062	21	public		-d -O1 -k
+RIPUTIL	3	UNQUOTE.C	C	Unquote	0077	91	public		-d -O1 -k
+RIPUTIL	4	UNQUBARS.C	C	UnquoteBars	00D2	115	public		-d -O1 -k
+RIPUTIL	5	COLPIXEL.C	C	ColPixels	0145	21	public		-d -O1 -k
+RIPUTIL	6	ROWPIXEL.C	C	RowPixels	015A	21	public		-d -O1 -k
+RIPUTIL	7	CELLHEIG.C	C	CellHeight	016F	18	public		-d -O1 -k
+RIPUTIL	8	CELLWIDT.C	C	CellWidth	0181	18	public		-d -O1 -k
+RIPUTIL	9	SCREENX.C	C	ScreenX	0193	25	public		-d -O1 -k
+RIPUTIL	10	SCREENY.C	C	ScreenY	01AC	25	public		-d -O1 -k
+RIPUTIL	11	HASTEXT.C	C	HasText	01C5	29	public		-d -O1 -k
+RIPUTIL	12	FINNOCAS.C	C	FindNoCase	01E2	218	public		-d -O1 -k
+RIPUTIL	13	JUSTLEFT.C	C	JustifyLeft	02BC	19	public		-d -O1 -k
+RIPUTIL	14	SYSTFACE.C	C	SystemFace	02CF	18	public		-d -O1 -k
+RIPUTIL	15	BEGIPAIN.C	C	BeginPaint	02E1	15	public		-d -O1 -k
+RIPUTIL	16	ENDPAINT.C	C	EndPaint	02F0	15	public		-d -O1 -k
+RIPUTIL	17	COLOTEXT.C	C	ColorText	02FF	34	public		-d -O1 -k
+RIPUTIL	18	BTNCOLOR.C	C	ButtonColor	0321	49	public		-d -O1 -k
+RIPUTIL	19	FREEBLK.C	C	FreeBlock	0352	45	public		-d -O1 -k
+RIPUTIL	20	CARRIER.C	C	Carrier	037F	35	public		-d -O1 -k
+RIPUTIL	21	SORTCORN.C	C	SortCorners	03A2	69	public		-d -O1 -k
+RIPUTIL	22	KEYWAITI.C	C	KeyWaiting	03E7	31	public		-d -O1 -k
+RIPUTIL	23	ICONSTRI.C	C	IconStride	0406	53	public		-d -O1 -k
+STATUS	1	SAVESTAT.C	C	SaveStatus	0000	115	public		-d -O1 -k
+STATUS	2	RESTSTAT.C	C	RestoreStatus	0073	56	public		-d -O1 -k
+STATUS	3	COVESTAT.C	C	CoverStatus	00AB	109	public		-d -O1 -k
+STATUS	4	FRAMSTAT.C	C	FrameStatus	0118	243	public		-d -O1 -k
+STATUS	5	PRESSTAT.C	C	PressStatus	020B	111	public		-d -O1 -k
+STATUS	6	STATKEY.C	C	StatusClick	027A	511	public		-d -O1 -k
+STATUS	7	STATDIVI.C	C	StatusDivider	0479	87	public		-d -O1 -k
+STATUS	8	LINKSTAT.C	C	LinkStatus	04D0	200	public		-d -O1 -k
+STATUS	9	STATTEXT.C	C	StatusText	0598	535	public		-d -O1 -k
+STATUS	10	DRAWSTAT.C	C	DrawStatus	07AF	279	public		-d -O1 -k
+STATUS	11	TOGSTAT.C	C	ToggleStatus	08C6	28	public		-d -O1 -k
+STATUS	12	SHOWSTAT.C	C	ShowStatus	08E2	16	public		-d -O1 -k
+STATUS	13	HIDESTAT.C	C	HideStatus	08F2	16	public		-d -O1 -k
+EGASCAN	1	MAPPAL.ASM	ASM	MapPalette	0000	141	public		
+EGASCAN	2	SETPAL.ASM	ASM	SetPalette	008D	43	public		
+EGASCAN	3	INSCALIN.ASM	ASM	InitScanLines	00B8	33	public		
+EGASCAN	4	PLOTROW.ASM	ASM	PlotRow	00D9	132	public		
+ANSI	1	DECOATTR.C	C	DecodeAttr	0000	88	public		-d -O2 -k
+ANSI	2	RESEANSI.C	C	ResetAnsi	0058	140	public		-d -O2 -k
+ANSI	3	ENDESCAP.C	C	EndEscape	00E4	23	public		-d -O2 -k
+ANSI	4	READESCA.C	C	ReadEscape	00FB	1515	public		-d -O2 -k
+ANSI	5	BACKFILL.C	C	BackFill	06E6	39	public		-d -O2 -k
+ANSI	6	DOESCAPE.C	C	DoEscape	070D	4853	public		-d -O2 -O-v -k
+ANSI	7	ERASESCR.C	C	EraseScreen	1A02	455	public		-d -O2 -k
+ANSI	8	ERASLINE.C	C	EraseLine	1BC9	278	public		-d -O2 -k
+ANSI	9	INSCHARS.C	C	InsertChars	1CDF	455	public		-d -O2 -k
+ANSI	10	DELCHARS.C	C	DeleteChars	1EA6	375	public		-d -O2 -k
+ANSI	11	INSLINES.C	C	InsertLines	201D	174	public		-d -O2 -k
+ANSI	12	DELLINES.C	C	DeleteLines	20CB	174	public		-d -O2 -k
+ANSI	13	BRIGHINK.C	C	BrightInk	2179	50	public		-d -O2 -k
+KEYMAP	1	XLATKEY.C	C	TranslateKey	0000	183	public		-d -O1 -k
+KEYMAP	2	FINDMACR.C	C	FindMacro	00B7	109	public		-d -O1 -k
+HISTORY	1	DROPHIST.C	C	DropHistory	0000	187	public		-d -O2 -k
+HISTORY	2	GETMEM.C	C	GetMemory	00BB	83	public		-d -O2 -k
+HISTORY	3	NEHISLIN.C	C	NewHistoryLine	010E	307	public		-d -O2 -k
+HISTORY	4	LAHISLIN.C	C	LastHistoryLine	0241	72	public		-d -O2 -k
+HISTORY	5	ADHISTEX.C	C	AddHistoryText	0289	313	public		-d -O2 -k
+HISTORY	6	HISTSIZE.C	C	HistorySize	03C2	54	public		-d -O2 -k
+SCROLL	1	FILLPLAN.C	C	FillPlanes	0000	147	public		-d -O2 -k
+SCROLL	2	MOVROWUP.C	C	MoveRowsUp	0093	504	public		-d -O2 -k
+SCROLL	3	MOROWDOW.C	C	MoveRowsDown	028B	165	public		-d -O2 -k
+SCROLL	4	SCROLLUP.C	C	ScrollUp	0330	316	public		-d -O2 -k
+SCROLL	5	SCRLDOWN.C	C	ScrollDown	046C	431	public		-d -O2 -k
+SCROLL	6	SHIFTWIN.C	C	ShiftWindow	061B	489	public		-d -O2 -k
+FONTREAD	1	READFONT.C	C	ReadFont	0000	173	public		-d -O1 -k
+VECTOR	1	DRAWVECT.C	C	DrawVector	0000	550	public		-d -O1 -k
+BUTTON	1	DRAWBTN.C	C	DrawButton	0000	5781	public		-d -O1 -k
+RIPVARS	1	MOUSECOL.C	C	MouseColumn	0000	37	public		-d -O1 -k
+RIPVARS	2	MOUSEROW.C	C	MouseRow	0025	37	public		-d -O1 -k
+RIPVARS	3	ASSIFIEL.C	C	AssignField	004A	230	public		-d -O1 -k
+RIPVARS	4	VALINAME.C	C	ValidName	0130	100	public		-d -O1 -k
+RIPVARS	5	SPLIFIEL.C	C	SplitField	0194	127	public		-d -O1 -k
+RIPVARS	6	LIMITEXT.C	C	LimitText	0213	128	public		-d -O1 -k
+RIPVARS	7	EXPAHOST.C	C	ExpandHost	0293	343	public		-d -O1 -k
+RIPVARS	8	CHARDELA.C	C	CharDelay	03EA	52	public		-d -O1 -k
+RIPVARS	9	CLRFIELD.C	C	ClearFields	041E	44	public		-d -O1 -k
+RIPVARS	10	COPYFIEL.C	C	CopyField	044A	93	public		-d -O1 -k
+RIPVARS	11	SKIPFIEL.C	C	SkipField	04A7	84	public		-d -O1 -k
+RIPVARS	12	FREEFIEL.C	C	FreeFields	04FB	68	public		-d -O1 -k
+RIPVARS	13	ALLOFIEL.C	C	AllocFields	053F	54	public		-d -O1 -k
+RIPVARS	14	SENDHOST.C	C	SendHost	0575	220	public		-d -O1 -k
+RIPVARS	15	HOSTCMD.C	C	HostCommand	0651	56	public		-d -O1 -k
+RIPVARS	16	LOOKUVAR.C	C	LookupVar	0689	126	public		-d -O1 -k
+RIPVARS	17	READVAR.C	C	ReadVar	0707	62	public		-d -O1 -k
+RIPVARS	18	SETVAR.C	C	SetVar	0745	405	public		-d -O1 -k
+RIPVARS	19	STOREVAR.C	C	StoreVar	08DA	53	public		-d -O1 -k
+RIPVARS	20	ASKVALUE.C	C	AskValue	090F	518	public		-d -O1 -k
+RIPVARS	21	PARSPROM.C	C	ParsePrompt	0B15	414	public		-d -O1 -k
+RIPVARS	22	PARSEVAR.C	C	ParseVar	0CB3	296	public		-d -O1 -k
+RIPVARS	23	SAVEWIN.C	C	SaveWindow	0DDB	358	public		-d -O1 -k
+RIPVARS	24	LOADWIN.C	C	LoadWindow	0F41	281	public		-d -O1 -k
+RIPVARS	25	PUSHWIN.C	C	PushWindow	105A	198	public		-d -O1 -k
+RIPVARS	26	POPWIN.C	C	PopWindow	1120	127	public		-d -O1 -k
+RIPVARS	27	NEXTTOKE.C	C	NextToken	119F	413	public		-d -O1 -k
+RIPVARS	28	SAVECLIP.C	C	SaveClipboard	133C	218	public		-d -O1 -k
+RIPVARS	29	CLRCLIP.C	C	ClearClipboard	1416	23	public		-d -O1 -k
+RIPVARS	30	LOADCLIP.C	C	LoadClipboard	142D	247	public		-d -O1 -k
+RIPVARS	31	SATEXSTA.C	C	SaveTextState	1524	108	public		-d -O1 -k
+RIPVARS	32	RETEXSTA.C	C	RestoreTextState	1590	225	public		-d -O1 -k
+RIPVARS	33	EXPANVAR.C	C	ExpandVar	1671	2763	public		-d -O1 -k
+RIPVARS	34	SENDSTR.C	C	SendString	213C	57	public		-d -O1 -k
+BTNGRP	1	ISDIGI36.C	C	IsDigit36	0000	31	public		-d -O1 -k
+BTNGRP	2	DIGIT36.C	C	Digit36	001F	46	public		-d -O1 -k
+BTNGRP	3	CHKDIGIT.C	C	CheckDigits	004D	170	public		-d -O1 -k
+BTNGRP	4	REABAS36.C	C	ReadBase36	00F7	297	public		-d -O1 -k
+BTNGRP	5	BUTTONAT.C	C	ButtonAt	0220	148	public		-d -O1 -k
+BTNGRP	6	GROUPBTN.C	C	GroupButton	02B4	108	public		-d -O1 -k
+BTNGRP	7	MARKBTN.C	C	MarkButton	0320	41	public		-d -O1 -k
+BTNGRP	8	INVEGROU.C	C	InvertGroup	0349	131	public		-d -O1 -k
+BTNGRP	9	INVERBTN.C	C	InvertButton	03CC	150	public		-d -O1 -k
+BTNGRP	10	SELGROUP.C	C	SelectGroup	0462	737	public		-d -O1 -k
+BTNGRP	11	SABTNTEX.C	C	SaveButtonText	0743	124	public		-d -O1 -k
+BTNGRP	12	JOBTNTEX.C	C	JoinButtonText	07BF	328	public		-d -O1 -k
+BTNGRP	13	SENDGROU.C	C	SendGroup	0907	510	public		-d -O1 -k
+BTNGRP	14	BTNCMD.C	C	ButtonCommand	0B05	417	public		-d -O1 -k
+RIPPARSE	1	OPCODE.C	C	FindOpcode	0000	190	public		-d -O1 -k
+RIPPARSE	2	DIGITS.C	C	ScanDigits	00BE	222	public		-d -O1 -k
+RIPPARSE	3	PARSERIP.C	C	ParseRip	019C	565	public		-d -O1 -k
+XFERWIN	1	SHADEBOX.C	C	ShadeBox	0000	177	public		-d -O1 -k
+XFERWIN	2	RAISEBOX.C	C	RaisedBox	00B1	36	public		-d -O1 -k
+XFERWIN	3	INSETBOX.C	C	InsetBox	00D5	56	public		-d -O1 -k
+XFERWIN	4	FILEFRAM.C	C	FileFrame	010D	140	public		-d -O1 -k
+XFERWIN	5	PROGRBAR.C	C	ProgressBar	0199	327	public		-d -O1 -k -B
+XFERWIN	6	CLRFIELD.C	C	ClearField	02E0	55	public		-d -O1 -k
+XFERWIN	7	FIELTEXT.C	C	FieldText	0317	53	public		-d -O1 -k
+XFERWIN	8	FIELDINK.C	C	FieldInk	034C	15	public		-d -O1 -k
+XFERWIN	9	FILEFIEL.C	C	FileField	035B	118	public		-d -O1 -k
+XFERWIN	10	SHOWNUM.C	C	ShowNumber	03D1	211	public		-d -O1 -k
+XFERWIN	11	SHOWTIME.C	C	ShowTime	04A4	299	public		-d -O1 -k
+XFERWIN	12	SHOWRATE.C	C	ShowRate	05CF	284	public		-d -O1 -k
+XFERWIN	13	XFERMSG.C	C	XferMessage	06EB	125	public		-d -O1 -k
+XFERWIN	14	XFERSTAT.C	C	XferStatus	0768	23	public		-d -O1 -k
+XFERWIN	15	DOSCLOCK.C	C	DosClock	077F	52	public		-d -O1 -k
+XFERWIN	16	STARCLOC.C	C	StartClock	07B3	30	public		-d -O1 -k
+XFERWIN	17	UPDAXFER.C	C	UpdateXfer	07D1	997	public		-d -O1 -k
+XFERWIN	18	SAMEFILE.C	C	SameFile	0BB6	104	public		-d -O1 -k -Z-
+XFERWIN	19	OPENSTRE.C	C	OpenStream	0C1E	31	public		-d -O1 -k
+XFERWIN	20	OPENDOWN.C	C	OpenDownload	0C3D	428	public		-d -O1 -k
+XFERWIN	21	OPENUPLO.C	C	OpenUpload	0DE9	581	public		-d -O1 -k
+XFERWIN	22	WORKING.C	C	Working	102E	278	public		-d -O1 -k
+XFERWIN	23	RECVNAME.C	C	ReceiveName	1144	310	public		-d -O1 -k
+XFERWIN	24	SENDNAME.C	C	SendName	127A	367	public		-d -O1 -k
+XFERWIN	25	UNIQNAME.C	C	UniqueName	13E9	711	public		-d -O1 -k
+XFERWIN	26	JOINPATH.C	C	JoinPath	16B0	189	public		-d -O1 -k
+XFERWIN	27	CLEAPATH.C	C	CleanPath	176D	238	public		-d -O1 -k
+PRINTER	1	PRINERRO.C	C	PrintError	0000	82	public		-d -O1 -k
+PRINTER	2	PRINCHAR.C	C	PrintChar	0052	73	public		-d -O1 -k
+PRINTER	3	PRINLINE.C	C	PrintLine	009B	96	public		-d -O1 -k
+PRINTER	4	PRNREADY.C	C	PrinterReady	00FB	8	public		-d -O1 -k
+PRINTER	5	PRNTIMEO.C	C	PrinterTimeout	0103	51	public		-d -O1 -k
+PRINTER	6	PRNOFFLI.C	C	PrinterOffline	0136	51	public		-d -O1 -k
+PRINTER	7	PRNPAPER.C	C	PrinterPaper	0169	51	public		-d -O1 -k
+PRINTER	8	PRNBUSY.C	C	PrinterBusy	019C	112	public		-d -O1 -k
+PRINTER	9	PRNDONE.C	C	PrinterDone	020C	8	public		-d -O1 -k
+PRINTER	10	ECHOPRN.C	C	EchoPrinter	0214	132	public		-d -O1 -k
+SOUND	1	TERMBELL.C	C	TermBell	0000	48	public		-d -O1 -k
+SOUND	2	KEYCLICK.C	C	KeyClick	0030	38	public		-d -O1 -k
+SOUND	3	CHIRP.C	C	Chirp	0056	176	public		-d -O1 -k
+SOUND	4	WARNBELL.C	C	WarningBell	0106	48	public		-d -O1 -k
+SOUND	5	THUMP.C	C	Thump	0136	48	public		-d -O1 -k
+SOUND	6	RINGBELL.C	C	RingBell	0166	68	public		-d -O1 -k
+SOUND	7	TRILL.C	C	Trill	01AA	214	public		-d -O1 -k
+SOUND	8	TONEDOWN.C	C	ToneDown	0280	50	public		-d -O1 -k
+SOUND	9	TONEUP.C	C	ToneUp	02B2	51	public		-d -O1 -k
+UART	1	MODESTAT.C	C	ModemStatus	0000	46	public		-d -O1 -k
+UART	2	LINEERRO.C	C	LineErrors	002E	60	public		-d -O1 -k
+UART	3	CLRERROR.C	C	ClearErrors	006A	51	public		-d -O1 -k
+UART	4	SETLINE.C	C	SetLine	009D	127	public		-d -O1 -k
+UART	5	INITUART.C	C	InitUart	011C	203	public		-d -O1 -k
+UART	6	SETDTR.C	C	SetDtr	01E7	80	public		-d -O1 -k
+UART	7	SETRTS.C	C	SetRts	0237	80	public		-d -O1 -k
+UART	8	RESTUART.C	C	RestoreUart	0287	327	public		-d -O1 -k
+UART	9	CLOSUART.C	C	CloseUart	03CE	85	public		-d -O1 -k
+UART	10	WRITCHAR.C	C	WriteChar	0423	118	public		-d -O1 -k
+UART	11	WRITEBUF.C	C	WriteBuffer	0499	225	public		-d -O1 -k
+UART	12	WAITTX.C	C	WaitTx	057A	60	public		-d -O1 -k
+UART	13	TXSPACE.C	C	TxSpace	05B6	69	public		-d -O1 -k
+UART	14	TXCOUNT.C	C	TxCount	05FB	69	public		-d -O1 -k
+UART	15	RXSPACE.C	C	RxSpace	0640	51	public		-d -O1 -k
+UART	16	RXCOUNT.C	C	RxCount	0673	48	public		-d -O1 -k
+UART	17	RTSCTS.C	C	RtsCts	06A3	107	public		-d -O1 -k
+UART	18	DTRDSR.C	C	DtrDsr	070E	107	public		-d -O1 -k
+UART	19	READBUF.C	C	ReadBuffer	0779	142	public		-d -O1 -k
+UART	20	PEEKCHAR.C	C	PeekChar	0807	83	public		-d -O1 -k
+UART	21	STOPINPU.C	C	StopInput	085A	145	public		-d -O1 -k
+UART	22	COPYRING.C	C	CopyRing	08EB	321	public		-d -O1 -k
+UART	23	HOOKUART.C	C	HookUart	0A2C	204	public		-d -O1 -k
+UART	24	BINDUART.C	C	BindUart	0AF8	498	public		-d -O1 -k
+UART	25	OPENUART.C	C	OpenUart	0CEA	415	public		-d -O1 -k
+UART	26	SETHW.C	C	SetHardware	0E89	127	public		-d -O1 -k
+UART	27	GETHW.C	C	GetHardware	0F08	138	public		-d -O1 -k
+UART	28	SETFIFO.C	C	SetFifo	0F92	72	public		-d -O1 -k
+UART	29	SETTRIGG.C	C	SetTrigger	0FDA	11	public		-d -O1 -k
+COMCHECK	1	PORTCHK.C	C	PortCheck	0000	21	public		-d -O1 -k
+UARTIRQ	1	RECVIRQ.ASM	ASM	ReceiveIrq	0000	96	public		
+XFER	1	STARXFER.C	C	StartXfer	0000	312	public		-d -O1 -k
+XFER	2	XFERLOG.C	C	XferLog	0138	69	public		-d -O1 -k
+XFER	3	ENDXFER.C	C	EndXfer	017D	249	public		-d -O1 -k
+XFER	4	WAITINPU.C	C	WaitInput	0276	84	public		-d -O1 -k
+XFER	5	OPXFEFIL.C	C	OpenXferFile	02CA	469	public		-d -O1 -k
+XFER	6	ABORXFER.C	C	AbortXfer	049F	111	public		-d -O1 -k
+XFER	7	BASENAME.C	C	BaseName	050E	83	public		-d -O1 -k
+TXWAIT	1	PUTTIMED.C	C	PutTimed	0000	279	public		-d -O1 -k
+TXWAIT	2	WRITTIME.C	C	WriteTimed	0117	390	public		-d -O1 -k
+ICONBTN	1	PAICOBTN.C	C	PaintIconButton	0000	3070	public		-d -O1 -k
+FOCUS	1	FOCURECT.C	C	FocusRect	0000	79	public		-d -O1 -k
+FOCUS	2	FOCUSON.C	C	FocusOn	004F	55	public		-d -O1 -k
+FOCUS	3	FOCUSOFF.C	C	FocusOff	0086	127	public		-d -O1 -k
+RIPRESET	1	CLEARRIP.C	C	ClearRip	0000	20	public		-d -O1 -k
+RIPRESET	2	APPLYPEN.C	C	ApplyPen	0014	111	public		-d -O1 -k
+RIPRESET	3	LOADPAL.C	C	LoadPalette	0083	83	public		-d -O1 -k
+RIPRESET	4	SELFONT.C	C	SelectFont	00D6	132	public		-d -O1 -k
+RIPRESET	5	RESETSCR.C	C	ResetScreen	015A	379	public		-d -O1 -k
+VIEWPORT	1	TEXTWIN.C	C	TextWindow	0000	349	public		-d -O1 -k
+VIEWPORT	2	CLRGRAPH.C	C	ClearGraphics	015D	73	public		-d -O1 -k
+VIEWPORT	3	CLRVIEW.C	C	ClearView	01A6	55	public		-d -O1 -k
+MOUSEKEY	1	MOUCLICK.C	C	MouseAction	0000	549	public		-d -O1 -k
+RIPFILE	1	PLAYRIP.C	C	PlayRip	0000	543	public		-d -O1 -k
+SENDKEY	1	SENDKEYS.C	C	SendKeys	0000	44	public		-d -O1 -k
+SENDKEY	2	SENDASCI.C	C	SendAscii	002C	30	public		-d -O1 -k
+SENDKEY	3	KEYUP.C	C	KeyUp	004A	16	public		-d -O1 -k
+SENDKEY	4	KEYDOWN.C	C	KeyDown	005A	16	public		-d -O1 -k
+SENDKEY	5	KEYLEFT.C	C	KeyLeft	006A	16	public		-d -O1 -k
+SENDKEY	6	KEYRIGHT.C	C	KeyRight	007A	16	public		-d -O1 -k
+SENDKEY	7	KEYHOME.C	C	KeyHome	008A	16	public		-d -O1 -k
+SENDKEY	8	KEYEND.C	C	KeyEnd	009A	29	public		-d -O1 -k
+SENDKEY	9	KEYINS.C	C	KeyIns	00B7	30	public		-d -O1 -k
+SENDKEY	10	KEYDEL.C	C	KeyDel	00D5	30	public		-d -O1 -k
+SENDKEY	11	KEYPGUP.C	C	KeyPgUp	00F3	30	public		-d -O1 -k
+SENDKEY	12	KEYPGDN.C	C	KeyPgDn	0111	30	public		-d -O1 -k
+SENDKEY	13	KEYESCP.C	C	KeyEscP	012F	30	public		-d -O1 -k
+SENDKEY	14	KEYESCQ.C	C	KeyEscQ	014D	30	public		-d -O1 -k
+SENDKEY	15	KEYESCR.C	C	KeyEscR	016B	30	public		-d -O1 -k
+SENDKEY	16	KEYESCS.C	C	KeyEscS	0189	30	public		-d -O1 -k
+SENDKEY	17	KEYESCT.C	C	KeyEscT	01A7	30	public		-d -O1 -k
+SENDKEY	18	KEYESCU.C	C	KeyEscU	01C5	30	public		-d -O1 -k
+SENDKEY	19	KEYMENU.C	C	KeyMenu	01E3	30	public		-d -O1 -k
+SENDKEY	20	KEYUPLOA.C	C	KeyUpload	0201	30	public		-d -O1 -k
+SENDKEY	21	KEYDOWNL.C	C	KeyDownload	021F	30	public		-d -O1 -k
+SENDKEY	22	KEYESCL.C	C	KeyEscL	023D	30	public		-d -O1 -k
+TERMINAL	1	TERMINAL.C	C	Terminal	0000	2214	public		-d -O1 -k
+MOUSEBTN	1	HITBTN.C	C	HitButton	0000	112	public		-d -O1 -k
+MOUSEBTN	2	TRACKBTN.C	C	TrackButton	0070	446	public		-d -O1 -k
+MOUSEBTN	3	FLASHBTN.C	C	FlashButton	022E	1006	public		-d -O1 -k
+MOUSEBTN	4	CLICKBTN.C	C	ClickButton	061C	530	public		-d -O1 -k
+WORDWRAP	1	DRAWWORD.C	C	DrawWords	0000	360	public		-d -O1 -k
+WORDWRAP	2	MEASFACE.C	C	MeasureFace	0168	133	public		-d -O1 -k
+WORDWRAP	3	RESEMARG.C	C	ResetMargins	01ED	35	public		-d -O1 -k
+WORDWRAP	4	WRAPTEXT.C	C	WrapText	0210	69	public		-d -O1 -k
+CURSOR	1	ERASSTAT.C	C	EraseStatus	0000	27	public		-d -O1 -k
+CURSOR	2	REFRSTAT.C	C	RefreshStatus	001B	17	public		-d -O1 -k
+CURSOR	3	SUSPEMOU.C	C	SuspendMouse	002C	35	public		-d -O1 -k
+CURSOR	4	POLLMOU.C	C	PollMouse	004F	35	public		-d -O1 -k
+CURSOR	5	RESUMMOU.C	C	ResumeMouse	0072	82	public		-d -O1 -k
+CURSOR	6	CARERECT.C	C	CaretRect	00C4	101	public		-d -O1 -k
+CURSOR	7	PAINCARE.C	C	PaintCaret	0129	189	public		-d -O1 -k
+CURSOR	8	SHOWCARE.C	C	ShowCaret	01E6	93	public		-d -O1 -k
+CURSOR	9	BLINCARE.C	C	BlinkCaret	0243	74	public		-d -O1 -k
+CURSOR	10	HIDECARE.C	C	HideCaret	028D	198	public		-d -O1 -k
+TERMOUT	1	CAPTCHAR.C	C	CaptureChar	0000	104	public		-d -O1 -k
+TERMOUT	2	DRAWCHAR.C	C	DrawChar	0068	761	public		-d -O2 -k
+TERMOUT	3	ECHOCHAR.C	C	EchoChar	0361	99	public		-d -O2 -k
+TERMOUT	4	TERMCHAR.C	C	TermChar	03C4	853	public		-d -O2 -k
+TERMOUT	5	SENDCHAR.C	C	SendChar	0719	60	public		-d -O2 -k
+TERMOUT	6	APPENRIP.C	C	AppendRip	0755	57	public		-d -O1 -k
+RIPSCRIP	1	POLYLINE.C	C	Polyline	0000	109	public		-d -O1 -k
+RIPSCRIP	2	RIPCMD.C	C	RipCommand	006D	6711	public		-d -O1 -k
+FILEINFO	1	FILEQUER.C	C	FileQuery	0000	535	public		-d -O1 -k
+HOSTKEY	1	HOSTPTR.C	C	HostPointer	0000	103	public		-d -O1 -k
+HOSTKEY	2	UPPEHOST.C	C	UpperHost	0067	263	public		-d -O1 -k
+HOSTKEY	3	FOLDREPL.C	C	FoldReply	016E	213	public		-d -O1 -k
+RIPINPUT	1	RIPINPUT.ASM	ASM	RipInput	0000	532	public		
+GLYPH	1	FONTMETR.C	C	FontMetrics	0000	113	public		-d -O1 -k
+GLYPH	2	MAKEGLYP.C	C	MakeGlyph	0071	869	public		-d -O2 -k
+DOSPATH	1	CHKPATH.C	C	CheckPath	0000	233	public		-d -O1 -k
+RIPTABLE	1	PARATABL.C	C	ParamTable	0000	196	public		-d -O1 -k
+RIPTABLE	2	SCANPARA.C	C	ScanParam	00C4	42	public		-d -O1 -k
+RIPTABLE	3	PARASIZE.C	C	ParamSize	00EE	44	public		-d -O1 -k
+RIPDRAW	1	DRAWBORD.C	C	DrawBorder	0000	198	public		-d -O1 -k
+RIPDRAW	2	DRAWLINE.C	C	DrawLine	00C6	177	public		-d -O1 -k
+RIPFIELD	1	FRRIPFIE.C	C	FreeRipFields	0000	215	public		-d -O1 -k
+RIPFIELD	2	FINDFIEL.C	C	FindField	00D7	199	public		-d -O1 -k
+ICONPATH	1	ICONPATH.C	C	IconPath	0000	130	public		-d -O1 -k
+ICONPATH	2	FINDICON.C	C	FindIcon	0082	95	public		-d -O1 -k
+CLIPBRD	1	WRITICON.C	C	WriteIcon	0000	327	public		-d -O1 -k
+CLIPBRD	2	COPYIMG.C	C	CopyImage	0147	133	public		-d -O1 -k
+CLIPBRD	3	PASTEIMG.C	C	PasteImage	01CC	40	public		-d -O1 -k
+ICON	1	MISSICON.C	C	MissingIcon	0000	346	public		-d -O1 -k
+ICON	2	READICON.C	C	ReadIcon	015A	691	public		-d -O1 -k
+SHELL	1	DOSSHELL.C	C	DosShell	0000	21	public		-d -O1 -k
+SHELL	2	RUNPROGR.C	C	RunProgram	0015	773	public		-d -O1 -k
+CORNERS	1	BOXCORNE.C	C	BoxCorners	0000	105	public		-d -O1 -k
+SWAP	1	SWAPSTUB.ASM	ASM	SwapStub	0000	5661	public		
+FLUSHCOM	1	FLUSINPU.C	C	FlushInput	0000	62	public		-d -O1 -k
+ESCAPE	1	SETESCAP.C	C	SetEscape	0000	11	public		-d -O1 -k
+PORT	1	NOCTRL.C	C	NoControl	0000	15	public		-d -O1 -k
+PORT	2	NOSTATUS.C	C	NoStatus	000F	15	public		-d -O1 -k
+PORT	3	NOCMD.C	C	NoCommand	001E	15	public		-d -O1 -k
+PORT	4	NOCOUNT.C	C	NoCount	002D	16	public		-d -O1 -k
+PORT	5	NOREQUES.C	C	NoRequest	003D	15	public		-d -O1 -k
+PORT	6	NODUMP.C	C	NoDump	004C	25	public		-d -O1 -k
+PORT	7	CLOSPORT.C	C	ClosePort	0065	20	public		-d -O1 -k
+PORT	8	CLPORERR.C	C	ClearPortError	0079	14	public		-d -O1 -k
+PORT	9	CLOSPOR2.C	C	ClosePorts	0087	34	public		-d -O1 -k
+PORT	10	LINKPORT.C	C	LinkPort	00A9	370	public		-d -O1 -k
+PORT	11	UNLIPORT.C	C	UnlinkPort	021B	125	public		-d -O1 -k
+PORT	12	ERROPORT.C	C	ErrorPort	0298	51	public		-d -O1 -k
+SIGNALS	1	TESTDSR.C	C	TestDsr	0000	31	public		-d -O1 -k
+SIGNALS	2	TESTCARR.C	C	TestCarrier	001F	32	public		-d -O1 -k
+SIGNALS	3	TESTRING.C	C	TestRing	003F	31	public		-d -O1 -k
+SIGNALS	4	TESTCTS.C	C	TestCts	005E	31	public		-d -O1 -k
+RXEMPTY	1	RXEMPTY.C	C	RxEmpty	0000	65	public		-d -O1 -k
+TXEMPTY	1	TXEMPTY.C	C	TxEmpty	0000	97	public		-d -O1 -k
+RXWAIT	1	GETTIMED.C	C	GetTimed	0000	125	public		-d -O1 -k
+COMSTR	1	PORTSTR.C	C	PortString	0000	147	public		-d -O1 -k
+COMHOOK	1	NULLHOOK.C	C	NullHook	0000	9	public		-d -O1 -k
+COMHOOK	2	SEPORHOO.C	C	SetPortHook	0009	18	public		-d -O1 -k
+COMHOOK	3	CAPORHOO.C	C	CallPortHook	001B	761	public		-d -O1 -k
+FILETIME	1	JULIADAY.C	C	JulianDay	0000	220	public		-d -O1 -k
+FILETIME	2	SPLIDATE.C	C	SplitDate	00DC	435	public		-d -O1 -k
+FILETIME	3	CLOSSTAM.C	C	CloseStamped	028F	369	public		-d -O1 -k
+FILETIME	4	FILESTAM.C	C	FileStamp	0400	264	public		-d -O1 -k
+FILETIME	5	PACKDATE.C	C	PackDate	0508	154	public		-d -O1 -k
+BIOSDATA	1	BIOSSEGM.C	C	BiosSegment	0000	27	public		-d -O1 -k
+COMALLOC	1	ALLOCHAN.C	C	AllocChannel	0000	39	public		-d -O1 -k
+COMALLOC	2	FREECHAN.C	C	FreeChannel	0027	40	public		-d -O1 -k
+COMALLOC	3	ALLOPORT.C	C	AllocPort	004F	19	public		-d -O1 -k
+COMALLOC	4	FREEPORT.C	C	FreePort	0062	18	public		-d -O1 -k
+COMALLOC	5	ALLOCRX.C	C	AllocRx	0074	39	public		-d -O1 -k
+COMALLOC	6	FREERX.C	C	FreeRx	009B	32	public		-d -O1 -k
+COMALLOC	7	ALLOCTX.C	C	AllocTx	00BB	39	public		-d -O1 -k
+COMALLOC	8	FREETX.C	C	FreeTx	00E2	32	public		-d -O1 -k
+COMALLOC	9	ALLOXFER.C	C	AllocXfer	0102	19	public		-d -O1 -k
+COMALLOC	10	FREEXFER.C	C	FreeXfer	0115	18	public		-d -O1 -k
+CRC16	1	CRC16BLK.C	C	Crc16Block	0000	74	public		-d -O1 -k
+CRC16	2	CRC16CHA.C	C	Crc16Char	004A	31	public		-d -O1 -k
+CRC32	1	CRC32BLK.C	C	Crc32Block	0000	124	public		-d -O1 -k
+CRC32	2	CRC32CHA.C	C	Crc32Char	007C	80	public		-d -O1 -k
+FILEHOOK	1	FILEOPEN.C	C	FileOpen	0000	25	public		-d -O1 -k
+FILEHOOK	2	SEFILOPE.C	C	SetFileOpen	0019	18	public		-d -O1 -k
+TICKS	1	WAITTICK.C	C	WaitTicks	0000	75	public		-d -O1 -k
+TICKS	2	WAITMILL.C	C	WaitMillis	004B	66	public		-d -O1 -k
+DOSVER	1	DOSENVIR.C	C	DosEnvironment	0000	112	public		-d -O1 -k
+FILELIST	1	NEFILLIS.C	C	NewFileList	0000	163	public		-d -O1 -k
+FILELIST	2	NEFILSPE.C	C	NextFileSpec	00A3	254	public		-d -O1 -k
+FILELIST	3	BUFILLIS.C	C	BuildFileList	01A1	1157	public		-d -O1 -k
+FILELIST	4	FRFILLIS.C	C	FreeFileList	0626	38	public		-d -O1 -k
+HAYES	1	MODERESE.C	C	ModemReset	0000	36	public		-d -O1 -k
+HAYES	2	APPENNUM.C	C	AppendNumber	0024	49	public		-d -O1 -k
+HAYES	3	SETREG.C	C	SetRegister	0055	107	public		-d -O1 -k
+HAYES	4	AUTOANSW.C	C	AutoAnswer	00C0	24	public		-d -O1 -k
+HAYES	5	RINGCOUN.C	C	RingCount	00D8	23	public		-d -O1 -k
+HAYES	6	ESCACHAR.C	C	EscapeChar	00EF	27	public		-d -O1 -k
+HAYES	7	RETUCHAR.C	C	ReturnChar	010A	27	public		-d -O1 -k
+HAYES	8	FEEDCHAR.C	C	FeedChar	0125	27	public		-d -O1 -k
+HAYES	9	ERASCHAR.C	C	EraseChar	0140	27	public		-d -O1 -k
+HAYES	10	DIALWAIT.C	C	DialWait	015B	25	public		-d -O1 -k
+HAYES	11	CARRWAIT.C	C	CarrierWait	0174	25	public		-d -O1 -k
+HAYES	12	COMMWAIT.C	C	CommaWait	018D	25	public		-d -O1 -k
+HAYES	13	CARRTIME.C	C	CarrierTime	01A6	25	public		-d -O1 -k
+HAYES	14	DROPTIME.C	C	DropTime	01BF	25	public		-d -O1 -k
+HAYES	15	TONETIME.C	C	ToneTime	01D8	25	public		-d -O1 -k
+HAYES	16	GUARTIME.C	C	GuardTime	01F1	25	public		-d -O1 -k
+HAYES	17	READS13.C	C	ReadS13	020A	23	public		-d -O1 -k
+HAYES	18	READS14.C	C	ReadS14	0221	23	public		-d -O1 -k
+HAYES	19	READS15.C	C	ReadS15	0238	23	public		-d -O1 -k
+HAYES	20	GOONLINE.C	C	GoOnline	024F	40	public		-d -O1 -k
+HAYES	21	DIALMETH.C	C	DialMethod	0277	51	public		-d -O1 -k
+HAYES	22	DIALNUM.C	C	DialNumber	02AA	114	public		-d -O1 -k
+HAYES	23	REDIAL.C	C	Redial	031C	40	public		-d -O1 -k
+HAYES	24	DIALREVE.C	C	DialReverse	0344	132	public		-d -O1 -k
+HAYES	25	DIALCMD.C	C	DialCommand	03C8	132	public		-d -O1 -k
+HAYES	26	ANSWER.C	C	Answer	044C	40	public		-d -O1 -k
+HAYES	27	MODEOPTI.C	C	ModemOption	0474	75	public		-d -O1 -k
+HAYES	28	ATCARRIE.C	C	AtCarrier	04BF	41	public		-d -O1 -k
+HAYES	29	ATECHO.C	C	AtEcho	04E8	41	public		-d -O1 -k
+HAYES	30	ATDUPLEX.C	C	AtDuplex	0511	41	public		-d -O1 -k
+HAYES	31	ATHOOK.C	C	AtHook	053A	41	public		-d -O1 -k
+HAYES	32	ATSPEAKE.C	C	AtSpeaker	0563	41	public		-d -O1 -k
+HAYES	33	ATQUIET.C	C	AtQuiet	058C	41	public		-d -O1 -k
+HAYES	34	ATRESULT.C	C	AtResult	05B5	41	public		-d -O1 -k
+HAYES	35	ATVERBOS.C	C	AtVerbose	05DE	41	public		-d -O1 -k
+HAYES	36	SEREPTIM.C	C	SetReplyTime	0607	46	public		-d -O1 -k
+HAYES	37	SEREPHOO.C	C	SetReplyHook	0635	18	public		-d -O1 -k
+HAYES	38	SEESCKEY.C	C	SetCancelKey	0647	11	public		-d -O1 -k
+HAYES	39	SEMODTIM.C	C	SetModemTime	0652	18	public		-d -O1 -k
+HAYES	40	ATCMD.C	C	AtCommand	0664	229	public		-d -O1 -k
+HAYES	41	WRITECMD.C	C	WriteCommand	0749	107	public		-d -O1 -k
+HAYES	42	READREGI.C	C	ReadRegister	07B4	294	public		-d -O1 -k
+HAYES	43	READREPL.C	C	ReadReply	08DA	272	public		-d -O1 -k
+PORTTAB	1	PORTINFO.C	C	PortInfo	0000	79	public		-d -O1 -k
+IRQLEVEL	1	IRQPRIOR.C	C	IrqPriority	0000	41	public		-d -O1 -k
+COMPARAM	1	PORTPARA.C	C	PortParam	0000	460	public		-d -O1 -k
+COMPARAM	2	PARSLINE.C	C	ParseLine	01CC	516	public		-d -O1 -k
+COMIDLE	1	COMIDLE.C	C	ComIdle	0000	17	public		-d -O1 -k
+COMIDLE	2	SEIDLHOO.C	C	SetIdleHook	0011	18	public		-d -O1 -k
+IRQ	1	RELEIRQS.C	C	ReleaseIrqs	0000	69	public		-d -O1 -k
+IRQ	2	INSTIRQ.C	C	InstallIrq	0045	674	public		-d -O1 -k
+IRQ	3	FINDIRQ.C	C	FindIrq	02E7	56	public		-d -O1 -k
+IRQ	4	REMOVIRQ.C	C	RemoveIrq	031F	484	public		-d -O1 -k
+KEYBOARD	1	COUNBREA.C	C	CountBreak	0000	15	public		-d -O1 -k
+KEYBOARD	2	RESTBREA.C	C	RestoreBreak	000F	47	public		-d -O1 -k
+KEYBOARD	3	SETBREAK.C	C	SetBreak	003E	174	public		-d -O1 -k
+KEYBOARD	4	ENHAKEYS.C	C	EnhancedKeys	00EC	46	public		-d -O1 -k
+KEYBOARD	5	INITKEYS.C	C	InitKeys	011A	41	public		-d -O1 -k
+KEYBOARD	6	CHKBREAK.C	C	CheckBreak	0143	40	public		-d -O1 -k
+KEYBOARD	7	READKEY.C	C	ReadKey	016B	83	public		-d -O1 -k
+KEYBOARD	8	KEYREADY.C	C	KeyReady	01BE	48	public		-d -O1 -k
+KEYBOARD	9	KEYFLAGS.C	C	KeyFlags	01EE	53	public		-d -O1 -k
+KEYBOARD	10	PEEKKEY.C	C	PeekKey	0223	49	public		-d -O1 -k
+KEYBOARD	11	RESEKEYS.C	C	ResetKeys	0254	117	public		-d -O1 -k
+KEYBOARD	12	BASIKEYS.C	C	BasicKeys	02C9	11	public		-d -O1 -k
+CANCEL	1	CHKESC.C	C	CheckCancel	0000	49	public		-d -O1 -k
+CANCEL	2	SEESCHOO.C	C	SetCancelHook	0031	18	public		-d -O1 -k
+MSTIMER	1	MILLIS.C	C	Millis	0000	155	public		-d -O1 -k
+TIMESLCE	1	HASWINDO.C	C	HasWindows	0000	86	public		-d -O1 -k
+TIMESLCE	2	HADESVIE.C	C	HasDesqView	0056	81	public		-d -O1 -k
+TIMESLCE	3	YIELWIND.C	C	YieldWindows	00A7	42	public		-d -O1 -k
+TIMESLCE	4	YIDESVIE.C	C	YieldDesqView	00D1	42	public		-d -O1 -k
+XFERKEY	1	XFERKEY.C	C	XferKey	0000	105	public		-d -O1 -k
+XFERKEY	2	SEXFEKEY.C	C	SetXferKey	0069	18	public		-d -O1 -k
+COMERROR	1	PORTERRO.C	C	PortError	0000	741	public		-d -O1 -k
+IODELAY	1	IODELAY.ASM	ASM	IoDelay	0000	1	public		
+PORTIO	1	IRQON.ASM	ASM	IrqOn	0000	4	public		
+PORTIO	2	IRQOFF.ASM	ASM	IrqOff	0004	4	public		
+PORTIO	3	PORTIN.ASM	ASM	PortIn	0008	19	public		
+PORTIO	4	PORTOUT.ASM	ASM	PortOut	001B	19	public		
+IRQSTUB	1	IRQRETUR.ASM	ASM	IrqReturn	0000	42	public		
+IRQSTUB	2	IRQDISPA.ASM	ASM	IrqDispatch	002A	63	public		
+IRQSTUB	3	IRQENTRY.ASM	ASM	IrqEntry	0069	48	public		
+KEYTEST	1	BIKEYREA.ASM	ASM	BiosKeyReady	0000	24	public		
+LISTNEXT	1	LISTNEXT.C	C	ListNext	0000	107	public		-N
+GETIMAGE	1	IMGALLOC.C	C	ImageAllocator	0000	29	public		-N
+GETIMAGE	2	GETIMAGE.C	C	GetImage	001D	78	public		-N
+GETLIMIT	1	GETBOUND.C	C	GetBounds	0000	93	public		-N
+HELPCALL	1	CALLHELP.C	C	CallHelp	0000	49	public		-N
+HOTLABEL	1	LABECOLO.C	C	LabelColors	0000	28	public		-N
+HOTLABEL	2	DRAWLABE.C	C	DrawLabel	001C	349	public		-N
+HOTLABEL	3	PLAILABE.C	C	PlainLabel	0179	54	public		-N
+FILLBOX	1	FILLPANE.C	C	FillPanel	0000	141	public		-N
+BEVEL	1	BEVEL.C	C	Bevel	0000	472	public		-N
+BEVEL	2	RAISEDGE.C	C	RaiseEdge	01D8	57	public		-N
+BEVEL	3	LOWEEDGE.C	C	LowerEdge	0211	57	public		-N
+ZOOM	1	ZOOMBOX.C	C	ZoomBox	0000	489	public		-N
+RIM	1	DRAWRIM.C	C	DrawRim	0000	173	public		-N
+LISTADD	1	LISTADD.C	C	ListAdd	0000	314	public		-N
+LISTDEL	1	LISTDEL.C	C	ListDelete	0000	335	public		-N
+LISTFREE	1	LISTFREE.C	C	ListFree	0000	200	public		-N
+LISTFWD	1	LISTFORW.C	C	ListForward	0000	105	public		-N
+MOUSTAT	1	READMOU.C	C	ReadMouse	0000	96	public		-N
+WORDEND	1	WORDEND.C	C	WordEnd	0000	55	public		-N
+DEFTYPE	1	DEFEXT.C	C	DefaultExt	0000	212	public		-N
+STRIPDIR	1	STRIPDIR.C	C	StripDir	0000	113	public		-N
+OUTLINE	1	RAISERIM.C	C	RaisedRim	0000	44	public		-N
+FRAME	1	DRAWFRAM.C	C	DrawFrame	0000	80	public		-N
+RAISEBOX	1	RAISCORN.C	C	RaisedCorners	0000	44	public		-N
+HELPKEY	1	HELPKEY.C	C	HelpKey	0000	67	public		-N
+ESCKEY	1	ESCAPKEY.C	C	EscapeKey	0000	106	public		-N
+LISTPUT	1	LISTAPPE.C	C	ListAppend	0000	445	public		-N
+LISTPREV	1	LISTPREV.C	C	ListPrev	0000	109	public		-N
+LISTBACK	1	LISTBACK.C	C	ListBack	0000	106	public		-N
+MOVEMOU	1	MOVEMOU.C	C	MoveMouse	0000	36	public		-N
+LIMITMOU	1	LIMITMOU.C	C	LimitMouse	0000	49	public		-N
+FREEMOU	1	FREEMOU.C	C	FreeMouse	0000	51	public		-N
+GETMOUSE	1	GETMOUSE.C	C	GetMouse	0000	67	public		-N
+INITMOU	1	INITMOU.C	C	InitMouse	0000	82	public		-N
+SHOWMOU	1	SHOWMOU.C	C	ShowMouse	0000	67	public		-N
+HIDEMOU	1	HIDEMOU.C	C	HideMouse	0000	50	public		-N
+RIGHTBTN	1	RIGHTBTN.C	C	RightButton	0000	65	public		-N
+LEFTBTN	1	LEFTBTN.C	C	LeftButton	0000	65	public		-N
+TRIM	1	TRIM.C	C	Trim	0000	50	public		-N
+POLLKEY	1	POLLKEY.C	C	PollKey	0000	133	public		-N
+TODAY	1	TODAY.C	C	Today	0000	74	public		-N
+EXISTS	1	FILEEXIS.C	C	FileExists	0000	72	public		-N
+YESNO	1	YESNO.C	C	YesNo	0000	85	public		-N
+STRCOUNT	1	COUNCHAR.C	C	CountChar	0000	56	public		-N
+TMPNAME	1	TEMPNAME.C	C	TempName	0000	49	public		-N
+SETZOOM	1	SETZOOM.C	C	SetZoom	0000	22	public		-N
+LOWRIM	1	SUNKERIM.C	C	SunkenRim	0000	44	public		-N
+PTRON	1	PTRON.C	C	PointerOn	0000	46	public		-N
+PTROFF	1	PTROFF.C	C	PointerOff	0000	46	public		-N
+SETPOS	1	SEMOUPOS.C	C	SetMousePos	0000	67	public		-N
+MOUSHOWN	1	MOUSHOWN.C	C	MouseShown	0000	34	public		-N
+MOUSW	1	MOUSWITC.C	C	MouseSwitch	0000	41	public		-N
+MOUPAGE	1	MOUPAGE.C	C	MousePage	0000	61	public		-N
+MOUCALL	1	MOUCALL.C	C	MouseCall	0000	56	public		-N
+XLIMIT	1	LIMITX.C	C	LimitX	0000	91	public		-N
+YLIMIT	1	LIMITY.C	C	LimitY	0000	91	public		-N
+PANEL	1	PANEL.C	C	Panel	0000	109	public		-N
+QUAD	1	FILLQUAD.C	C	FillQuad	0000	96	public		-N
+INDENT	1	INDENT.C	C	Indent	0000	71	public		-N
+MAXLABEL	1	MAXLABEL.C	C	MaxLabel	0000	110	public		-N
+SKIPSP	1	SKIPSPAC.C	C	SkipSpaces	0000	78	public		-N
+WORDS	1	COUNWORD.C	C	CountWords	0000	84	public		-N
+CHOMP	1	STRIPEOL.C	C	StripEol	0000	109	public		-N
+RTRIM	1	TRIMRIGH.C	C	TrimRight	0000	81	public		-N
+LTRIM	1	TRIMLEFT.C	C	TrimLeft	0000	98	public		-N
+FORMAT	1	FORMAT.C	C	Format	0000	88	public		-N
+SWAPINT	1	SWAPINT.C	C	SwapInt	0000	51	public		-N
+PERCENT	1	PERCENT.C	C	Percent	0000	47	public		-N
+SETHELP	1	SETHELP.C	C	SetHelp	0000	29	public		-N
+SETMOUSE	1	SETMOUSE.C	C	SetMouse	0000	22	public		-N
+EGABLIT	1	COPYPLAN.ASM	ASM	CopyPlanes	0000	36	public		
+EGABLIT	2	MOVEPLAN.ASM	ASM	MovePlanes	0024	56	public		
+EGABLIT	3	BACKPLAN.ASM	ASM	BackPlanes	005C	80	public		
+EGABLIT	4	SETSHIFT.ASM	ASM	SetShift	00AC	32	public		
+EGABLIT	5	CLRSHIFT.ASM	ASM	ClearShift	00CC	34	public		
+EGABLIT	6	PUTGLYPH.ASM	ASM	PutGlyph	00EE	190	public		
+EGABLIT	7	PLOTGLYP.ASM	ASM	PlotGlyph	01AC	208	public		
+EGABLIT	8	MASKGLYP.ASM	ASM	MaskGlyph	027C	207	public		
+EGABLIT	9	BLITGLYP.ASM	ASM	BlitGlyph	034B	211	public		
+EGABLIT	10	XORGLYPH.ASM	ASM	XorGlyph	041E	380	public		
+CHOOSE	1	CHOICEAT.C	C	ChoiceAt	0000	96	public	1	-d -O1 -k -Yo
+CHOOSE	2	SAVECHOI.C	C	SaveChoice	0060	213	public	2	-d -O1 -k -Yo
+CHOOSE	3	CHOIKEYS.C	C	ChoiceKeys	0135	160	public	3	-d -O1 -k -Yo
+CHOOSE	4	FINDCHOI.C	C	FindChoice	01D5	56	public	4	-d -O1 -k -Yo
+CHOOSE	5	CHOOSE.C	C	Choose	020D	1859	public	5	-d -O1 -k -Yo
+MESSAGE	1	MESSAGE.C	C	Message	0000	1120	public	1	-d -O1 -k
+QUESTION	1	QUESTION.C	C	Question	0000	896	public	1	-d -O1 -k
+MOUSE	1	DLGMOU.C	C	DialogMouse	0000	21	public	1	-d -O1 -k -Yo
+PROMPT	1	PROMPT.C	C	Prompt	0000	689	public	1	-d -O1 -k
+NOTICE	1	NOTICE.C	C	Notice	0000	438	public	1	-d -O1 -k -Yo
+WINDOW	1	FREEWIN.C	C	FreeWindow	0000	48	public	14	-d -O1 -k -Yo
+WINDOW	2	HIDEWIN.C	C	HideWindow	0030	111	public	12	-d -O1 -k -Yo
+WINDOW	3	NEWWIN.C	C	NewWindow	009F	219	public	10	-d -O1 -k -Yo
+WINDOW	4	CLOSEWIN.C	C	CloseWindow	017A	33	public	15	-d -O1 -k -Yo
+WINDOW	5	OPENWIN.C	C	OpenWindow	019B	65	public	13	-d -O1 -k -Yo
+WINDOW	6	SHOWWIN.C	C	ShowWindow	01DC	507	public	11	-d -O1 -k -Yo
+WINDOW	7	WRITPANE.C	C	WritePanes	03D7	275	public	1	-d -O1 -k -Yo
+WINDOW	8	READPANE.C	C	ReadPanes	04EA	281	public	2	-d -O1 -k -Yo
+WINDOW	9	FREEPANE.C	C	FreePanes	0603	74	public	3	-d -O1 -k -Yo
+WINDOW	10	SAVEPANE.C	C	SavePanes	064D	112	public	4	-d -O1 -k -Yo
+WINDOW	11	RESTPANE.C	C	RestorePanes	06BD	82	public	5	-d -O1 -k -Yo
+WINDOW	12	SPLIPANE.C	C	SplitPanes	070F	140	public	6	-d -O1 -k -Yo
+WINDOW	13	SIZEPANE.C	C	SizePanes	079B	128	public	7	-d -O1 -k -Yo
+WINDOW	14	ALLOPANE.C	C	AllocPanes	081B	225	public	8	-d -O1 -k -Yo
+WINDOW	15	INITPANE.C	C	InitPanes	08FC	113	public	9	-d -O1 -k -Yo
+DLGKEY	1	DLGKEY.C	C	DialogKey	0000	123	public	1	-d -O1 -k -Yo
+DLGKEY	2	BTNKEY.C	C	ButtonKey	007B	66	public	2	-d -O1 -k -Yo -Z
+DLGKEY	3	DEFBTN.C	C	DefaultButton	00BD	66	public	3	-d -O1 -k -Yo
+DLGKEY	4	DODIALOG.C	C	DoDialog	00FF	1411	public	4	-d -O1 -k
+DIALOG	1	BTNRECT.C	C	ButtonRect	0000	135	public	1	-d -O1 -k -Yo
+DIALOG	2	SHOWBTN.C	C	ShowButton	0087	1690	public	2	-d -O1 -k
+DIALOG	3	FRBTNIMG.C	C	FreeButtonImage	0721	41	public	3	-d -O1 -k -Yo
+DIALOG	4	SHOWBUTT.C	C	ShowButtons	074A	83	public	4	-d -O1 -k -Yo
+DIALOG	5	PAINLABE.C	C	PaintLabel	079D	645	public	5	-d -O1 -k -Yo
+DIALOG	6	BTNLABEL.C	C	ButtonLabel	0A22	55	public	6	-d -O1 -k -Yo
+TEXTSIZE	1	LABESIZE.C	C	LabelSize	0000	149	public	1	-d -O1 -k -Yo
+WORKBUF	1	ALLOWORK.C	C	AllocWork	0000	32	public	1	-d -O1 -k -Yo
+TITLE	1	TITLFRAM.C	C	TitleFrame	0000	87	public	1	-d -O1 -k -Yo
+TITLE	2	TITLRECT.C	C	TitleRect	0057	87	public	2	-d -O1 -k -Yo
+TITLE	3	DRAWTITL.C	C	DrawTitle	00AE	211	public	3	-d -O1 -k -Yo
+TABORDER	1	NEXTBTN.C	C	NextButton	0000	143	public	1	-d -O1 -k -Yo
+TABORDER	2	PREVBTN.C	C	PrevButton	008F	143	public	2	-d -O1 -k -Yo
+ERROR	1	ERRORBOX.C	C	ErrorBox	0000	223	public	1	-d -O1 -k -Yo
+LOWMEM	1	LOWMEM.C	C	LowMemory	0000	93	public	1	-d -O1 -k -Yo
+EDITLINE	1	EDITMODE.C	C	EditMode	0000	18	public	14	-d -O1 -k -Yo
+EDITLINE	2	EDITMETR.C	C	EditMetrics	0012	59	public	1	-d -O1 -k -Yo
+EDITLINE	3	EDITLINE.C	C	EditLine	004D	1798	public	2	-d -O1 -k -Yo
+EDITLINE	4	EDITCHAR.C	C	EditChar	0753	486	public	3	-d -O1 -k -Yo
+EDITLINE	5	MOVECARE.C	C	MoveCaret	0939	73	public	4	-d -O1 -k -Yo
+EDITLINE	6	EDITCARE.C	C	EditCaret	0982	139	public	5	-d -O1 -k -Yo
+EDITLINE	7	BLANCELL.C	C	BlankCell	0A0D	37	public	6	-d -O1 -k -Yo
+EDITLINE	8	EDITKEY.C	C	EditKey	0A32	79	public	7	-d -O1 -k -Yo
+EDITLINE	9	EDITPRIN.C	C	EditPrint	0A81	82	public	8	-d -O1 -k -Yo
+EDITLINE	10	SHOWEDIT.C	C	ShowEdit	0AD3	96	public	9	-d -O1 -k -Yo
+EDITLINE	11	EDITPRI2.C	C	EditPrintf	0B33	82	public	10	-d -O1 -k -Yo
+EDITLINE	12	SHOWENT.C	C	ShowEntry	0B85	96	public	11	-d -O1 -k -Yo
+EDITLINE	13	PAINEDIT.C	C	PaintEdit	0BE5	113	public	12	-d -O1 -k -Yo
+EDITLINE	14	PAINTENT.C	C	PaintEntry	0C56	105	public	13	-d -O1 -k -Yo
+DLGHOOK	1	DLGHOOK.C	C	DialogHook	0000	19	public	1	-d -O1 -k -Yo
+APPS	1	RUAPPMEN.C	C	RunAppMenu	0000	230	public	1	-d -O1 -k -Yo
+APPS	2	RUNAPP.C	C	RunApp	00E6	254	public	11	-d -O1 -k -Yo
+APPS	3	CREAAPPS.C	C	CreateApps	01E4	137	public	4	-d -O1 -k -Yo
+APPS	4	OPENAPPS.C	C	OpenApps	026D	78	public	5	-d -O1 -k -Yo
+APPS	5	READAPP.C	C	ReadApp	02BB	76	public	6	-d -O1 -k -Yo
+APPS	6	WRITEAPP.C	C	WriteApp	0307	76	public	7	-d -O1 -k -Yo
+APPS	7	LISTAPPS.C	C	ListApps	0353	118	public	10	-d -O1 -k -Yo
+APPS	8	EDITAPPS.C	C	EditApps	03C9	286	public	2	-d -O1 -k -Yo
+APPS	9	INAPPBUT.C	C	InitAppButtons	04E7	41	public	9	-d -O1 -k -Yo
+APPS	10	REAPPBUT.C	C	ReadAppButtons	0510	65	public	8	-d -O1 -k -Yo
+APPS	11	EDITAPP.C	C	EditApp	0551	1049	public	3	-d -O1 -k -Yo
+SCRIPT	1	HOSTCHOI.C	C	HostChoice	0000	858	public	2	-d -O1 -k -Yo
+SCRIPT	2	SCRINAME.C	C	ScriptName	035A	199	public	1	-d -O1 -k -Yo
+PREFIX	1	GETPREFI.C	C	GetPrefixes	0000	207	public	2	-d -O1 -k -Yo
+PREFIX	2	PUTPREFI.C	C	PutPrefixes	00CF	185	public	3	-d -O1 -k -Yo
+PREFIX	3	EDITPREF.C	C	EditPrefixes	0188	1314	public	1	-d -O1 -k -Yo
+ABOUT	1	ABOULINE.C	C	AboutLines	0000	177	public	2	-d -O1 -k -Yo
+ABOUT	2	ABOUTEXT.C	C	AboutText	00B1	71	public	3	-d -O1 -k -Yo
+ABOUT	3	ABOUPANE.C	C	AboutPanel	00F8	706	public	4	-d -O1 -k -Yo
+ABOUT	4	ABOUTBOX.C	C	AboutBox	03BA	1677	public	1	-d -O1 -k
+SAVFIELD	1	WRITFIEL.C	C	WriteField	0000	93	public	3	-d -O1 -k -Yo
+SAVFIELD	2	READFIEL.C	C	ReadField	005D	162	public	4	-d -O1 -k -Yo
+SAVFIELD	3	SAVEFIEL.C	C	SaveFields	00FF	301	public	2	-d -O1 -k -Yo
+SAVFIELD	4	LOADFIEL.C	C	LoadFields	022C	439	public	1	-d -O1 -k -Yo
+VARDB	1	OPENVARS.C	C	OpenVariables	0000	348	public	3	-d -O1 -k -Yo
+VARDB	2	CLOSVARS.C	C	CloseVariables	015C	58	public	7	-d -O1 -k -Yo
+VARDB	3	GETVAR.C	C	GetVariable	0196	139	public	1	-d -O1 -k -Yo
+VARDB	4	PUTVAR.C	C	PutVariable	0221	314	public	2	-d -O1 -k -Yo
+VARDB	5	DEFVAR.C	C	DefineVariable	035B	324	public	6	-d -O1 -k -Yo
+VARDB	6	LISTVARS.C	C	ListVariables	049F	390	public	4	-d -O1 -k -Yo
+VARDB	7	SHOWVARS.C	C	ShowVariables	0625	170	public	5	-d -O1 -k -Yo
+CMDLINE	1	ARGS.C	C	ParseArgs	0000	887	public	6	-d -O1 -k -Yo
+CMDLINE	2	BANNER.C	C	Banner	0377	89	public	5	-d -O1 -k -Yo
+CMDLINE	3	USAGE.C	C	Usage	03D0	221	public	4	-d -O1 -k -Yo
+CMDLINE	4	INSTICON.C	C	InstallIcons	04AD	540	public	2	-d -O1 -k -Yo
+CMDLINE	5	INSTFONT.C	C	InstallFonts	06C9	540	public	7	-d -O1 -k -Yo
+CMDLINE	6	TESTDIR.C	C	TestDir	08E5	103	public	3	-d -O1 -k -Yo
+CMDLINE	7	CHKDIRS.C	C	CheckDirs	094C	50	public	1	-d -O1 -k -Yo
+ASCII	1	LINENUM.C	C	LineNumber	0000	101	public	2	-d -O1 -k -Yo
+ASCII	2	ASCISTAT.C	C	AsciiStatus	0065	104	public	3	-d -O1 -k -Yo
+ASCII	3	ASCIPOLL.C	C	AsciiPoll	00CD	92	public	1	-d -O1 -k -Yo
+ASCII	4	ASCIDELA.C	C	AsciiDelay	0129	47	public	4	-d -O1 -k -Yo
+ASCII	5	ASCIISND.C	C	SendAsciiFile	0158	544	public	5	-d -O1 -k
+AUTORECV	1	UPDAHELP.C	C	UpdateHelp	0000	134	public	4	-d -O1 -k -Yo
+AUTORECV	2	RECEFILE.C	C	ReceivedFile	0086	258	public	3	-d -O1 -k -Yo
+AUTORECV	3	AUTOXFER.ASM	ASM	AutoTransfer	0188	3019	public	2	-d -O1 -k -Yo
+AUTORECV	4	HOSTXFER.C	C	HostTransfer	0D53	368	public	1	-d -O1 -k -Yo
+TRANSFER	1	RUNEXTEN.C	C	RunExtension	0000	470	public	6	-d -O1 -k -Yo
+TRANSFER	2	XFERLABE.C	C	TransferLabels	01D6	906	public	3	-d -O1 -k -Yo
+TRANSFER	3	XFERWIN.C	C	TransferWindow	0560	572	public	5	-d -O1 -k
+TRANSFER	4	RUBOUT.C	C	Rubout	079C	32	public	7	-d -O1 -k -Yo
+TRANSFER	5	AUTOZMOD.C	C	AutoZmodem	07BC	696	public	1	-d -O1 -k
+TRANSFER	6	DOWNLOAD.C	C	Download	0A74	1860	public	2	-d -O1 -k
+TRANSFER	7	UPLOAD.C	C	Upload	11B8	1942	public	4	-d -O1 -k
+CONFIG	1	SAVECONF.C	C	SaveConfig	0000	207	public	1	-d -O1 -k -Yo
+CONFIG	2	LOADCONF.C	C	LoadConfig	00CF	865	public	2	-d -O1 -k -Yo
+RESOURCE	1	LOADRESO.C	C	LoadResource	0000	425	public	1	-d -O1 -k -Yo
+RESOURCE	2	BINDIMAG.C	C	BindImages	01A9	201	public	3	-d -O1 -k -Yo
+RESOURCE	3	FREEIMAG.C	C	FreeImages	0272	173	public	4	-d -O1 -k -Yo
+RESOURCE	4	READRESO.C	C	ReadResources	031F	436	public	2	-d -O1 -k -Yo
+KERMIT	1	KRECEIVE.C	C	KermitReceive	0000	315	public	1	-d -O1 -k -Yo
+KERMIT	2	KSEND.C	C	KermitSend	013B	335	public	2	-d -O1 -k -Yo
+KERMIT	3	KRECEIV2.C	C	KReceive	028A	85	public	9	-d -O1 -k -Yo
+KERMIT	4	KRECINIT.C	C	KReceiveInit	02DF	283	public	11	-d -O1 -k -Yo
+KERMIT	5	KRECFILE.C	C	KReceiveFile	03FA	637	public	12	-d -O1 -k -Yo
+KERMIT	6	KPARDATE.C	C	KParseDate	0677	312	private		-d -O1 -k -Yo
+KERMIT	7	KATTRIBU.C	C	KAttributes	07AF	160	private		-d -O1 -k -Yo
+KERMIT	8	KRECDATA.C	C	KReceiveData	084F	621	public	13	-d -O1 -k -Yo
+KERMIT	9	KINITACK.C	C	KInitAck	0ABC	81	public	14	-d -O1 -k -Yo
+KERMIT	10	KACK.C	C	KAck	0B0D	54	public	15	-d -O1 -k -Yo
+KERMIT	11	KREPEACK.C	C	KRepeatAck	0B43	102	public	16	-d -O1 -k -Yo
+KERMIT	12	KREPINIT.C	C	KRepeatInit	0BA9	102	public	17	-d -O1 -k -Yo
+KERMIT	13	KWRIDATA.C	C	KWriteData	0C0F	311	public	18	-d -O1 -k -Yo
+KERMIT	14	KSEND2.C	C	KSend	0D46	286	public	10	-d -O1 -k -Yo
+KERMIT	15	KSENFILE.C	C	KSendFile	0E64	238	public	19	-d -O1 -k -Yo
+KERMIT	16	KSENDHDR.C	C	KSendHeader	0F52	265	public	20	-d -O1 -k -Yo
+KERMIT	17	KREADATA.C	C	KReadData	105B	517	public	21	-d -O1 -k -Yo
+KERMIT	18	KEXCHANG.C	C	KExchange	1260	366	public	22	-d -O1 -k -Yo
+KERMIT	19	KPUTPKT.C	C	KPutPacket	13CE	367	public	3	-d -O1 -k -Yo
+KERMIT	20	KGETPKT.C	C	KGetPacket	153D	357	public	4	-d -O1 -k -Yo
+KERMIT	21	KCHECKSU.C	C	KChecksum	16A2	49	public	23	-d -O1 -k -Yo
+KERMIT	22	KINIPARA.C	C	KInitParams	16D3	98	public	5	-d -O1 -k -Yo
+KERMIT	23	KRETRY.C	C	KRetry	1735	49	public	6	-d -O1 -k -Yo
+KERMIT	24	KSETPARA.C	C	KSetParams	1766	401	public	7	-d -O1 -k -Yo
+KERMIT	25	KERROR.C	C	KError	18F7	60	public	8	-d -O1 -k -Yo
+XYMODEM	1	YRECEIVE.C	C	YReceive	0000	280	public	1	-d -O1 -k -Yo
+XYMODEM	2	YSEND.C	C	YSend	0118	337	public	2	-d -O1 -k -Yo
+XYMODEM	3	XRECV1K.C	C	XReceive1K	0269	268	public	4	-d -O1 -k -Yo
+XYMODEM	4	XSEND1K.C	C	XSend1K	0375	308	public	6	-d -O1 -k -Yo
+XYMODEM	5	XRECEIVE.C	C	XReceive	04A9	273	public	3	-d -O1 -k -Yo
+XYMODEM	6	XSEND.C	C	XSend	05BA	313	public	5	-d -O1 -k -Yo
+XYMODEM	7	RECVBLOC.C	C	ReceiveBlocks	06F3	305	public	8	-d -O1 -k -Yo
+XYMODEM	8	SENDBLOC.C	C	SendBlocks	0824	370	public	10	-d -O1 -k -Yo
+XYMODEM	9	SENDBATC.C	C	SendBatch	0996	456	public	9	-d -O1 -k -Yo
+XYMODEM	10	SENDBLK.C	C	SendBlock	0B5E	180	public	23	-d -O1 -k -Yo
+XYMODEM	11	SENDCHK.C	C	SendCheck	0C12	210	public	25	-d -O1 -k -Yo
+XYMODEM	12	SENBLKNO.C	C	SendBlockNo	0CE4	104	public	24	-d -O1 -k -Yo
+XYMODEM	13	SEBLKTYP.C	C	SendBlockType	0D4C	80	public	27	-d -O1 -k -Yo
+XYMODEM	14	AWAISTAR.C	C	AwaitStart	0D9C	381	public	21	-d -O1 -k -Yo
+XYMODEM	15	LOADBLK.C	C	LoadBlock	0F19	186	public	22	-d -O1 -k -Yo
+XYMODEM	16	AWAITACK.C	C	AwaitAck	0FD3	441	public	20	-d -O1 -k -Yo
+XYMODEM	17	SENDEOT.C	C	SendEot	118C	43	public	26	-d -O1 -k -Yo
+XYMODEM	18	RECVBATC.C	C	ReceiveBatch	11B7	475	public	7	-d -O1 -k -Yo
+XYMODEM	19	RECVBLK.C	C	ReceiveBlock	1392	462	public	16	-d -O1 -k -Yo
+XYMODEM	20	CHKBLKNO.C	C	CheckBlockNo	1560	152	public	11	-d -O1 -k -Yo
+XYMODEM	21	CHKBLK.C	C	CheckBlock	15F8	194	public	19	-d -O1 -k -Yo
+XYMODEM	22	READCHK.C	C	ReadCheck	16BA	160	public	13	-d -O1 -k -Yo
+XYMODEM	23	REBLKDAT.C	C	ReadBlockData	175A	119	public	15	-d -O1 -k -Yo
+XYMODEM	24	REABLKNO.C	C	ReadBlockNo	17D1	162	public	12	-d -O1 -k -Yo
+XYMODEM	25	REBLKTYP.C	C	ReadBlockType	1873	357	public	14	-d -O1 -k -Yo
+XYMODEM	26	SENDNAK.C	C	SendNak	19D8	102	public	18	-d -O1 -k -Yo
+XYMODEM	27	SENDACK.C	C	SendAck	1A3E	43	public	17	-d -O1 -k -Yo
+FIRSTUSE	1	ASKNUM.C	C	AskNumber	0000	255	public	1	-d -O1 -k -Yo
+FIRSTUSE	2	FIRSSETU.C	C	FirstSetup	00FF	421	public	2	-d -O1 -k
+FIRSTUSE	3	SETUPPRN.C	C	SetupPrinter	02A4	224	public	3	-d -O1 -k -Yo
+COMMANDS	1	CLRTERM.C	C	ClearTerminal	0000	176	public	5	-d -O1 -k -Yo
+COMMANDS	2	RESETWIN.C	C	ResetWindow	00B0	24	public	6	-d -O1 -k -Yo
+COMMANDS	3	RESETEXT.C	C	ResetText	00C8	14	public	9	-d -O1 -k -Yo
+COMMANDS	4	RESET.C	C	ResetTerminal	00D6	15	public	10	-d -O1 -k -Yo
+COMMANDS	5	INITMODE.C	C	InitModem	00E5	32	public	4	-d -O1 -k -Yo
+COMMANDS	6	INITANSW.C	C	InitAnswer	0105	32	public	3	-d -O1 -k -Yo
+COMMANDS	7	REMOFILE.C	C	RemoveFiles	0125	64	public	13	-d -O1 -k -Yo
+COMMANDS	8	CLEATEMP.C	C	CleanTemp	0165	49	public	11	-d -O1 -k -Yo
+COMMANDS	9	HELPIDX.C	C	HelpIndex	0196	15	public	7	-d -O1 -k -Yo
+COMMANDS	10	WRITSETU.C	C	WriteSetup	01A5	31	public	8	-d -O1 -k -Yo
+COMMANDS	11	XFERERRO.C	C	TransferError	01C4	59	public	2	-d -O1 -k -Yo
+COMMANDS	12	COMMANUM.C	C	CommaNumber	01FF	192	public	1	-d -O1 -k -Yo
+COMMANDS	13	CHKLPT.C	C	CheckPrinter	02BF	51	public	12	-d -O1 -k -Yo
+SCROLLBK	1	HISTBOTT.C	C	HistoryBottom	0000	83	public	6	-d -O1 -k -Yo
+SCROLLBK	2	HISTTOP.C	C	HistoryTop	0053	53	public	7	-d -O1 -k -Yo
+SCROLLBK	3	EARLLINE.C	C	EarlierLine	0088	81	public	10	-d -O1 -k -Yo
+SCROLLBK	4	LATELINE.C	C	LaterLine	00D9	101	public	5	-d -O1 -k -Yo
+SCROLLBK	5	EARLPAGE.C	C	EarlierPage	013E	121	public	9	-d -O1 -k -Yo
+SCROLLBK	6	LATEPAGE.C	C	LaterPage	01B7	146	public	8	-d -O1 -k -Yo
+SCROLLBK	7	CLHISVIE.C	C	ClearHistoryView	0249	61	public	15	-d -O1 -k -Yo
+SCROLLBK	8	HISTINK.C	C	HistoryInk	0286	24	public	34	-d -O1 -k -Yo
+SCROLLBK	9	HIGHTEXT.C	C	HighlightText	029E	297	public	18	-d -O1 -k -Yo
+SCROLLBK	10	HISTTEXT.C	C	HistoryText	03C7	164	public	19	-d -O1 -k -Yo
+SCROLLBK	11	DRAWHIST.C	C	DrawHistory	046B	146	public	20	-d -O1 -k -Yo
+SCROLLBK	12	SCRLHIST.C	C	ScrollHistory	04FD	172	public	37	-d -O1 -k -Yo
+SCROLLBK	13	HISTDOWN.C	C	HistoryDown	05A9	275	public	21	-d -O1 -k -Yo
+SCROLLBK	14	HISTUP.C	C	HistoryUp	06BC	177	public	22	-d -O1 -k -Yo
+SCROLLBK	15	HISTBELL.C	C	HistoryBell	076D	10	public	25	-d -O1 -k -Yo
+SCROLLBK	16	OPHISFIL.C	C	OpenHistoryFile	0777	101	public	2	-d -O1 -k -Yo
+SCROLLBK	17	CLHISFIL.C	C	CloseHistoryFile	07DC	48	public	1	-d -O1 -k -Yo
+SCROLLBK	18	WRHISCHA.C	C	WriteHistoryChar	080C	64	public	11	-d -O1 -k -Yo
+SCROLLBK	19	OUTPHIST.C	C	OutputHistory	084C	241	public	12	-d -O1 -k -Yo
+SCROLLBK	20	SAVEPAGE.C	C	SavePage	093D	208	public	30	-d -O1 -k -Yo
+SCROLLBK	21	SAVEHIST.C	C	SaveHistory	0A0D	303	public	32	-d -O1 -k -Yo
+SCROLLBK	22	SEARHIST.C	C	SearchHistory	0B3C	142	public	14	-d -O1 -k -Yo
+SCROLLBK	23	POSHIST.C	C	PositionHistory	0BCA	116	public	13	-d -O1 -k -Yo
+SCROLLBK	24	FINDHIST.C	C	FindHistory	0C3E	193	public	4	-d -O1 -k -Yo
+SCROLLBK	25	FINDAGAI.C	C	FindAgain	0CFF	188	public	3	-d -O1 -k -Yo
+SCROLLBK	26	PRINHIST.C	C	PrintHistory	0DBB	323	public	29	-d -O1 -k -Yo
+SCROLLBK	27	HISTEND.C	C	HistoryEnd	0EFE	35	public	24	-d -O1 -k -Yo
+SCROLLBK	28	HISTHOME.C	C	HistoryHome	0F21	49	public	26	-d -O1 -k -Yo
+SCROLLBK	29	HISTPGDN.C	C	HistoryPgDn	0F52	35	public	27	-d -O1 -k -Yo
+SCROLLBK	30	HISTPGUP.C	C	HistoryPgUp	0F75	49	public	28	-d -O1 -k -Yo
+SCROLLBK	31	HISTNEXT.C	C	HistoryNext	0FA6	35	public	23	-d -O1 -k -Yo
+SCROLLBK	32	HISTPREV.C	C	HistoryPrev	0FC9	49	public	31	-d -O1 -k -Yo
+SCROLLBK	33	CLRSEARC.C	C	ClearSearch	0FFA	15	public	16	-d -O1 -k -Yo
+SCROLLBK	34	VIEWHIST.C	C	ViewHistory	1009	717	public	35	-d -O1 -k -Yo
+SCROLLBK	35	HISTINFO.C	C	HistoryInfo	12D6	38	public	36	-d -O1 -k -Yo
+SCROLLBK	36	FREEHIST.C	C	FreeHistory	12FC	112	public	17	-d -O1 -k -Yo
+SCROLLBK	37	SCHISBAC.C	C	ScrollHistoryBack	136C	73	public	33	-d -O1 -k -Yo
+MENU	1	MOUMENU.C	C	MouseMenu	0000	931	public	5	-d -O1 -k -Yo
+MENU	2	HILIITEM.C	C	HiliteItem	03A3	382	public	4	-d -O1 -k -Yo
+MENU	3	ITEMAT.C	C	ItemAt	0521	167	public	1	-d -O1 -k -Yo
+MENU	4	MENUAT.C	C	MenuAt	05C8	90	public	2	-d -O1 -k -Yo
+MENU	5	PULLDOWN.C	C	PullDown	0622	1664	public	6	-d -O1 -k -Yo
+MENU	6	DROPMENU.C	C	DropMenu	0CA2	198	public	3	-d -O1 -k -Yo
+MENU	7	MENUBAR.C	C	MenuBar	0D68	126	public	10	-d -O1 -k -Yo
+MENU	8	FIRSITEM.C	C	FirstItem	0DE6	66	public	12	-d -O1 -k -Yo
+MENU	9	LASTITEM.C	C	LastItem	0E28	67	public	13	-d -O1 -k -Yo
+MENU	10	NEXTITEM.C	C	NextItem	0E6B	71	public	14	-d -O1 -k -Yo
+MENU	11	PREVITEM.C	C	PrevItem	0EB2	60	public	15	-d -O1 -k -Yo
+MENU	12	KEMENBAR.C	C	KeyMenuBar	0EEE	1574	public	8	-d -O1 -k -Yo
+MENU	13	MENULOCK.C	C	MenuLocks	1514	42	public	11	-d -O1 -k -Yo
+MENU	14	MENUHELP.C	C	MenuHelp	153E	156	public	9	-d -O1 -k -Yo
+MENU	15	PICKHELP.C	C	PickHelp	15DA	366	public	7	-d -O1 -k -Yo
+PCX	1	HUGEOFFS.C	C	HugeOffset	0000	70	public	1	-d -O1 -k -Yo
+PCX	2	READPCX.C	C	ReadPcx	0046	262	public	2	-d -O1 -k -Yo
+PCX	3	PAINTPCX.C	C	PaintPcx	014C	162	public	3	-d -O1 -k -Yo
+PCX	4	DECODPCX.C	C	DecodePcx	01EE	95	public	4	-d -O1 -k -Yo
+PCX	5	PCXROW.C	C	PcxRow	024D	115	public	5	-d -O1 -k -Yo
+PCX	6	PCXTITLE.C	C	PcxTitle	02C0	370	public	6	-d -O1 -k -Yo
+DIAL	1	DIALDEFA.C	C	DialDefaults	0000	58	public	9	-d -O1 -k -Yo
+DIAL	2	HANGUP.C	C	HangUp	003A	640	public	6	-d -O1 -k -Yo
+DIAL	3	DIALFIEL.C	C	DialField	02BA	70	public	13	-d -O1 -k -Yo
+DIAL	4	DIALLABE.C	C	DialLabels	0300	313	public	11	-d -O1 -k -Yo
+DIAL	5	DIALTEXT.C	C	DialText	0439	98	public	8	-d -O1 -k -Yo
+DIAL	6	DIALMSG.C	C	DialMessage	049B	46	public	10	-d -O1 -k -Yo
+DIAL	7	DIALSTAT.C	C	DialStatus	04C9	408	public	5	-d -O1 -k -Yo
+DIAL	8	NEXTNUM.C	C	NextNumber	0661	158	public	1	-d -O1 -k -Yo
+DIAL	9	DIALSTR.C	C	DialString	06FF	102	public	14	-d -O1 -k -Yo
+DIAL	10	SENDDIAL.C	C	SendDial	0765	113	public	15	-d -O1 -k -Yo
+DIAL	11	DIAL.C	C	Dial	07D6	3866	public	3	-d -O1 -k
+DIAL	12	SYSTEDIR.C	C	SystemDir	16F0	113	public	12	-d -O1 -k -Yo
+DIAL	13	MANUDIAL.C	C	ManualDial	1761	127	public	4	-d -O1 -k -Yo
+DIAL	14	DIALMARK.C	C	DialMarked	17E0	68	public	2	-d -O1 -k -Yo
+DIAL	15	CLRENT.C	C	ClearEntry	1824	69	public	7	-d -O1 -k -Yo
+PHONE	1	LIMIPAGE.C	C	LimitPage	0000	18	public	16	-d -O1 -k -Yo
+PHONE	2	NUMMARK.C	C	CountMarked	0012	27	public	2	-d -O1 -k -Yo
+PHONE	3	MARKEENT.C	C	MarkedEntry	002D	38	public	3	-d -O1 -k -Yo
+PHONE	4	MARKENT.C	C	MarkEntry	0053	44	public	9	-d -O1 -k
+PHONE	5	SEPHOROW.C	C	SetPhoneRow	007F	109	public	1	-d -O1 -k -Yo
+PHONE	6	CLRROWS.C	C	ClearRows	00EC	31	public	10	-d -O1 -k -Yo
+PHONE	7	PAINROWS.C	C	PaintRows	010B	38	public	13	-d -O1 -k -Yo
+PHONE	8	SHOWROWS.C	C	ShowRows	0131	27	public	28	-d -O1 -k -Yo
+PHONE	9	NODIR.C	C	NoDirectory	014C	22	public	12	-d -O1 -k -Yo
+PHONE	10	NOSELECT.C	C	NoSelection	0162	22	public	15	-d -O1 -k -Yo
+PHONE	11	FMTENT.C	C	FormatEntry	0178	481	public	6	-d -O1 -k -Yo
+PHONE	12	LOADPAGE.C	C	LoadPage	0359	83	public	5	-d -O1 -k -Yo
+PHONE	13	SELROW.C	C	SelectRow	03AC	125	public	7	-d -O1 -k -Yo
+PHONE	14	PHONHOME.C	C	PhoneHome	0429	41	public	20	-d -O1 -k -Yo
+PHONE	15	PHONEEND.C	C	PhoneEnd	0452	41	public	18	-d -O1 -k -Yo
+PHONE	16	PHONPGUP.C	C	PhonePgUp	047B	53	public	23	-d -O1 -k -Yo
+PHONE	17	PHONPGDN.C	C	PhonePgDn	04B0	44	public	22	-d -O1 -k -Yo
+PHONE	18	PHONEUP.C	C	PhoneUp	04DC	386	public	26	-d -O1 -k
+PHONE	19	PHONDOWN.C	C	PhoneDown	065E	390	public	17	-d -O1 -k
+PHONE	20	ERASENTR.C	C	EraseEntries	07E4	533	public	27	-d -O1 -k -Yo
+PHONE	21	MARKRANG.C	C	MarkRange	09F9	912	public	21	-d -O1 -k -Yo
+PHONE	22	PAINMARK.C	C	PaintMarks	0D89	67	public	8	-d -O1 -k -Yo
+PHONE	23	CLRMARKS.C	C	ClearMarks	0DCC	42	public	25	-d -O1 -k -Yo
+PHONE	24	SHOWMARK.C	C	ShowMarks	0DF6	72	public	29	-d -O1 -k -Yo
+PHONE	25	PHONEFMT.C	C	PhoneFormat	0E3E	33	public	24	-d -O1 -k -Yo
+PHONE	26	PHONHELP.C	C	PhoneHelp	0E5F	21	public	19	-d -O1 -k -Yo
+PHONE	27	EDITENTR.C	C	EditEntries	0E74	201	public	14	-d -O1 -k -Yo
+PHONE	28	ROWTEXT.C	C	RowText	0F3D	81	public	4	-d -O1 -k -Yo
+PHONE	29	FREEROWS.C	C	FreeRows	0F8E	125	public	30	-d -O1 -k -Yo
+PHONE	30	ALLOROWS.C	C	AllocRows	100B	346	public	31	-d -O1 -k -Yo
+PHONE	31	PHONBOOK.C	C	PhoneBook	1165	2569	public	11	-d -O1 -k
+PHONEIO	1	OPENLIST.C	C	OpenListing	0000	118	public	9	-d -O1 -k -Yo
+PHONEIO	2	CLOSLIST.C	C	CloseListing	0076	48	public	2	-d -O1 -k -Yo
+PHONEIO	3	LISTCHAR.C	C	ListingChar	00A6	64	public	15	-d -O1 -k -Yo
+PHONEIO	4	PRINTENT.C	C	PrintEntry	00E6	642	public	11	-d -O1 -k -Yo
+PHONEIO	5	LISTTEXT.C	C	ListingText	0368	60	public	14	-d -O1 -k -Yo
+PHONEIO	6	PRINTDIR.C	C	PrintDirectory	03A4	800	public	20	-d -O1 -k -Yo
+PHONEIO	7	SEARCENT.C	C	SearchEntry	06C4	92	public	3	-d -O1 -k -Yo
+PHONEIO	8	POSENT.C	C	PositionEntry	0720	97	public	22	-d -O1 -k -Yo
+PHONEIO	9	FINDENT.C	C	FindEntry	0781	453	public	19	-d -O1 -k -Yo
+PHONEIO	10	OVERWRIT.C	C	Overwrite	0946	133	public	8	-d -O1 -k -Yo
+PHONEIO	11	MERGEDIR.C	C	MergeDirectory	09CB	308	public	7	-d -O1 -k -Yo
+PHONEIO	12	ENTUSED.C	C	EntryUsed	0AFF	118	public	4	-d -O1 -k -Yo
+PHONEIO	13	READDIR.C	C	ReadDirectory	0B75	220	public	13	-d -O1 -k -Yo
+PHONEIO	14	COPYENTR.C	C	CopyEntries	0C51	1385	public	21	-d -O1 -k -Yo
+PHONEIO	15	LOADDIR.C	C	LoadDirectory	11BA	468	public	18	-d -O1 -k -Yo
+PHONEIO	16	READPHON.C	C	ReadPhone	138E	161	public	5	-d -O1 -k -Yo
+PHONEIO	17	READENT.C	C	ReadEntry	142F	25	public	12	-d -O1 -k -Yo
+PHONEIO	18	WRTPHONE.C	C	WritePhone	1448	140	public	6	-d -O1 -k -Yo
+PHONEIO	19	WRITEENT.C	C	WriteEntry	14D4	25	public	16	-d -O1 -k -Yo
+PHONEIO	20	INITDIR.C	C	InitDirectory	14ED	53	public	1	-d -O1 -k -Yo
+PHONEIO	21	OPENDIR.C	C	OpenDirectory	1522	348	public	10	-d -O1 -k -Yo
+PHONEIO	22	CLOSEDIR.C	C	CloseDirectory	167E	28	public	17	-d -O1 -k -Yo
+PHONEED	1	GETENTRY.C	C	GetEntry	0000	662	public	3	-d -O1 -k
+PHONEED	2	PUTENTRY.C	C	PutEntry	0296	146	public	2	-d -O1 -k -Yo
+PHONEED	3	EDITPHON.C	C	EditEntry	0328	2511	public	1	-d -O1 -k
+HELP	1	CLRTOPIC.C	C	ClearTopics	0000	36	public	11	-d -O1 -k -Yo
+HELP	2	FINDTOPI.C	C	FindTopic	0024	47	public	7	-d -O1 -k -Yo
+HELP	3	PUSHTOPI.C	C	PushTopic	0053	112	public	10	-d -O1 -k -Yo
+HELP	4	POPTOPIC.C	C	PopTopic	00C3	55	public	8	-d -O1 -k -Yo
+HELP	5	ADDLINK.C	C	AddLink	00FA	284	public	2	-d -O1 -k -Yo
+HELP	6	FREELINK.C	C	FreeLinks	0216	94	public	14	-d -O1 -k -Yo
+HELP	7	SELLINK.C	C	SelectLink	0274	194	public	12	-d -O1 -k -Yo
+HELP	8	CLRLINK.C	C	ClearLink	0336	194	public	17	-d -O1 -k -Yo
+HELP	9	NEXTLINK.C	C	NextLink	03F8	203	public	5	-d -O1 -k -Yo
+HELP	10	PREVLINK.C	C	PrevLink	04C3	195	public	4	-d -O1 -k -Yo
+HELP	11	LINKUP.C	C	LinkUp	0586	595	public	6	-d -O1 -k -Yo
+HELP	12	LINKDOWN.C	C	LinkDown	07D9	595	public	3	-d -O1 -k -Yo
+HELP	13	SHOWHELP.C	C	ShowHelp	0A2C	2492	public	16	-d -O1 -k
+HELP	14	HELPBOX.C	C	HelpFrame	13E8	419	public	15	-d -O1 -k -Yo
+HELP	15	HELPLINE.C	C	HelpLine	158B	761	public	18	-d -O1 -k -Yo
+HELP	16	OPENHELP.C	C	OpenHelp	1884	175	public	9	-d -O1 -k -Yo
+HELP	17	READHELP.C	C	ReadHelp	1933	222	public	1	-d -O1 -k -Yo
+HELP	18	CLOSHELP.C	C	CloseHelp	1A11	51	public	13	-d -O1 -k -Yo
+STARTUP	1	NEEDMEM.C	C	NeedMemory	0000	57	public	6	-d -O1 -k -Yo
+STARTUP	2	INITBUFF.C	C	InitBuffers	0039	150	public	2	-d -O1 -k -Yo
+STARTUP	3	COUNLINE.C	C	CountLines	00CF	587	public	4	-d -O1 -k -Yo
+STARTUP	4	STARGRAP.C	C	StartGraphics	031A	236	public	3	-d -O1 -k -Yo
+STARTUP	5	CLRALLOC.C	C	ClearAlloc	0406	54	public	1	-d -O1 -k -Yo
+STARTUP	6	INITTERM.C	C	InitTerminal	043C	1590	public	5	-d -O1 -k
+TITLEPIC	1	TITLPANE.C	C	TitlePanel	0000	858	public	5	-d -O1 -k -Yo
+TITLEPIC	2	CENTTITL.C	C	CenterTitle	035A	194	public	4	-d -O1 -k -Yo
+TITLEPIC	3	TITLESCR.C	C	TitleScreen	041C	38	public	2	-d -O1 -k -Yo
+TITLEPIC	4	SHOWTITL.C	C	ShowTitle	0442	29	public	3	-d -O1 -k -Yo
+TITLEPIC	5	WAITTITL.C	C	WaitTitle	045F	174	public	1	-d -O1 -k -Yo
+ASCIIOPT	1	GETDELAY.C	C	GetDelays	0000	97	public	3	-d -O1 -k -Yo
+ASCIIOPT	2	PUTDELAY.C	C	PutDelays	0061	47	public	2	-d -O1 -k -Yo
+ASCIIOPT	3	EDITDELA.C	C	EditDelays	0090	966	public	1	-d -O1 -k
+MODEM	1	STORMODE.C	C	StoreModem	0000	178	public	4	-d -O1 -k -Yo
+MODEM	2	LOADMODE.C	C	LoadModem	00B2	177	public	5	-d -O1 -k -Yo
+MODEM	3	GETMODEM.C	C	GetModem	0163	542	public	2	-d -O1 -k -Yo
+MODEM	4	APPLMODE.C	C	ApplyModem	0381	229	public	1	-d -O1 -k -Yo
+MODEM	5	EDITMODE.C	C	EditModem	0466	2507	public	3	-d -O1 -k -Yo
+CAPTURE	1	PAUSELOG.C	C	PauseLog	0000	359	public	1	-d -O1 -k -Yo
+CAPTURE	2	CAPTURE.C	C	Capture	0167	335	public	2	-d -O1 -k -Yo
+MACRO	1	MACRLINE.C	C	MacroLine	0000	170	public	5	-d -O1 -k -Yo
+MACRO	2	SEMACROW.C	C	SetMacroRow	00AA	109	public	6	-d -O1 -k -Yo
+MACRO	3	CLMACROW.C	C	ClearMacroRows	0117	31	public	29	-d -O1 -k -Yo
+MACRO	4	DRAWMACR.C	C	DrawMacros	0136	38	public	31	-d -O1 -k -Yo
+MACRO	5	SHOWMACR.C	C	ShowMacros	015C	114	public	33	-d -O1 -k -Yo
+MACRO	6	FREEMACR.C	C	FreeMacro	01CE	61	public	9	-d -O1 -k -Yo
+MACRO	7	SAMEMACR.C	C	SameMacro	020B	186	public	19	-d -O1 -k -Yo
+MACRO	8	ADDMACRO.C	C	AddMacro	02C5	192	public	25	-d -O1 -k -Yo
+MACRO	9	INITMACR.C	C	InitMacros	0385	30	public	7	-d -O1 -k -Yo
+MACRO	10	UNMAMACR.C	C	UnmarkMacros	03A3	30	public	28	-d -O1 -k -Yo
+MACRO	11	MACRHOME.C	C	MacroHome	03C1	147	public	18	-d -O1 -k -Yo
+MACRO	12	MACROEND.C	C	MacroEnd	0454	201	public	17	-d -O1 -k -Yo
+MACRO	13	MACPAGUP.C	C	MacroPageUp	051D	95	public	16	-d -O1 -k -Yo
+MACRO	14	MAPAGDOW.C	C	MacroPageDown	057C	131	public	15	-d -O1 -k -Yo
+MACRO	15	SHMARDOW.C	C	ShiftMarksDown	05FF	49	public	35	-d -O1 -k -Yo
+MACRO	16	MACROUP.C	C	MacroUp	0630	100	public	20	-d -O1 -k -Yo
+MACRO	17	SHIMARUP.C	C	ShiftMarksUp	0694	49	public	36	-d -O1 -k -Yo
+MACRO	18	MACRDOWN.C	C	MacroDown	06C5	119	public	14	-d -O1 -k -Yo
+MACRO	19	MACRTEXT.C	C	MacroText	073C	81	public	23	-d -O1 -k -Yo
+MACRO	20	CLRMACRO.C	C	ClearMacros	078D	124	public	21	-d -O1 -k -Yo
+MACRO	21	COUNMACR.C	C	CountMacros	0809	39	public	8	-d -O1 -k -Yo
+MACRO	22	POSMACRO.C	C	PositionMacro	0830	91	public	27	-d -O1 -k -Yo
+MACRO	23	REMOMACR.C	C	RemoveMacro	088B	175	public	30	-d -O1 -k -Yo
+MACRO	24	DELMACRO.C	C	DeleteMacros	093A	195	public	10	-d -O1 -k -Yo
+MACRO	25	COPYMACR.C	C	CopyMacro	09FD	126	public	26	-d -O1 -k -Yo
+MACRO	26	NEWMACRO.C	C	NewMacro	0A7B	590	public	24	-d -O1 -k -Yo
+MACRO	27	EDITMACR.C	C	EditMacro	0CC9	276	public	11	-d -O1 -k -Yo
+MACRO	28	EDITMARK.C	C	EditMarked	0DDD	111	public	32	-d -O1 -k -Yo
+MACRO	29	SAVEMACR.C	C	SaveMacros	0E4C	475	public	22	-d -O1 -k -Yo
+MACRO	30	READKEYS.C	C	ReadMacros	1027	522	public	13	-d -O1 -k -Yo
+MACRO	31	LOADMACR.C	C	LoadMacros	1231	295	public	12	-d -O1 -k -Yo
+MACRO	32	FRMACROW.C	C	FreeMacroRows	1358	65	public	37	-d -O1 -k -Yo
+MACRO	33	ALMACROW.C	C	AllocMacroRows	1399	181	public	38	-d -O1 -k -Yo
+MACRO	34	MACRODLG.C	C	MacroDialog	144E	1178	public	34	-d -O1 -k -Yo
+MACRO	35	PEMACKEY.C	C	PeekMacroKey	18E8	34	public	1	-d -O1 -k -Yo
+MACRO	36	GEMACKEY.C	C	GetMacroKey	190A	49	public	2	-d -O1 -k -Yo
+MACRO	37	KEYNAME.C	C	KeyName	193B	138	public	3	-d -O1 -k -Yo
+MACRO	38	MAKEYNAM.C	C	MacroKeyName	19C5	313	public	4	-d -O1 -k -Yo
+PORTEDIT	1	EDITPORT.C	C	EditPorts	0000	393	public	2	-d -O1 -k -Yo
+PORTEDIT	2	PORTADDR.C	C	PortAddress	0189	300	public	1	-d -O1 -k -Yo
+SWITCHES	1	TOGANSI.C	C	ToggleAnsi	0000	54	public	3	-d -O1 -k -Yo
+SWITCHES	2	TOGRIP.C	C	ToggleRip	0036	55	public	4	-d -O1 -k -Yo
+SWITCHES	3	TOGDOORW.C	C	ToggleDoorway	006D	64	public	1	-d -O1 -k -Yo
+SWITCHES	4	TOGLOCK.C	C	ToggleLock	00AD	84	public	2	-d -O1 -k -Yo
+SWITCHES	5	TOGPRN.C	C	TogglePrinter	0101	117	public	5	-d -O1 -k -Yo
+MOVEDATA	1	COPYFILE.C	C	CopyFile	0000	528	public	1	-d -O1 -k -Yo
+MOVEDATA	2	MOVEPROM.C	C	MovePrompt	0210	254	public	6	-d -O1 -k -Yo
+MOVEDATA	3	MOVEICON.C	C	MoveIcon	030E	455	public	2	-d -O1 -k
+MOVEDATA	4	MOVEICO2.C	C	MoveIcons	04D5	280	public	3	-d -O1 -k -Yo
+MOVEDATA	5	MOVEFONT.C	C	MoveFont	05ED	455	public	4	-d -O1 -k
+MOVEDATA	6	MOVEFON2.C	C	MoveFonts	07B4	162	public	5	-d -O1 -k -Yo
+COMSETUP	1	FINDCRT.C	C	FindCrt	0000	44	public	4	-d -O1 -k -Yo
+COMSETUP	2	PARICHAR.C	C	ParityChar	002C	39	public	3	-d -O1 -k -Yo
+COMSETUP	3	SEPORMOD.C	C	SetPortMode	0053	104	public	5	-d -O1 -k -Yo
+COMSETUP	4	REPORMOD.C	C	ResetPortMode	00BB	110	public	6	-d -O1 -k -Yo
+COMSETUP	5	STARPORT.C	C	StartPort	0129	431	public	1	-d -O1 -k -Yo
+COMSETUP	6	REOPPORT.C	C	ReopenPort	02D8	218	public	2	-d -O1 -k -Yo
+ZMODEM	1	ZSEND.C	C	ZmodemSend	0000	286	public	2	-d -O1 -k -Yo
+ZMODEM	2	ZRECEIVE.C	C	ZmodemReceive	011E	293	public	1	-d -O1 -k -Yo
+ZMODEM	3	ZOPELINK.C	C	ZOpenLink	0243	207	private		-d -O1 -k -Yo
+ZMODEM	4	ZFILINFO.C	C	ZFileInfo	0312	216	private		-d -O1 -k -Yo
+ZMODEM	5	ZCLOLINK.C	C	ZCloseLink	03EA	182	private		-d -O1 -k -Yo
+ZMODEM	6	ZREAFILE.C	C	ZReadFile	04A0	275	private		-d -O1 -k -Yo
+ZMODEM	7	ZBACCHAN.C	C	ZBackChannel	05B3	172	private		-d -O1 -k -Yo
+ZMODEM	8	ZSENFRAM.C	C	ZSendFrame	065F	386	private		-d -O1 -k -Yo
+ZMODEM	9	ZSENFILE.C	C	ZSendFile	07E1	334	private		-d -O1 -k -Yo
+ZMODEM	10	ZSEFIDAT.C	C	ZSendFileData	092F	565	private		-d -O1 -k -Yo
+ZMODEM	11	ZSEND2.C	C	ZSend	0B64	224	public	4	-d -O1 -k -Yo
+ZMODEM	12	ZGEFINAM.C	C	ZGetFileName	0C44	490	private		-d -O1 -k -Yo
+ZMODEM	13	ZSENDPOS.C	C	ZSendPosition	0E2E	116	private		-d -O1 -k -Yo
+ZMODEM	14	ZPOS.C	C	ZPosition	0EA2	83	private		-d -O1 -k -Yo
+ZMODEM	15	ZREFIDAT.C	C	ZReadFileData	0EF5	1028	private		-d -O1 -k
+ZMODEM	16	ZRECEIV2.C	C	ZReceive	12F9	315	public	3	-d -O1 -k -Yo
+ZMODEM	17	ZREADHDR.C	C	ZReadHeader	1434	366	public	5	-d -O1 -k -Yo
+ZMODEM	18	ZGETPAD.C	C	ZGetPad	15A2	382	public	12	-d -O1 -k -Yo
+ZMODEM	19	ZHDRTYPE.C	C	ZHeaderType	1720	88	public	13	-d -O1 -k -Yo
+ZMODEM	20	ZHEXHDR.C	C	ZHexHeader	1778	302	public	14	-d -O1 -k -Yo
+ZMODEM	21	ZBINHDR.C	C	ZBinHeader	18A6	197	public	15	-d -O1 -k -Yo
+ZMODEM	22	ZLONGHDR.C	C	ZLongHeader	196B	332	public	16	-d -O1 -k -Yo
+ZMODEM	23	ZREADHEX.C	C	ZReadHex	1AB7	118	public	11	-d -O1 -k -Yo
+ZMODEM	24	ZGETCHAR.C	C	ZGetChar	1B2D	102	public	10	-d -O1 -k -Yo
+ZMODEM	25	ZPUTBINA.C	C	ZPutBinary	1B93	385	public	8	-d -O1 -k -Yo
+ZMODEM	26	ZPUTHEX.C	C	ZPutHex	1D14	242	public	9	-d -O1 -k -Yo
+ZMODEM	27	ZPUTDATA.C	C	ZPutData	1E06	435	public	6	-d -O1 -k -Yo
+ZMODEM	28	ZQUOTE.C	C	ZQuote	1FB9	115	public	17	-d -O1 -k -Yo
+ZMODEM	29	ZPUTCHAR.C	C	ZPutChar	202C	136	public	18	-d -O1 -k -Yo
+ZMODEM	30	ZREACHAR.C	C	ZReadChar	20B4	320	public	19	-d -O1 -k -Yo
+ZMODEM	31	ZRECRC16.C	C	ZReadCrc16	21F4	115	private		-d -O1 -k -Yo
+ZMODEM	32	ZRECRC32.C	C	ZReadCrc32	2267	305	private		-d -O1 -k -Yo
+ZMODEM	33	ZREADATA.C	C	ZReadData	2398	185	public	7	-d -O1 -k -Yo
+EXIT	1	CLOSTERM.C	C	CloseTerminal	0000	205	public	4	-d -O1 -k -Yo
+EXIT	2	ENDGRAPH.C	C	EndGraphics	00CD	115	public	3	-d -O1 -k -Yo
+EXIT	3	QUIT.C	C	Quit	0140	65	public	2	-d -O1 -k -Yo
+EXIT	4	ASKEXIT.C	C	AskExit	0181	199	public	1	-d -O1 -k -Yo
+INFO	1	PORTSTAT.C	C	PortStatus	0000	85	public	3	-d -O1 -k -Yo
+INFO	2	MOUFIELD.C	C	MouseFields	0055	616	public	2	-d -O1 -k -Yo
+INFO	3	MEMINFO.C	C	MemoryInfo	02BD	117	public	1	-d -O1 -k -Yo
+FONTS	1	OPENFONT.C	C	OpenFonts	0000	397	public	1	-d -O1 -k -Yo
+FONTS	2	CLOSFONT.C	C	CloseFonts	018D	28	public	4	-d -O1 -k -Yo
+FONTS	3	FINDFONT.C	C	FindFont	01A9	82	public	2	-d -O1 -k -Yo
+FONTS	4	FONTMENU.C	C	FontMenu	01FB	64	public	3	-d -O1 -k -Yo
+OPTIONS	1	ENDSLASH.C	C	EndSlash	0000	81	public	2	-d -O1 -k -Yo
+OPTIONS	2	GETOPTS.C	C	GetOptions	0051	299	public	3	-d -O1 -k -Yo
+OPTIONS	3	PUTOPTS.C	C	PutOptions	017C	313	public	4	-d -O1 -k -Yo
+OPTIONS	4	EDITOPTS.C	C	EditOptions	02B5	1485	public	1	-d -O1 -k -Yo
+IXCREATE	1	IXCREATE.C	C	IxCreate	0000	525	public	1	-d -O1 -k -Yo
+IXCURSOR	1	IXCURREN.C	C	IxCurrent	0000	91	public	1	-d -O1 -k -Yo
+IXTERM	1	IXDONE.C	C	IxDone	0000	161	public	1	-d -O1 -k
+IXCLOSE	1	IXCLOSE.C	C	IxClose	0000	237	public	1	-d -O1 -k
+IXFIND	1	IXFIND.C	C	IxFind	0000	154	public	1	-d -O1 -k -Yo
+IXLOCATE	1	IXLOCATE.C	C	IxLocate	0000	195	public	1	-d -O1 -k -Yo
+IXFLUSH	1	IXFLUSH.C	C	IxFlush	0000	177	public	1	-d -O1 -k -Yo
+IXREAD	1	IXREAKEY.C	C	IxReadKey	0000	348	public	1	-d -O1 -k -Yo
+IXLENGTH	1	IXKEYLEN.C	C	IxKeyLength	0000	254	public	1	-d -O1 -k -Yo
+IXCHANGE	1	IXCHANGE.C	C	IxChange	0000	836	public	1	-d -O1 -k -Yo
+IXCHANGE	2	IXCHKKEY.C	C	IxCheckKey	0344	343	public	2	-d -O1 -k -Yo
+IXDELETE	1	IXDELETE.C	C	IxDelete	0000	147	public	1	-d -O1 -k -Yo
+IXDELETE	2	IXREMOVE.C	C	IxRemove	0093	227	public	2	-d -O1 -k -Yo
+IXDELETE	3	IXPRUNE.C	C	IxPrune	0176	256	public	3	-d -O1 -k -Yo
+IXDELETE	4	IXREMCHI.C	C	IxRemoveChild	0276	412	public	4	-d -O1 -k -Yo
+IXDELETE	5	IXLEFSLO.C	C	IxLeftSlot	0412	203	public	5	-d -O1 -k -Yo
+IXDELETE	6	IXRIGSLO.C	C	IxRightSlot	04DD	166	public	6	-d -O1 -k -Yo
+IXNEXT	1	IXNEXT.C	C	IxNext	0000	101	public	1	-d -O1 -k -Yo
+IXOPEN	1	IXOPEN.C	C	IxOpen	0000	342	public	1	-d -O1 -k -Yo
+IXPREV	1	IXPREV.C	C	IxPrev	0000	101	public	1	-d -O1 -k -Yo
+IXLAST	1	IXLAST.C	C	IxLast	0000	101	public	1	-d -O1 -k -Yo
+IXRECORD	1	IXRECORD.C	C	IxRecord	0000	227	public	1	-d -O1 -k -Yo
+IXSEARCH	1	IXSEARCH.C	C	IxSearch	0000	448	public	1	-d -O1 -k
+IXSTEP	1	IXSTEP.C	C	IxStep	0000	244	public	1	-d -O1 -k -Yo
+IXHEAD	1	IXHEAD.C	C	IxHead	0000	112	public	1	-d -O1 -k -Yo
+IXBACK	1	IXBACK.C	C	IxBack	0000	362	public	1	-d -O1 -k -Yo
+IXTAIL	1	IXTAIL.C	C	IxTail	0000	201	public	1	-d -O1 -k -Yo
+IXADD	1	IXADD.C	C	IxAdd	0000	167	public	1	-d -O1 -k -Yo
+IXADD	2	IXFIRKEY.C	C	IxFirstKey	00A7	218	public	3	-d -O1 -k -Yo
+IXADD	3	IXINSERT.C	C	IxInsert	0181	238	public	4	-d -O1 -k -Yo
+IXADD	4	IXDESCEN.C	C	IxDescend	026F	268	public	5	-d -O1 -k -Yo
+IXADD	5	IXINSCHI.C	C	IxInsertChild	037B	433	public	6	-d -O1 -k -Yo
+IXADD	6	IXCHIPAG.C	C	IxChildPage	052C	372	public	7	-d -O1 -k -Yo
+IXADD	7	IXCHISLO.C	C	IxChildSlot	06A0	125	public	8	-d -O1 -k -Yo
+IXADD	8	IXPROMOT.C	C	IxPromote	071D	301	public	2	-d -O1 -k -Yo
+IXFILE	1	IXNEWFIL.C	C	IxNewFile	0000	140	public	2	-d -O1 -k -Yo
+IXFILE	2	IXFINFIL.C	C	IxFindFile	008C	84	public	3	-d -O1 -k -Yo
+IXFILE	3	IXFREFIL.C	C	IxFreeFile	00E0	175	public	4	-d -O1 -k -Yo
+IXFILE	4	IXREAHDR.C	C	IxReadHeader	018F	315	public	5	-d -O1 -k -Yo
+IXFILE	5	IXWRIHDR.C	C	IxWriteHeader	02CA	287	public	7	-d -O1 -k -Yo
+IXFILE	6	IXINIHDR.C	C	IxInitHeader	03E9	333	public	6	-d -O1 -k -Yo
+IXFILE	7	IXVALFIL.C	C	IxValidFile	0536	79	public	8	-d -O1 -k -Yo
+IXFILE	8	IXHDRSUM.C	C	IxHeaderSum	0585	35	public	1	-d -O1 -k -Yo
+IXCHECK	1	IXKEYFIT.C	C	IxKeyFits	0000	25	public	1	-d -O1 -k -Yo
+INDEX	1	IXINIT.C	C	IxInit	0000	116	public	4	-d -O1 -k -Yo
+INDEX	2	IXPAGSIZ.C	C	IxPageSize	0074	14	public	3	-d -O1 -k -Yo
+INDEX	3	IXBUFCOU.C	C	IxBufferCount	0082	14	public	2	-d -O1 -k -Yo
+INDEX	4	IXADDBUF.C	C	IxAddBuffers	0090	82	public	1	-d -O1 -k -Yo
+INDEX	5	IXDROBUF.C	C	IxDropBuffers	00E2	79	public	5	-d -O1 -k -Yo
+INDEX	6	IXRESET.C	C	IxReset	0131	17	public	6	-d -O1 -k -Yo
+IXROOT	1	IXGROROO.C	C	IxGrowRoot	0000	393	public	1	-d -O1 -k -Yo
+IXROOT	2	IXSHRROO.C	C	IxShrinkRoot	0189	226	public	2	-d -O1 -k -Yo
+IXROOT	3	IXNEWROO.C	C	IxNewRoot	026B	173	public	3	-d -O1 -k -Yo
+IXINSERT	1	IXINSPAG.C	C	IxInsertPage	0000	490	public	2	-d -O1 -k -Yo
+IXINSERT	2	IXPUTKEY.C	C	IxPutKey	01EA	196	public	1	-d -O1 -k -Yo
+IXSPLIT	1	IXSPLIT.C	C	IxSplit	0000	310	public	2	-d -O1 -k -Yo
+IXSPLIT	2	IXPARKEY.C	C	IxParentKey	0136	364	public	1	-d -O1 -k -Yo
+IXSPLIT	3	IXDIVIDE.C	C	IxDivide	02A2	272	public	3	-d -O1 -k -Yo
+IXSPLIT	4	IXSPLLEF.C	C	IxSplitLeft	03B2	402	public	4	-d -O1 -k -Yo
+IXSPLIT	5	IXSPLRIG.C	C	IxSplitRight	0544	456	public	5	-d -O1 -k -Yo
+IXSPLIT	6	IXSPLPAG.C	C	IxSplitPage	070C	299	public	6	-d -O1 -k -Yo
+IXSPLIT	7	IXLEFSIZ.C	C	IxLeftSize	0837	276	public	7	-d -O1 -k -Yo
+IXSPLIT	8	IXRIGSIZ.C	C	IxRightSize	094B	206	public	8	-d -O1 -k -Yo
+IXLEFT	1	IXTRYLEF.C	C	IxTryLeft	0000	251	public	1	-d -O1 -k -Yo
+IXLEFT	2	IXHASLEF.C	C	IxHasLeft	00FB	26	public	2	-d -O1 -k -Yo
+IXLEFT	3	IXMOVLEF.C	C	IxMoveLeft	0115	87	public	3	-d -O1 -k -Yo
+IXLEFT	4	IXLEALEF.C	C	IxLeafLeft	016C	651	public	4	-d -O1 -k -Yo
+IXLEFT	5	IXBRALEF.C	C	IxBranchLeft	03F7	585	public	5	-d -O1 -k -Yo
+IXLEFT	6	IXTAKLEF.C	C	IxTakeLeft	0640	130	public	6	-d -O1 -k -Yo
+IXRIGHT	1	IXTRYRIG.C	C	IxTryRight	0000	257	public	1	-d -O1 -k -Yo
+IXRIGHT	2	IXHASRIG.C	C	IxHasRight	0101	147	public	2	-d -O1 -k -Yo
+IXRIGHT	3	IXMOVRIG.C	C	IxMoveRight	0194	87	public	3	-d -O1 -k -Yo
+IXRIGHT	4	IXLEARIG.C	C	IxLeafRight	01EB	432	public	4	-d -O1 -k -Yo
+IXRIGHT	5	IXBRARIG.C	C	IxBranchRight	039B	434	public	5	-d -O1 -k -Yo
+IXRIGHT	6	IXTAKRIG.C	C	IxTakeRight	054D	132	public	6	-d -O1 -k -Yo
+IXREMOVE	1	IXDELPAG.C	C	IxDeletePage	0000	454	public	3	-d -O1 -k -Yo
+IXREMOVE	2	IXDROKEY.C	C	IxDropKey	01C6	377	public	2	-d -O1 -k -Yo
+IXREMOVE	3	IXBALANC.C	C	IxBalance	033F	496	public	1	-d -O1 -k -Yo
+IXREMOVE	4	IXREBALA.C	C	IxRebalance	052F	259	public	4	-d -O1 -k -Yo
+IXMERGE	1	IXJOIN.C	C	IxJoin	0000	119	public	1	-d -O1 -k -Yo
+IXMERGE	2	IXMERGE.C	C	IxMerge	0077	215	public	2	-d -O1 -k -Yo
+IXMERGE	3	IXRELPAG.C	C	IxReleasePage	014E	258	public	3	-d -O1 -k -Yo
+IXMERGE	4	IXROOM.C	C	IxRoom	0250	148	public	5	-d -O1 -k -Yo
+IXMERGE	5	IXJOISIZ.C	C	IxJoinSize	02E4	638	public	4	-d -O1 -k -Yo
+IXPAGE	1	IXALLPAG.C	C	IxAllocPage	0000	313	public	1	-d -O1 -k -Yo
+IXMOVE	1	IXMOVKEY.C	C	IxMoveKeys	0000	500	public	2	-d -O1 -k -Yo
+IXMOVE	2	IXMOVLIN.C	C	IxMoveLinks	01F4	196	public	3	-d -O1 -k -Yo
+IXMOVE	3	IXCOPPAR.C	C	IxCopyParent	02B8	388	public	4	-d -O1 -k -Yo
+IXMOVE	4	IXMOVSLO.C	C	IxMoveSlots	043C	188	public	5	-d -O1 -k -Yo
+IXMOVE	5	IXMOVDAT.C	C	IxMoveData	04F8	58	public	6	-d -O1 -k -Yo
+IXMOVE	6	IXCOPDAT.C	C	IxCopyData	0532	368	public	7	-d -O1 -k -Yo
+IXMOVE	7	IXADJOFF.C	C	IxAdjustOffsets	06A2	254	public	8	-d -O1 -k -Yo
+IXMOVE	8	IXPACPAG.C	C	IxPackPage	07A0	416	public	9	-d -O1 -k -Yo
+IXMOVE	9	IXFIXCOU.C	C	IxFixCounts	0940	192	public	10	-d -O1 -k -Yo
+IXMOVE	10	IXJOIPAG.C	C	IxJoinPages	0A00	446	public	1	-d -O1 -k -Yo
+IXMOVE	11	IXJOILIN.C	C	IxJoinLinks	0BBE	210	public	11	-d -O1 -k -Yo
+IXMOVE	12	IXJOISLO.C	C	IxJoinSlots	0C90	454	public	12	-d -O1 -k -Yo
+IXMOVE	13	IXJOIPAR.C	C	IxJoinParent	0E56	243	public	13	-d -O1 -k -Yo
+IXMOVE	14	IXJOIDAT.C	C	IxJoinData	0F49	64	public	14	-d -O1 -k -Yo
+IXMOVE	15	IXAPPDAT.C	C	IxAppendData	0F89	439	public	15	-d -O1 -k -Yo
+IXMOVE	16	IXJOIOFF.C	C	IxJoinOffsets	1140	429	public	16	-d -O1 -k -Yo
+IXMOVE	17	IXPACJOI.C	C	IxPackJoin	12ED	477	public	17	-d -O1 -k -Yo
+IXMOVE	18	IXJOICOU.C	C	IxJoinCounts	14CA	221	public	18	-d -O1 -k -Yo
+IXHANDLE	1	IXNEWHAN.C	C	IxNewHandle	0000	160	public	2	-d -O1 -k -Yo
+IXHANDLE	2	IXFREHAN.C	C	IxFreeHandle	00A0	175	public	3	-d -O1 -k
+IXHANDLE	3	IXVALID.C	C	IxValid	014F	78	public	1	-d -O1 -k -Yo
+IXSLOT	1	IXERASLO.C	C	IxEraseSlot	0000	187	public	2	-d -O1 -k -Yo
+IXSLOT	2	IXMAKSLO.C	C	IxMakeSlot	00BB	538	public	1	-d -O1 -k -Yo
+IXSLOT	3	IXCLOGAP.C	C	IxCloseGap	02D5	198	public	3	-d -O1 -k -Yo
+IXSLOT	4	IXERAKEY.C	C	IxEraseKey	039B	303	public	4	-d -O1 -k -Yo
+IXSLOT	5	IXERADAT.C	C	IxEraseData	04CA	199	public	5	-d -O1 -k -Yo
+IXSLOT	6	IXOPEGAP.C	C	IxOpenGap	0591	321	public	6	-d -O1 -k -Yo
+IXSLOT	7	IXSTOKEY.C	C	IxStoreKey	06D2	268	public	7	-d -O1 -k -Yo
+IXSPACE	1	IXUSED.C	C	IxUsed	0000	83	public	3	-d -O1 -k -Yo
+IXSPACE	2	IXFRESPA.C	C	IxFreeSpace	0053	38	public	1	-d -O1 -k -Yo
+IXSPACE	3	IXENTSIZ.C	C	IxEntrySize	0079	176	public	2	-d -O1 -k -Yo
+IXSPACE	4	IXSPANEE.C	C	IxSpaceNeeded	0129	224	public	4	-d -O1 -k
+IXKEY	1	IXCOMPAR.C	C	IxCompare	0000	103	public	1	-d -O1 -k -Yo
+IXKEY	2	IXCOMREC.C	C	IxCompareRecord	0067	93	public	7	-d -O1 -k -Yo
+IXKEY	3	IXFINSLO.C	C	IxFindSlot	00C4	53	public	6	-d -O1 -k -Yo
+IXKEY	4	IXKEYSPA.C	C	IxKeySpace	00F9	117	public	4	-d -O1 -k -Yo
+IXKEY	5	IXSLOSPA.C	C	IxSlotSpace	016E	188	public	5	-d -O1 -k -Yo
+IXKEY	6	IXKEYSIZ.C	C	IxKeySize	022A	153	public	10	-d -O1 -k -Yo
+IXKEY	7	IXKEYOFF.C	C	IxKeyOffset	02C3	235	public	8	-d -O1 -k -Yo
+IXKEY	8	IXEQUAL.C	C	IxEqual	03AE	249	public	3	-d -O1 -k -Yo
+IXKEY	9	IXCOMSLO.C	C	IxCompareSlot	04A7	239	public	2	-d -O1 -k -Yo
+IXKEY	10	IXSCAPAG.C	C	IxScanPage	0596	494	public	9	-d -O1 -k
+IXNODE	1	IXFOLLOW.C	C	IxFollow	0000	229	public	10	-d -O1 -k -Yo
+IXNODE	2	IXPARENT.C	C	IxParent	00E5	159	public	9	-d -O1 -k -Yo
+IXNODE	3	IXCHILD.C	C	IxChild	0184	130	public	3	-d -O1 -k -Yo
+IXNODE	4	IXLINK.C	C	IxLink	0206	131	public	4	-d -O1 -k -Yo
+IXNODE	5	IXSIBLIN.C	C	IxSibling	0289	131	public	2	-d -O1 -k -Yo
+IXNODE	6	IXNEIGHB.C	C	IxNeighbor	030C	123	public	1	-d -O1 -k -Yo
+IXNODE	7	IXUNLINK.C	C	IxUnlink	0387	128	public	6	-d -O1 -k -Yo
+IXNODE	8	IXFREPAG.C	C	IxFreePage	0407	120	public	5	-d -O1 -k -Yo
+IXNODE	9	IXINIBRA.C	C	IxInitBranch	047F	62	public	8	-d -O1 -k -Yo
+IXNODE	10	IXINILEA.C	C	IxInitLeaf	04BD	60	public	7	-d -O1 -k -Yo
+CACHE	1	CACHINIT.C	C	CacheInit	0000	184	public	7	-d -O1 -k -Yo
+CACHE	2	CACHDONE.C	C	CacheDone	00B8	211	public	4	-d -O1 -k -Yo
+CACHE	3	CACHGROW.C	C	CacheGrow	018B	211	public	3	-d -O1 -k -Yo
+CACHE	4	CACHSHRI.C	C	CacheShrink	025E	123	public	11	-d -O1 -k -Yo
+CACHE	5	CACHOPEN.C	C	CacheOpen	02D9	245	public	8	-d -O1 -k -Yo
+CACHE	6	CACHCLOS.C	C	CacheClose	03CE	233	public	1	-d -O1 -k -Yo
+CACHE	7	CACHREAD.C	C	CacheRead	04B7	291	public	6	-d -O1 -k -Yo
+CACHE	8	CACHENEW.C	C	CacheNew	05DA	243	public	2	-d -O1 -k -Yo
+CACHE	9	CACHWRIT.C	C	CacheWrite	06CD	213	public	9	-d -O1 -k -Yo
+CACHE	10	CACHRELE.C	C	CacheRelease	07A2	135	public	10	-d -O1 -k -Yo
+CACHE	11	CACHFLUS.C	C	CacheFlush	0829	233	public	5	-d -O1 -k -Yo
+CACHE	12	CACHFIND.C	C	CacheFind	0912	90	public	12	-d -O1 -k -Yo
+CACHE	13	CACHVICT.C	C	CacheVictim	096C	160	public	13	-d -O1 -k -Yo
+CACHE	14	CACHTOUC.C	C	CacheTouch	0A0C	66	public	14	-d -O1 -k -Yo
+CACHE	15	CACHUNLI.C	C	CacheUnlink	0A4E	109	public	15	-d -O1 -k -Yo
+CACHE	16	CACHAPPE.C	C	CacheAppend	0ABB	107	public	16	-d -O1 -k -Yo
+CACHE	17	CACHFRON.C	C	CacheFront	0B26	85	public	17	-d -O1 -k -Yo
+PAGEIO	1	READPAGE.C	C	ReadPage	0000	98	public	1	-d -O1 -k -Yo
+PAGEIO	2	WRITPAGE.C	C	WritePage	0062	98	public	2	-d -O1 -k -Yo
+CHAIN	1	CHAINADD.C	C	ChainAdd	0000	41	public	1	-d -O1 -k -Yo
+CHAIN	2	CHAIFIND.C	C	ChainFind	0029	62	public	3	-d -O1 -k -Yo
+CHAIN	3	CHAIREMO.C	C	ChainRemove	0067	144	public	2	-d -O1 -k -Yo
+DBFIND	1	DBFIND.C	C	DbFind	0000	294	public	1	-d -O1 -k -Yo
+DBFIND	2	DBSEAKEY.C	C	DbSearchKey	0126	134	public	2	-d -O1 -k -Yo
+DBDONE	1	DBDONE.C	C	DbDone	0000	157	public	1	-d -O1 -k
+DBUPDATE	1	DBUPDATE.C	C	DbUpdate	0000	345	public	1	-d -O1 -k -Yo
+DBUPDATE	2	DBRESIZE.C	C	DbResize	0159	249	public	2	-d -O1 -k -Yo
+DBUPDATE	3	DBREWRIT.C	C	DbRewrite	0252	140	public	3	-d -O1 -k -Yo
+DBUPDATE	4	DBCHAKEY.C	C	DbChangeKeys	02DE	453	public	4	-d -O1 -k -Yo
+DBREPAIR	1	DBREPAIR.C	C	DbRepair	0000	159	public	1	-d -O1 -k -Yo
+DBCREATE	1	DBCREATE.C	C	DbCreate	0000	215	public	1	-d -O1 -k -Yo
+DBCREATE	2	DBCREIDX.C	C	DbCreateIndex	00D7	133	public	2	-d -O1 -k -Yo
+DBCREATE	3	DBCREFIL.C	C	DbCreateFile	015C	127	public	3	-d -O1 -k -Yo
+DBCREATE	4	DBWRIHDR.C	C	DbWriteHeader	01DB	215	public	4	-d -O1 -k -Yo
+DBCREATE	5	DBIDXHDR.C	C	DbIndexHeader	02B2	164	public	5	-d -O1 -k -Yo
+DBDELETE	1	DBDELETE.C	C	DbDelete	0000	322	public	1	-d -O1 -k -Yo
+DBDELETE	2	DBRELEAS.C	C	DbRelease	0142	41	public	3	-d -O1 -k -Yo
+DBDELETE	3	DBDELKEY.C	C	DbDeleteKey	016B	213	public	2	-d -O1 -k -Yo
+DBDELETE	4	DBDELKE2.C	C	DbDeleteKeys	0240	122	public	4	-d -O1 -k -Yo
+DBINDEX	1	DBREINDE.C	C	DbReindex	0000	483	public	1	-d -O1 -k -Yo
+DBINDEX	2	DBKEYSPE.C	C	DbKeySpec	01E3	151	public	2	-d -O1 -k -Yo
+DBINDEX	3	DBIDXREC.C	C	DbIndexRecords	027A	261	public	3	-d -O1 -k -Yo
+DBINDEX	4	DBFIELIS.C	C	DbFieldList	037F	97	public	4	-d -O1 -k -Yo
+DBINDEX	5	DBFIEOFF.C	C	DbFieldOffset	03E0	120	public	5	-d -O1 -k -Yo
+DBBUFFER	1	DBBUFFER.C	C	DbBuffer	0000	330	public	1	-d -O1 -k -Yo
+DBFIELD	1	DBFIELD.C	C	DbField	0000	75	public	1	-d -O1 -k -Yo
+DBOPEN	1	DBOPEN.C	C	DbOpen	0000	314	public	1	-d -O1 -k -Yo
+DBOPEN	2	DBOPEIDX.C	C	DbOpenIndex	013A	246	public	3	-d -O1 -k
+DBOPEN	3	DBNEW.C	C	DbNew	0230	183	public	4	-d -O1 -k -Yo
+DBOPEN	4	DBOPEFIL.C	C	DbOpenFile	02E7	136	public	5	-d -O1 -k -Yo
+DBOPEN	5	DBREAHDR.C	C	DbReadHeader	036F	330	public	6	-d -O1 -k -Yo
+DBOPEN	6	DBOPEKEY.C	C	DbOpenKeys	04B9	314	public	2	-d -O1 -k -Yo
+DBOPEN	7	DBNEWKEY.C	C	DbNewKey	05F3	250	public	7	-d -O1 -k -Yo
+DBOPEN	8	DBNEWIDX.C	C	DbNewIndex	06ED	140	public	8	-d -O1 -k -Yo
+DBOPEN	9	DBREASPE.C	C	DbReadSpec	0779	139	public	9	-d -O1 -k -Yo
+DBOPEN	10	DBPARSPE.C	C	DbParseSpec	0804	267	public	10	-d -O1 -k -Yo
+DBOPEN	11	DBCOUFIE.C	C	DbCountFields	090F	34	public	11	-d -O1 -k -Yo
+DBOPEN	12	DBFIENUM.C	C	DbFieldNumber	0931	62	public	12	-d -O1 -k -Yo
+DBOPEN	13	DBCOMPAR.C	C	DbCompare	096F	151	public	13	-d -O1 -k -Yo
+DBCLOSE	1	DBCLOSE.C	C	DbClose	0000	115	public	1	-d -O1 -k -Yo
+DBCLOSE	2	DBCLOKEY.C	C	DbCloseKeys	0073	244	public	4	-d -O1 -k -Yo
+DBCLOSE	3	DBCLOIDX.C	C	DbCloseIndex	0167	192	public	3	-d -O1 -k -Yo
+DBCLOSE	4	DBCLOFIL.C	C	DbCloseFile	0227	227	public	2	-d -O1 -k -Yo
+DBLOOKUP	1	DBLOOKUP.C	C	DbLookup	0000	118	public	1	-d -O1 -k -Yo
+DBFILES	1	DBNAME.C	C	DbName	0000	63	public	1	-d -O1 -k -Yo
+DBFILES	2	IDXNAME.C	C	IndexName	003F	63	public	2	-d -O1 -k -Yo
+DBEXT	1	FILESUFF.C	C	FileSuffix	0000	134	public	1	-d -O1 -k -Yo
+DBFLUSH	1	DBFLUSH.C	C	DbFlush	0000	136	public	1	-d -O1 -k -Z-
+FULLPATH	1	FULLPATH.C	C	FullPath	0000	389	public	1	-d -O1 -k -Yo
+FULLPATH	2	PATHDRIV.C	C	PathDrive	0185	147	public	4	-d -O1 -k -Yo
+FULLPATH	3	CURRDRIV.C	C	CurrentDrive	0218	140	public	2	-d -O1 -k -Yo
+FULLPATH	4	PATHPART.C	C	PathParts	02A4	249	public	7	-d -O1 -k -Yo
+FULLPATH	5	CURREDIR.C	C	CurrentDir	039D	336	public	3	-d -O1 -k -Yo
+FULLPATH	6	PATHDIR.C	C	PathDir	04ED	294	public	6	-d -O1 -k -Yo
+FULLPATH	7	PATHFILE.C	C	PathFile	0613	173	public	5	-d -O1 -k -Yo
+DBNEXT	1	DBNEXT.C	C	DbNext	0000	287	public	1	-d -O1 -k -Yo
+DBNEXT	2	DBADVANC.C	C	DbAdvance	011F	194	public	2	-d -O1 -k -Yo
+DBFIRST	1	DBFIRST.C	C	DbFirst	0000	256	public	1	-d -O1 -k -Yo
+DBFIRST	2	DBFIRUSE.C	C	DbFirstUsed	0100	143	public	2	-d -O1 -k -Yo
+DBREAD	1	DBREAD.C	C	DbRead	0000	390	public	1	-d -O1 -k -Yo
+DBREAD	2	DBLOAD.C	C	DbLoad	0186	202	public	2	-d -O1 -k -Yo
+DBREAD	3	DBFREREC.C	C	DbFreeRecord	0250	91	public	3	-d -O1 -k -Yo
+DBREAD	4	READDATA.C	C	DbReadData	02AB	93	public	4	-d -O1 -k -Yo
+DBREAD	5	DBUNPACK.C	C	DbUnpack	0308	102	public	5	-d -O1 -k -Yo
+DBSIZE	1	DBSIZE.C	C	DbSize	0000	239	public	1	-d -O1 -k -Yo
+DBSIZE	2	READSIZE.C	C	DbReadSize	00EF	84	public	2	-d -O1 -k -Yo
+DBSELECT	1	DBSELECT.C	C	DbSelect	0000	152	public	1	-d -O1 -k -Yo
+DBKEY	1	DBKEYTYP.C	C	DbKeyType	0000	82	public	1	-d -O1 -k -Yo
+DBSCRAP	1	DBSCRATC.C	C	DbScratch	0000	344	public	1	-d -O1 -k -Yo
+DBSCHEMA	1	DBSCHEMA.C	C	DbSchema	0000	57	public	1	-d -O1 -k -Yo
+DBWRITE	1	DBWRITE.C	C	DbWrite	0000	246	public	1	-d -O1 -k -Yo
+DBWRITE	2	DBSTORE.C	C	DbStore	00F6	214	public	2	-d -O1 -k -Yo
+DBWRITE	3	WRITEDAT.C	C	DbWriteData	01CC	117	public	6	-d -O1 -k -Yo
+DBWRITE	4	WRITSIZE.C	C	DbWriteSize	0241	75	public	5	-d -O1 -k -Yo
+DBWRITE	5	DBLENGTH.C	C	DbLengths	028C	61	public	3	-d -O1 -k -Yo
+DBWRITE	6	DBTOTAL.C	C	DbTotal	02C9	37	public	4	-d -O1 -k -Yo
+DBSPACE	1	DBALLOC.C	C	DbAlloc	0000	270	public	2	-d -O1 -k -Yo
+DBSPACE	2	DBFREE.C	C	DbFree	010E	316	public	1	-d -O1 -k -Yo
+DBSPACE	3	DBGETBLK.C	C	DbGetBlock	024A	147	public	3	-d -O1 -k -Yo
+DBSPACE	4	DBCOMBIN.C	C	DbCombine	02DD	414	public	4	-d -O1 -k -Yo
+DBSPACE	5	DBADJACE.C	C	DbAdjacent	047B	42	public	5	-d -O1 -k -Yo
+DBSPACE	6	DBBESFIT.C	C	DbBestFit	04A5	119	public	6	-d -O1 -k -Yo
+DBSPACE	7	DBADDSIZ.C	C	DbAddSize	051C	78	public	7	-d -O1 -k -Yo
+DBSPACE	8	DBADDPOS.C	C	DbAddPos	056A	80	public	8	-d -O1 -k -Yo
+DBSPACE	9	DBREMBLK.C	C	DbRemoveBlock	05BA	74	public	9	-d -O1 -k -Yo
+DBSPACE	10	DBDROSIZ.C	C	DbDropSize	0604	74	public	10	-d -O1 -k -Yo
+DBSPACE	11	DBDROPOS.C	C	DbDropPos	064E	77	public	11	-d -O1 -k -Yo
+DBSPACE	12	DBSPLBLK.C	C	DbSplitBlock	069B	142	public	12	-d -O1 -k -Yo
+DBSPACE	13	DBCHASIZ.C	C	DbChangeSize	0729	109	public	13	-d -O1 -k -Yo
+DBSPACE	14	DBCHAPOS.C	C	DbChangePos	0796	115	public	14	-d -O1 -k -Yo
+DBSPACE	15	DBSIZKEY.C	C	DbSizeKey	0809	41	public	15	-d -O1 -k -Yo
+DBSPACE	16	DBPOSKEY.C	C	DbPosKey	0832	89	public	16	-d -O1 -k -Yo
+DBSPACE	17	DBUNPSIZ.C	C	DbUnpackSize	088B	38	public	17	-d -O1 -k -Yo
+DBSPACE	18	DBUNPPOS.C	C	DbUnpackPos	08B1	100	public	18	-d -O1 -k -Yo
+DBADDKEY	1	DBADDKEY.C	C	DbAddKeys	0000	98	public	2	-d -O1 -k -Z-
+DBADDKEY	2	DBADDKE2.C	C	DbAddKey	0062	107	public	1	-d -O1 -k -Yo
+DBPACK	1	DBPACKEY.C	C	DbPackKey	0000	173	public	1	-d -O1 -k -Yo
+DBINIT	1	DBINIT.C	C	DbInit	0000	75	public	1	-d -O1 -k -Yo

@@ -1,0 +1,240 @@
+/* Display the RIPterm About box and color customizer. */
+
+#include <bios.h>
+#include <stdio.h>
+
+typedef struct {
+    int x, y, width, height;
+} Window;
+
+extern char far *Version;
+extern char AboutFlag, AboutFlag2, AboutFlag3, TermTxtBackspace2;
+extern char far *MessageBuf;
+extern char far *HostBuffer;
+extern char AboutOkRect[];
+extern char far *AboutRedPtr;
+extern char AboutTxtAboutBox[], AboutFmtSoftwareDateS[];
+extern char AboutTxtJul151993[], AboutTxtRip[], AboutTxtTerm[];
+extern char AboutFmtVS[], AboutTxtCrew[];
+extern long PaneSize;
+extern void far bar();
+extern void far RaisedBox();
+extern void far KeyClick();
+extern void far ApplyPen();
+extern int far GetMouse();
+extern void far ShowMouse();
+extern void far HideMouse();
+extern void far line();
+extern void far CloseWindow();
+extern Window far *far OpenWindow();
+extern int far DoDialog();
+extern void far ButtonRect();
+extern void far ShowButton();
+extern void far ShowButtons();
+extern void far LowMemory();
+extern void far ShowHelp();
+extern void far outtextxy();
+extern void far setcolor();
+extern void far setfillstyle();
+extern void far settextjustify();
+extern void far settextstyle();
+
+void far AboutPanel() {}
+
+void far AboutBox(void)
+{
+    Window far *win;
+    int mx, my, shifts, titleX;
+    int c1, c2, c3, c4;
+    int key, centerX, scan;
+
+    c1 = AboutFlag;
+    c2 = AboutFlag2;
+    c3 = AboutFlag3;
+    c4 = TermTxtBackspace2;
+    if ((win = OpenWindow(70, 19, 500, 288, 7, 7, 13)) == NULL) {
+        LowMemory(PaneSize, AboutTxtAboutBox);
+        return;
+    }
+    HideMouse();
+    centerX = win->x + win->width / 2;
+    titleX = centerX - 30;
+    RaisedBox(win->x + 13, win->y + 10, win->x + win->width - 13,
+              win->y + win->height - 11);
+    settextstyle(1, 0, 4);
+    settextjustify(0, 2);
+    sprintf(MessageBuf, AboutFmtSoftwareDateS, AboutTxtJul151993);
+    setcolor(0);
+    outtextxy(titleX - 100, win->y + 6, AboutTxtRip);
+    setcolor(14);
+    outtextxy(titleX - 101, win->y + 5, AboutTxtRip);
+    settextstyle(7, 0, 3);
+    setcolor(0);
+    outtextxy(titleX - 50, win->y + 14, AboutTxtTerm);
+    setcolor(14);
+    outtextxy(titleX - 51, win->y + 13, AboutTxtTerm);
+    settextstyle(1, 0, 4);
+    sprintf(HostBuffer, AboutFmtVS, Version);
+    setcolor(0);
+    outtextxy(titleX + 26, win->y + 6, HostBuffer);
+    setcolor(14);
+    outtextxy(titleX + 25, win->y + 5, HostBuffer);
+    settextjustify(1, 2);
+    setcolor(8);
+    line(84, 61, 556, 61);
+    setcolor(15);
+    line(84, 62, 556, 62);
+    RaisedBox(win->x + 36, win->y + 54, win->x + win->width - 34,
+              win->y + 231);
+    setfillstyle(1, 0);
+    AboutPanel(win, c1, c2, c3, c4, centerX, 0);
+    ShowButtons(win, 2, AboutOkRect);
+    ShowMouse();
+    for (;;) {
+        while (!(GetMouse(&mx, &my) & 1)) {
+            key = bioskey(1);
+            shifts = bioskey(2);
+            scan = (key >> 8) & 0xff;
+            key &= 0xff;
+            if (key == 27) {
+                bioskey(0);
+                goto exit_about;
+            }
+            if (key == ' ') {
+                bioskey(0);
+                HideMouse();
+                AboutPanel(win, c1, c2, c3, c4, centerX, 0);
+                setfillstyle(1, 7);
+                bar(win->x + 20, win->y + win->height - 56,
+                    win->x + 400, win->y + win->height - 45);
+                ShowMouse();
+                continue;
+            }
+            if (scan == 0x1c || scan == 0x23 || scan == 0x18 ||
+                (!key && scan) || (scan && (shifts & 8))) {
+                switch (scan) {
+                case 0x3f:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (++c1 > 15)
+                        c1 = 0;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x58:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (--c1 < 0)
+                        c1 = 15;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x40:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (++c2 > 15)
+                        c2 = 0;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x59:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (--c2 < 0)
+                        c2 = 15;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x41:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (++c3 > 15)
+                        c3 = 0;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x5a:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (--c3 < 0)
+                        c3 = 15;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x42:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (++c4 > 15)
+                        c4 = 0;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x5b:
+                    *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
+                    bioskey(0);
+                    if (--c4 < 0)
+                        c4 = 15;
+                    HideMouse();
+                    AboutPanel(win, c1, c2, c3, c4, centerX, 1);
+                    ShowButton(win, 2, AboutOkRect);
+                    ShowMouse();
+                    continue;
+                case 0x18:
+                case 0x1c:
+                    bioskey(0);
+                    scan = 0;
+                    break;
+                case 0x23:
+                case 0x3b:
+                    bioskey(0);
+                    scan = 1;
+                    break;
+                default:
+                    bioskey(0);
+                    KeyClick();
+                    continue;
+                }
+                ButtonRect(scan, win->x, win->y,
+                           win->x + win->width - 1,
+                           win->y + win->height - 1,
+                           &mx, &my, AboutOkRect);
+                break;
+            }
+            if (key) {
+                bioskey(0);
+                break;
+            }
+        }
+        scan = DoDialog(win, mx, my, 2, AboutOkRect);
+        if (scan >= 0) {
+            switch (scan) {
+            case 0:
+                AboutFlag = c1;
+                AboutFlag2 = c2;
+                AboutFlag3 = c3;
+                TermTxtBackspace2 = c4;
+                goto exit_about;
+            case 1:
+                ShowHelp(574);
+                break;
+            }
+        }
+    }
+exit_about:
+    CloseWindow(win);
+    ApplyPen();
+}
