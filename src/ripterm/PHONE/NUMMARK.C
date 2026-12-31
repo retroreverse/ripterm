@@ -1,7 +1,8 @@
 /* Count marked. */
 
-extern char Marked[];
+extern char Marked[];  /* Marked shared across routines */
 
+/* Count marked. */
 int far CountMarked(void)
 {
     int i, j;

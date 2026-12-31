@@ -1,30 +1,31 @@
 /* Count lines. */
 
-extern char MenuTitles[];
-extern char MenuCount[];
-extern char MenuItems[];
-extern char MenuWidth[];
-extern char MenuLeft[];
-extern char MenuTop[];
-extern char MenuRight[];
-extern char MenuBottom[];
-extern char MenuImage[];
-extern char MenuImageSeg[];
-extern char DropLeft[];
-extern char DropTop[];
-extern char DropRight[];
-extern char DropBottom[];
-extern char MenuValue[];
-extern int MenuCharWidth;
-extern int MenuHeight;
+extern char MenuTitles[];  /* Menu titles shared across routines */
+extern char MenuCount[];  /* Menu count shared across routines */
+extern char MenuItems[];  /* Menu items shared across routines */
+extern char MenuWidth[];  /* Shared by PullDown and CountLines */
+extern char MenuLeft[];  /* Menu left shared across routines */
+extern char MenuTop[];  /* Shared by MenuAt and CountLines */
+extern char MenuRight[];  /* Menu right shared across routines */
+extern char MenuBottom[];  /* Shared by MenuAt and CountLines */
+extern char MenuImage[];  /* Shared by PullDown and CountLines */
+extern char MenuImageSeg[];  /* Menu image seg shared across routines */
+extern char DropLeft[];  /* Drop left shared across routines */
+extern char DropTop[];  /* Drop top shared across routines */
+extern char DropRight[];  /* Drop right shared across routines */
+extern char DropBottom[];  /* Drop bottom shared across routines */
+extern char MenuValue[];  /* Shared by PullDown and CountLines */
+extern int MenuCharWidth;  /* Menu character width shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
 extern int far strlen();
 extern int far CountChar(char far *, char);
 
+/* Count lines. Calls CountChar. */
 void far CountLines(void)
 {
-    int i, j, count;
+    int i, j, count;  /* Element count */
     int temp;
-    int length;
+    int length;  /* Result from strlen */
 
     temp = 0;
     i = 0;

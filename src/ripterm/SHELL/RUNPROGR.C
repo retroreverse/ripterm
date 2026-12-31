@@ -9,31 +9,31 @@
 #pragma option -a-
 
 typedef struct {
-    int x, y, width, height;
-    char strips[52];
-    int colors;
-    char name[13];
+    int x, y, width, height;  /* Origin and dimensions */
+    char strips[52];  /* Strips */
+    int colors;  /* Colors */
+    char name[13];  /* Name string */
 } Screen;
 
 typedef struct Port {
-    char state[30];
-    int (*close)(struct Port *);
-    char queue[72];
-    void (*pause)(struct Port *, int);
+    char state[30];  /* State */
+    int (*close)(struct Port *);  /* Close callback */
+    char queue[72];  /* Queue */
+    void (*pause)(struct Port *, int);  /* Pause callback */
 } Port;
 
-extern Port *ComPort;
-extern unsigned ComPortSeg;
-extern char *TermPromptRiptermPGPtr;
-extern char SwapMemory, ShellFlag;
-extern int GraphicsMode, RunProgramValue, MouseEnabled;
-extern int SavedPalette[], CrtStatus;
-extern char ShellTxtRipshell[], ShellTxtUnableOpenGraphics[];
-extern char ShellTxtCouldntFindCommand[], ShellTxtCouldntFindAnIret[];
-extern char ShellTxtInterruptBadPlace[], ShellTxtTriedSaveTooManyIn[];
-extern char ShellTxtRequestedMemoryUna[], ShellTxtFailedExecingComma[];
-extern char ShellTxtTempFileGone[], ShellTxtCantCreateSaveFile[];
-extern char ShellTxtUnknownError[], ShellFmtS[];
+extern Port *ComPort;  /* Com port shared across routines */
+extern unsigned ComPortSeg;  /* Com port seg shared across routines */
+extern char *TermPromptRiptermPGPtr;  /* Referenced by RunProgram */
+extern char SwapMemory, ShellFlag;  /* Used together in RunProgram */
+extern int GraphicsMode, RunProgramValue, MouseEnabled;  /* Used together in RunProgram */
+extern int SavedPalette[], CrtStatus;  /* Used together in RipCommand */
+extern char ShellTxtRipshell[], ShellTxtUnableOpenGraphics[];  /* Used together in RunProgram */
+extern char ShellTxtCouldntFindCommand[], ShellTxtCouldntFindAnIret[];  /* Used together in RunProgram */
+extern char ShellTxtInterruptBadPlace[], ShellTxtTriedSaveTooManyIn[];  /* Used together in RunProgram */
+extern char ShellTxtRequestedMemoryUna[], ShellTxtFailedExecingComma[];  /* Used together in RunProgram */
+extern char ShellTxtTempFileGone[], ShellTxtCantCreateSaveFile[];  /* Used together in RunProgram */
+extern char ShellTxtUnknownError[], ShellFmtS[];  /* Used together in RunProgram */
 extern void HideMouse(void), HideCaret(void), ShowMouse(void);
 extern void closegraph(void), SetPortMode(void), StartPort(void);
 extern void BlinkCaret(void), Message(int, char *, ...), Quit(int);
@@ -44,13 +44,14 @@ extern int SizePanes(Screen *), StartGraphics(int), SwapExec(int, int, char *);
 
 #define PortPtr ((Port *)MK_FP(ComPortSeg, FP_OFF(ComPort)))
 
+/* Run a DOS program and restore the terminal screen. Uses HideMouse and Message. */
 void RunProgram(char *command, int wait)
 {
-    int palette;
-    char *error;
-    Screen screen;
-    char home[128], path[128];
-    int drive, result, i;
+    int palette;  /* Palette */
+    char *error;  /* Local copy of ShellTxtCouldntFindCommand */
+    Screen screen;  /* Passed to setmem */
+    char home[128], path[128];  /* Passed to getcwd, Passed to strcpy */
+    int drive, result, i;  /* Result from getdisk, Result from SwapExec */
 
     HideMouse();
     setmem(&screen, sizeof(screen), 0);

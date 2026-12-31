@@ -1,41 +1,41 @@
 /* Promote new children after a page split. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
-    int branch;
-    long child;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int branch;  /* Branch */
+    long child;  /* Child page reference */
 } Key;
 
 typedef struct {
-    long child, prev, next;
-    int count, level;
+    long child, prev, next;  /* Child page reference, Link to the preceding entry, Link to the next entry */
+    int count, level;  /* Element count, Level */
     struct {
-        int offset, length;
-        long record;
+        int offset, length;  /* Displacement, Data length */
+        long record;  /* Record reference */
     } key[1];
 } Page;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *CacheRead(void *, long);
 extern int CacheRelease(void *, Page *);
 extern int IxChildPage(Index *, Page *, int, int *, long *);
@@ -43,13 +43,14 @@ extern int IxChildSlot(Index *, Page *, int, long *);
 extern int IxPromote(Index *, long, Page *, long, long, int, int *);
 extern int IxLink(Index *, long, long *);
 
+/* Handle insert child in the index tree. Uses CacheRead and IxLink. */
 int IxInsertChild(Index *index, long number, int slot, long parent, int pos)
 {
-    Page *page;
-    int first;
-    long child, stop;
-    void *cache = index->file->cache;
-    int status, result = 1;
+    Page *page;  /* Result from CacheRead */
+    int first;  /* First */
+    long child, stop;  /* Child page reference, Stop */
+    void *cache = index->file->cache;  /* Passed to CacheRead */
+    int status, result = 1;  /* Result from IxPromote, Value returned to the caller */
 
     if (!(page = CacheRead(cache, number))) {
         IxError = 6;

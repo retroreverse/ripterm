@@ -1,28 +1,28 @@
 /* Copy or merge selected entries into another dialing directory. */
 
-extern unsigned HostBuffer, HostBufSeg;
-extern int PhoneioValue;
-extern char PhoneioData[];
-extern char CopyEntriesFlag[];
-extern char PhoneioTxtY[];
-extern char PhoneioTxtIes[];
-extern char PhoneioTxtOneMomentPlease[];
-extern char PhoneioFmtCopyDEntrSWhatDire[];
-extern char PhoneioTxtCopyEntireDirector[];
-extern char PhoneioTxtText[];
-extern char PhoneioTxtPho[];
-extern char PhoneioTxtMergeBothDirectory[];
-extern char PhoneioFmtCantOpenFileS[];
-extern char PhoneioFmtSingSdirectoryStoF[];
-extern char PhoneioTxtCopy[];
-extern char PhoneioTxtMerg[];
-extern char PhoneioFmtD2[];
-extern char PhoneioFmtEntrS[];
-extern char PhoneioFmtErrorWritingSEntry[];
-extern char PhoneioFmtInsufficientSpaceS[];
-extern char PhoneioFmtCannotUpdateSRecor[];
-extern char PhoneioTxtMergingComplete[];
-extern char PhoneEntry[];
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
+extern int PhoneioValue;  /* Shared by CopyEntries and ReadDirectory */
+extern char PhoneioData[];  /* Phoneio data shared across routines */
+extern char CopyEntriesFlag[];  /* Referenced by CopyEntries */
+extern char PhoneioTxtY[];  /* Display text for CopyEntries */
+extern char PhoneioTxtIes[];  /* Display text for CopyEntries */
+extern char PhoneioTxtOneMomentPlease[];  /* Display text for CopyEntries */
+extern char PhoneioFmtCopyDEntrSWhatDire[];  /* Format template for CopyEntries */
+extern char PhoneioTxtCopyEntireDirector[];  /* Display text for CopyEntries */
+extern char PhoneioTxtText[];  /* Display text for CopyEntries */
+extern char PhoneioTxtPho[];  /* Display text for CopyEntries */
+extern char PhoneioTxtMergeBothDirectory[];  /* Display text for CopyEntries */
+extern char PhoneioFmtCantOpenFileS[];  /* Format template for CopyEntries */
+extern char PhoneioFmtSingSdirectoryStoF[];  /* Format template for CopyEntries */
+extern char PhoneioTxtCopy[];  /* Display text for CopyEntries */
+extern char PhoneioTxtMerg[];  /* Display text for CopyEntries */
+extern char PhoneioFmtD2[];  /* Format template for CopyEntries */
+extern char PhoneioFmtEntrS[];  /* Format template for CopyEntries */
+extern char PhoneioFmtErrorWritingSEntry[];  /* Format template for CopyEntries */
+extern char PhoneioFmtInsufficientSpaceS[];  /* Format template for CopyEntries */
+extern char PhoneioFmtCannotUpdateSRecor[];  /* Format template for CopyEntries */
+extern char PhoneioTxtMergingComplete[];  /* Display text for CopyEntries */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
 extern int far close();
 extern int far open();
 extern int far sleep();
@@ -45,17 +45,21 @@ extern int far CountMarked();
 extern int far MarkedEntry();
 extern int far ReadEntry();
 
+/* Local call target for BCC. The object joiner resolves MergeDirectory in its own module. */
 int far MergeDirectory() {}
+/* Local call target for BCC. The object joiner resolves EntryUsed in its own module. */
 int far EntryUsed() {}
+/* Local call target for BCC. The object joiner resolves ReadDirectory in its own module. */
 int far ReadDirectory() {}
 
+/* Copy or merge selected entries into another dialing directory. Called by PhoneBook. */
 void far CopyEntries(long directory)
 {
-    int choice, handle, i;
-    long window;
-    int marked;
-    int create;
-    char path[66];
+    int choice, handle, i;  /* Result from MergeDirectory, Result from open */
+    long window;  /* Result from Notice */
+    int marked;  /* Result from CountMarked */
+    int create;  /* Create */
+    char path[66];  /* Passed to strupr */
 
     if (directory)
         ;

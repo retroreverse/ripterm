@@ -1,9 +1,10 @@
 /* Database field definitions. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far ChainFind();
 
+/* Handle schema in the record database. Calls ChainFind. */
 long far DbSchema(char far *db)
 {
     DbError = 0;

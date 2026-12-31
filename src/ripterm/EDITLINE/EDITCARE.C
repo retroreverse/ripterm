@@ -1,12 +1,13 @@
 /* Edit caret. */
 
-extern int EditImage;
-extern long WorkBuf;
-extern int EditWidth;
-extern int EditHeight;
+extern int EditImage;  /* Edit image shared across routines */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far putimage();
 extern int far GetImage();
 
+/* Edit caret. Calls GetImage. */
 void far EditCaret(int x, int y)
 {
     if (EditImage) {

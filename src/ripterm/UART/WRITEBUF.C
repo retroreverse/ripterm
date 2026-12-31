@@ -1,29 +1,30 @@
 /* Send a buffer in bursts when the FIFO is available. */
 
 typedef struct Uart {
-    struct Uart far *next;
-    void far *handler;
-    int tag, base, head, tail, vector, status;
-    int mask, ready, paused, fifo, burst, trigger;
-    char input[4096];
+    struct Uart far *next;  /* Link to the next entry */
+    void far *handler;  /* Handler */
+    int tag, base, head, tail, vector, status;  /* Record tag, Base address, Queue head, Queue tail, Vector, Operation status */
+    int mask, ready, paused, fifo, burst, trigger;  /* Bit selection mask, Ready, Paused, FIFO, Burst, Trigger */
+    char input[4096];  /* Input buffer */
 } Uart;
 
 typedef struct {
-    Uart far *uart;
-    void far *driver;
-    int number, error;
-    long timeout;
-    unsigned count;
+    Uart far *uart;  /* Serial controller state */
+    void far *driver;  /* Driver */
+    int number, error;  /* Entry number, Error code */
+    long timeout;  /* Timeout limit */
+    unsigned count;  /* Element count */
 } Port;
 
 extern int far PortIn();
 extern void far PortOut();
 
+/* Send a buffer in bursts when the FIFO is available. Calls PortIn and PortOut. */
 int far WriteBuffer(Port far *port, char far *data, unsigned size)
 {
-    int status, burst;
-    Uart far *uart = port->uart;
-    int modem;
+    int status, burst;  /* Result from PortIn, Burst */
+    Uart far *uart = port->uart;  /* Serial controller state */
+    int modem;  /* Result from PortIn */
 
     port->count = 0;
     if (!data)

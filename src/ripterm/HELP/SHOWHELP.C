@@ -1,39 +1,39 @@
 /* Show help. */
 
 typedef struct {
-    int pad;
-    int count;
+    int pad;  /* Layout padding */
+    int count;  /* Element count */
 } HelpHeader;
 
 typedef struct {
-    int pad1;
-    int pad2;
-    int topic;
-    int left;
-    int top;
-    int right;
-    int bottom;
+    int pad1;  /* Layout padding */
+    int pad2;  /* Layout padding */
+    int topic;  /* Topic */
+    int left;  /* Left */
+    int top;  /* Top */
+    int right;  /* Right */
+    int bottom;  /* Bottom */
 } HelpLink;
 
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern HelpHeader far *HelpBuf;
-extern int LinkCount;
-extern int HelpContentsRect;
-extern int HelpCancelRect;
-extern int HelpBackRect;
-extern int TopicCount;
-extern HelpLink far *HelpLinks;
-extern char HelpTxtHelpKeywords[];
-extern char HelpFmtCantViewHelpScreen[];
-extern char HelpFmtItemDOutRange[];
-extern char HelpFmtItemDDoesNotExist[];
-extern int MouseEnabled;
-extern int ShiftState;
-extern int MaxY;
-extern int MaxX;
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern HelpHeader far *HelpBuf;  /* Working buffer used by UpdateHelp */
+extern int LinkCount;  /* Link count shared across routines */
+extern int HelpContentsRect;  /* Referenced by ShowHelp */
+extern int HelpCancelRect;  /* Referenced by ShowHelp */
+extern int HelpBackRect;  /* Referenced by ShowHelp */
+extern int TopicCount;  /* Topic count shared across routines */
+extern HelpLink far *HelpLinks;  /* Help links shared across routines */
+extern char HelpTxtHelpKeywords[];  /* Display text for ShowHelp */
+extern char HelpFmtCantViewHelpScreen[];  /* Format template for ShowHelp */
+extern char HelpFmtItemDOutRange[];  /* Format template for ShowHelp */
+extern char HelpFmtItemDDoesNotExist[];  /* Format template for ShowHelp */
+extern int MouseEnabled;  /* Mouse enabled shared across routines */
+extern int ShiftState;  /* Shift state shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 
 void far bar(int left, int top, int right, int bottom);
 int far bioskey(int cmd);
@@ -73,39 +73,50 @@ void far setvisualpage(int page);
 char far * far strchr(const char far *s, int ch);
 int far textwidth(const char far *s);
 
+/* Local call target for BCC. The object joiner resolves ClearTopics in its own module. */
 void far ClearTopics(void) {}
+/* Local call target for BCC. The object joiner resolves PushTopic in its own module. */
 void far PushTopic(int topic) {}
+/* Local call target for BCC. The object joiner resolves PopTopic in its own module. */
 int far PopTopic(void) {}
+/* Local call target for BCC. The object joiner resolves FreeLinks in its own module. */
 void far FreeLinks(void) {}
+/* Local call target for BCC. The object joiner resolves SelectLink in its own module. */
 void far SelectLink(int idx) {}
+/* Local call target for BCC. The object joiner resolves ClearLink in its own module. */
 void far ClearLink(int idx) {}
+/* Local call target for BCC. The object joiner resolves NextLink in its own module. */
 int far NextLink(int idx) {}
+/* Local call target for BCC. The object joiner resolves PrevLink in its own module. */
 int far PrevLink(int idx) {}
+/* Local call target for BCC. The object joiner resolves LinkUp in its own module. */
 int far LinkUp(int idx) {}
+/* Local call target for BCC. The object joiner resolves LinkDown in its own module. */
 int far LinkDown(int idx) {}
 
+/* Show help. Uses GetMemory and MouseSwitch. */
 void far ShowHelp(register int topic)
 {
-    char far *eol;
-    char far *line;
-    char far *cr;
-    int oldLeft;
-    int oldTop;
-    int oldRight;
-    int oldBottom;
-    int mouseX;
-    int mouseY;
-    int key;
+    char far *eol;  /* Result from strchr */
+    char far *line;  /* Result from ReadHelp */
+    char far *cr;  /* Result from strchr */
+    int oldLeft;  /* Passed to GetBounds */
+    int oldTop;  /* Old top */
+    int oldRight;  /* Old right */
+    int oldBottom;  /* Old bottom */
+    int mouseX;  /* Passed to GetMouse */
+    int mouseY;  /* Mouse y */
+    int key;  /* Result from bioskey */
     int linkIdx;
-    int wasShown;
-    int wasEnabled;
-    int choice;
-    int nextIdx;
-    int firstOpen;
-    int btnCount;
-    int titleWidth;
-    int win[38];
-    register int cur;
+    int wasShown;  /* Result from MouseShown */
+    int wasEnabled;  /* Local copy of MouseEnabled */
+    int choice;  /* Result from DoDialog */
+    int nextIdx;  /* Result from PrevLink */
+    int firstOpen;  /* First open */
+    int btnCount;  /* Btn count */
+    int titleWidth;  /* Result from textwidth */
+    int win[38];  /* Passed to ShowButtons */
+    register int cur;  /* Passed to PrevLink */
 
     firstOpen = 1;
     btnCount = 0;

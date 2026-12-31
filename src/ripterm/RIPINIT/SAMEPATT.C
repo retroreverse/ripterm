@@ -1,5 +1,6 @@
 /* Compare the sixteen pattern cells. */
 
+/* Compare the sixteen pattern cells. */
 int far SamePattern(char far *left, char far *right)
 {
     int i;

@@ -1,27 +1,27 @@
 /* Draw an icon button, its caption and hot key. */
 
 typedef struct {
-    int left, top, right, bottom;
-    unsigned flags;
-    char data[5];
-    unsigned char hot;
-    char action[7];
-    char far *icon;
-    char reserved[4];
-    int edge, light, fill, dark, accent, border, ink, shade;
-    int font, size;
-    char far *label;
-    int justify;
-    unsigned style;
-    char info[5];
-    int x, y, keyX, keyY;
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
+    unsigned flags;  /* Option bits */
+    char data[5];  /* Payload */
+    unsigned char hot;  /* Hot */
+    char action[7];  /* Action code */
+    char far *icon;  /* Icon */
+    char reserved[4];  /* Reserved */
+    int edge, light, fill, dark, accent, border, ink, shade;  /* Edge, Light, Fill, Dark, Accent, Border, Ink, Shade */
+    int font, size;  /* Font, Storage size */
+    char far *label;  /* Label */
+    int justify;  /* Justify */
+    unsigned style;  /* Style */
+    char info[5];  /* Info */
+    int x, y, keyX, keyY;  /* Origin and dimensions */
 } Button;
 
-extern Button far *Buttons;
-extern unsigned HostBuffer, HostBufSeg, WorkBuf, WorkSeg;
-extern char IconbtnTxtIcn[], IconbtnTxtHic[], IconbtnTxtButtonIcon[];
-extern char IconbtnTxtImageAreaTooLarge[];
-extern int CurrentChoice;
+extern Button far *Buttons;  /* Buttons shared across routines */
+extern unsigned HostBuffer, HostBufSeg, WorkBuf, WorkSeg;  /* Used together in DropMenu */
+extern char IconbtnTxtIcn[], IconbtnTxtHic[], IconbtnTxtButtonIcon[];  /* Used together in PaintIconButton */
+extern char IconbtnTxtImageAreaTooLarge[];  /* Display text for PaintIconButton */
+extern int CurrentChoice;  /* Current choice shared across routines */
 extern char far *FindIcon(), far *strchr(), far *strstr();
 extern long far filelength();
 extern int far setmem(void far *, unsigned, char);
@@ -36,15 +36,16 @@ extern char far *strcat(), far *strcpy(), far *strncpy(), far *strupr();
 #define FACE left + edge, top + edge, right - edge, bottom - edge
 #define KEYWIDTH (BTN.font == 0 ? BTN.size : 1)
 
+/* Draw an icon button, its caption and hot key. Uses ButtonColor and ApplyPen. */
 void far PaintIconButton(int index, int down)
 {
-    int highlighted = 0;
-    int left, top, right, bottom, light, border, width, dark;
-    int fd, pressed;
-    unsigned length;
-    char far *p, far *text, far *path, far *key;
-    char name[256], temp[256];
-    int edge, hot;
+    int highlighted = 0;  /* Highlighted */
+    int left, top, right, bottom, light, border, width, dark;  /* Passed to MissingIcon, Top, Right, Bottom, Result from ButtonColor, Result from textwidth */
+    int fd, pressed;  /* Result from open, Pressed */
+    unsigned length;  /* Result from filelength */
+    char far *p, far *text, far *path, far *key;  /* Passed to textwidth, Result from FindIcon, Result from strchr */
+    char name[256], temp[256];  /* Passed to strcpy */
+    int edge, hot;  /* Edge, Result from toupper */
 
     left = BTN.left;
     top = BTN.top;

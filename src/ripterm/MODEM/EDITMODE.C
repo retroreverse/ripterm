@@ -1,44 +1,44 @@
 /* Edit the modem settings and apply or save the changes. */
 
 #include <dos.h>
-extern unsigned HostBuffer, HostBufSeg;
-extern char ModemInit[];
-extern char ModemAnswer[];
-extern char ResetString[];
-extern char DialTime[];
-extern char MenuLabel264Ptr[];
-extern char TermCom1Ptr[];
-extern char MenuLabel274Ptr[];
-extern char Term300BaudPtr[];
-extern char MenuLabel292Ptr[];
-extern char Term8BitsPtr[];
-extern char MenuLabel296Ptr[];
-extern char TermNoParityPtr[];
-extern char MenuLabel264Ptr2[];
-extern char Term1BitPtr[];
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int StatusVisible;
-extern char EditModemCtrl[];
-extern char ModemLabel1Ptr[];
-extern char ModemTxtModemSettingsDialo[];
-extern char ModemTxtModemSettings[];
-extern char ModemTxtComPorts[];
-extern char ModemTxtBaudRates[];
-extern char ModemTxtDataBits2[];
-extern char ModemTxtParity2[];
-extern char ModemTxtStopBits2[];
-extern unsigned PaneSize, PaneSizeHi;
-extern char EditParity;
-extern char EditStops;
-extern char EditBits;
-extern unsigned EditBaud;
-extern int EditBaudHi;
-extern int EditPort;
-extern int MaxY;
-extern int MaxX;
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
+extern char ModemInit[];  /* Modem initialize shared across routines */
+extern char ModemAnswer[];  /* Modem answer shared across routines */
+extern char ResetString[];  /* Reset string shared across routines */
+extern char DialTime[];  /* Dial time shared across routines */
+extern char MenuLabel264Ptr[];  /* Shared by EditModem and EditEntry */
+extern char TermCom1Ptr[];  /* Shared by EditModem and EditEntry */
+extern char MenuLabel274Ptr[];  /* Menu label274 pointer shared across routines */
+extern char Term300BaudPtr[];  /* Shared by EditModem and EditEntry */
+extern char MenuLabel292Ptr[];  /* Menu label292 pointer shared across routines */
+extern char Term8BitsPtr[];  /* Shared by EditModem and EditEntry */
+extern char MenuLabel296Ptr[];  /* Menu label296 pointer shared across routines */
+extern char TermNoParityPtr[];  /* Shared by EditModem and EditEntry */
+extern char MenuLabel264Ptr2[];  /* Menu label264 pointer 2 shared across routines */
+extern char Term1BitPtr[];  /* Shared by EditModem and EditEntry */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char EditModemCtrl[];  /* Referenced by EditModem */
+extern char ModemLabel1Ptr[];  /* Referenced by EditModem */
+extern char ModemTxtModemSettingsDialo[];  /* Display text for EditModem */
+extern char ModemTxtModemSettings[];  /* Display text for EditModem */
+extern char ModemTxtComPorts[];  /* Display text for EditModem */
+extern char ModemTxtBaudRates[];  /* Display text for EditModem */
+extern char ModemTxtDataBits2[];  /* Display text for EditModem */
+extern char ModemTxtParity2[];  /* Display text for EditModem */
+extern char ModemTxtStopBits2[];  /* Display text for EditModem */
+extern unsigned PaneSize, PaneSizeHi;  /* Used together in EditApp */
+extern char EditParity;  /* Edit parity shared across routines */
+extern char EditStops;  /* Edit stops shared across routines */
+extern char EditBits;  /* Edit bits shared across routines */
+extern unsigned EditBaud;  /* Edit baud shared across routines */
+extern int EditBaudHi;  /* Shared by EditModem and GetModem */
+extern int EditPort;  /* Edit port shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bioskey();
 extern int far line();
 extern int far outtextxy();
@@ -65,20 +65,23 @@ extern int far LowMemory();
 extern int far WriteSetup();
 extern int far ShowHelp();
 
+/* Local call target for BCC. The object joiner resolves GetModem in its own module. */
 int far GetModem() {}
+/* Local call target for BCC. The object joiner resolves ApplyModem in its own module. */
 int far ApplyModem() {}
 
+/* Edit the modem settings and apply or save the changes. Uses GetModem and WriteSetup. */
 void far EditModem(void)
 {
-    int key, scan, button;
-    char far *window;
+    int key, scan, button;  /* Result from textwidth, Dispatch selector, Result from DoDialog */
+    char far *window;  /* Result from OpenWindow */
     int x;
     int y;
-    int status;
-    int shift;
-    int save;
-    int choice;
-    long title;
+    int status;  /* Local copy of StatusVisible */
+    int shift;  /* Result from bioskey */
+    int save;  /* Save */
+    int choice;  /* Result from Choose */
+    long title;  /* Title */
 
     save = 0;
     status = StatusVisible;

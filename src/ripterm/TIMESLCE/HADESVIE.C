@@ -1,11 +1,12 @@
 /* Has desq view. */
 
-extern int DesqViewFlag;
+extern int DesqViewFlag;  /* Referenced by HasDesqView */
 extern int far int86();
 
+/* Test for desq view. Return DesqViewFlag. */
 int far HasDesqView(void)
 {
-    char regs[16];
+    char regs[16];  /* Regs */
 
     if (DesqViewFlag == (-1)) {
         (*(int *)regs) = 11009;

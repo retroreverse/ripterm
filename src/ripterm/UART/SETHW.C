@@ -1,9 +1,10 @@
 /* Set the port address and interrupt vectors. */
 
-extern int PortBases[], AltPortBases[];
-extern int PortVectors[], AltVectors[];
-extern int PortCount;
+extern int PortBases[], AltPortBases[];  /* Used together in BindUart */
+extern int PortVectors[], AltVectors[];  /* Used together in BindUart */
+extern int PortCount;  /* Port count shared across routines */
 
+/* Set the port address and interrupt vectors. Called by StartPort. */
 int far SetHardware(int port, int irq, int base)
 {
     if (port >= 8 || port < PortCount)

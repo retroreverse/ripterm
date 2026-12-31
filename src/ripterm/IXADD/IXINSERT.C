@@ -1,42 +1,43 @@
 /* Insert a key and grow the root if necessary. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
-    int branch;
-    long child;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int branch;  /* Branch */
+    long child;  /* Child page reference */
 } Key;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern int IxChild(Index *, long, long *);
 extern int IxInsertPage(Index *, Key *, long, long, int);
 extern int IxDescend(Index *, Key *, long, long, int);
 extern int IxGrowRoot(Index *);
 
+/* Insert a key and grow the root if necessary. Uses IxChild and IxGrowRoot. */
 int IxInsert(Index *index, Key *key)
 {
-    IndexFile *file = index->file;
-    long child;
-    int status;
+    IndexFile *file = index->file;  /* File reference */
+    long child;  /* Child page reference */
+    int status;  /* Result from IxInsertPage */
 
     if (IxChild(index, file->root, &child) == -1)
         return -1;

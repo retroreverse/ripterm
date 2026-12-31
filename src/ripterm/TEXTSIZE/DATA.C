@@ -1,3 +1,3 @@
 /* Visible label dimensions. */
 
-char TextsizeTxtTilde[2] = "~";
+char TextsizeTxtTilde[2] = "~";  /* Display text for LabelSize */

@@ -3,22 +3,24 @@
 #include <string.h>
 
 typedef struct {
-    char far *name;
-    unsigned long code;
+    char far *name;  /* Name string */
+    unsigned long code;  /* Operation code */
 } KeyLabel;
 
-extern KeyLabel KeyNamePtr1[];
-extern char MacroTxtShift[], MacroTxtCtrl[], MacroTxtAlt[];
-extern char MacroFmtC[], MacroTxtNone[], MacroKeyNameBuf[];
+extern KeyLabel KeyNamePtr1[];  /* Referenced by MacroKeyName */
+extern char MacroTxtShift[], MacroTxtCtrl[], MacroTxtAlt[];  /* Used together in MacroKeyName */
+extern char MacroFmtC[], MacroTxtNone[], MacroKeyNameBuf[];  /* Used together in MacroKeyName */
 extern int far toupper();
 extern char far * far Format();
 
+/* Local call target for BCC. The object joiner resolves KeyName in its own module. */
 int far KeyName() { }
 
+/* Build a key label with its shift prefixes. Return MacroKeyNameBuf. */
 char far * far MacroKeyName(unsigned long key)
 {
-    unsigned ch;
-    int index;
+    unsigned ch;  /* Result from toupper */
+    int index;  /* Result from KeyName */
 
     MacroKeyNameBuf[0] = 0;
     if ((index = KeyName(key)) != -1) {

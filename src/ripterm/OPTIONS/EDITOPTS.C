@@ -1,20 +1,20 @@
 /* Edit options. */
 
-extern int DefaultStatus;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int StatusVisible;
-extern char OptOkRect[];
-extern char OptTxtModemSettingsDialo[];
-extern char OptTxtGeneralSettings[];
-extern char OptTxtValueSpecifiedOutR[];
-extern long PaneSize;
-extern int MaxY;
-extern int MaxX;
-extern char PrinterText[];
-extern char HistoryTextSize[];
+extern int DefaultStatus;  /* Default status shared across routines */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char OptOkRect[];  /* Referenced by EditOptions */
+extern char OptTxtModemSettingsDialo[];  /* Display text for EditOptions */
+extern char OptTxtGeneralSettings[];  /* Display text for EditOptions */
+extern char OptTxtValueSpecifiedOutR[];  /* Display text for EditOptions */
+extern long PaneSize;  /* Pane size shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
+extern char PrinterText[];  /* Printer text shared across routines */
+extern char HistoryTextSize[];  /* History text size shared across routines */
 extern long far atol();
 extern int far bioskey();
 extern int far line();
@@ -42,20 +42,23 @@ extern int far LowMemory();
 extern int far WriteSetup();
 extern int far ShowHelp();
 
+/* Local call target for BCC. The object joiner resolves GetOptions in its own module. */
 int far GetOptions() { }
+/* Local call target for BCC. The object joiner resolves PutOptions in its own module. */
 int far PutOptions() { }
 
+/* Edit options. Uses GetOptions and WriteSetup. */
 void far EditOptions(void)
 {
-    int i, pos, k;
-    char far *cursor;
+    int i, pos, k;  /* Result from textwidth */
+    char far *cursor;  /* Result from OpenWindow */
     int temp;
     int temp2;
     int temp3;
-    long offset;
-    long offset2;
-    char buf[6];
-    char buf2[2];
+    long offset;  /* Result from atol */
+    long offset2;  /* Offset 2 */
+    char buf[6];  /* Passed to strcpy */
+    char buf2[2];  /* Passed to strcpy */
 
     i = 0;
     GetOptions();

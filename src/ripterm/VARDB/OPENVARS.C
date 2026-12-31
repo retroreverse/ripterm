@@ -1,17 +1,17 @@
 /* Open the question and answer file and its index. */
 
-extern long VarFile;
-extern long VarRecord;
-extern char VardbLabel1Ptr[];
-extern char VardbLabel1Ptr2[];
-extern char VardbLabel1[];
-extern char VardbTxtUnableInitializeDa[];
-extern char VardbTxtRipterm[];
-extern char VardbTxtCantRebuildIndexFi[];
-extern char VardbTxtUnableRebuildIndex[];
-extern char VardbTxtCantCreateIndex[];
-extern char VardbTxtNoIndexHandle[];
-extern int DbError;
+extern long VarFile;  /* Variable file shared across routines */
+extern long VarRecord;  /* Variable record shared across routines */
+extern char VardbLabel1Ptr[];  /* Referenced by OpenVariables */
+extern char VardbLabel1Ptr2[];  /* Referenced by OpenVariables */
+extern char VardbLabel1[];  /* Referenced by OpenVariables */
+extern char VardbTxtUnableInitializeDa[];  /* Display text for OpenVariables */
+extern char VardbTxtRipterm[];  /* Display text for OpenVariables */
+extern char VardbTxtCantRebuildIndexFi[];  /* Display text for OpenVariables */
+extern char VardbTxtUnableRebuildIndex[];  /* Display text for OpenVariables */
+extern char VardbTxtCantCreateIndex[];  /* Display text for OpenVariables */
+extern char VardbTxtNoIndexHandle[];  /* Display text for OpenVariables */
+extern int DbError;  /* Database error shared across routines */
 extern int far Message();
 extern int far DbDone();
 extern int far DbRepair();
@@ -23,6 +23,7 @@ extern int far DbInit();
 extern int far CloseVariables();
 extern int far Quit();
 
+/* Open the question and answer file and its index. Uses DbInit and DbDone. */
 void far OpenVariables(void)
 {
     if ((DbInit(4, 256)) != 1) {

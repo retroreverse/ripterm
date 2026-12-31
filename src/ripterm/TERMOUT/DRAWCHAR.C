@@ -1,26 +1,26 @@
 /* Map a terminal character and plot its glyph. */
 
-extern char CursorCol;
-extern char CursorRow;
-extern char TextLeft;
-extern char TextTop;
-extern char TextCols;
-extern char ScrollBottom;
-extern char AutoWrap;
-extern char FontHeights[];
-extern char FontNumber;
-extern char ActiveCharset;
-extern char CharsetG0;
-extern char CharsetG1;
-extern char LineChars[];
-extern char AltChars[];
-extern int CaretState;
-extern int CaretImage;
-extern char LeftMasks[];
-extern char RightMasks[];
-extern int StatusVisible;
-extern char far *AnsiState;
-extern int MaxY;
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern char AutoWrap;  /* Auto wrap shared across routines */
+extern char FontHeights[];  /* Font heights shared across routines */
+extern char FontNumber;  /* Font number shared across routines */
+extern char ActiveCharset;  /* Active charset shared across routines */
+extern char CharsetG0;  /* Charset g0 shared across routines */
+extern char CharsetG1;  /* Referenced by DrawChar */
+extern char LineChars[];  /* Referenced by DrawChar */
+extern char AltChars[];  /* Referenced by DrawChar */
+extern int CaretState;  /* Caret state shared across routines */
+extern int CaretImage;  /* Caret image shared across routines */
+extern char LeftMasks[];  /* Referenced by DrawChar */
+extern char RightMasks[];  /* Referenced by DrawChar */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char far *AnsiState;  /* ANSI state shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
 extern int far RowPixels();
 extern int far CellHeight();
 extern int far CellWidth();
@@ -38,14 +38,15 @@ extern int far MaskGlyph();
 extern int far BlitGlyph();
 extern int far XorGlyph();
 
+/* Map a terminal character and plot its glyph. Uses RowPixels and ShowCaret. */
 void far DrawChar(unsigned char ch)
 {
-    int edge, x, y;
-    long glyph;
-    int width;
-    int glyphSeg;
-    int glyphOfs;
-    int lastRow;
+    int edge, x, y;  /* Local copy of ScrollBottom */
+    long glyph;  /* Glyph */
+    int width;  /* Result from CellWidth */
+    int glyphSeg;  /* Glyph seg */
+    int glyphOfs;  /* Glyph ofs */
+    int lastRow;  /* Last row */
 
     if (StatusVisible && (((RowPixels(ScrollBottom)) + (CellHeight())) - 1)
         >= (MaxY - 13)) {

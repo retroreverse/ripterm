@@ -1,13 +1,14 @@
 /* Send check. */
 
-extern char XyTxtErrorSendingChecks[];
+extern char XyTxtErrorSendingChecks[];  /* Display text for SendCheck */
 extern int far XferLog();
 extern int far PutTimed();
 extern int far Crc16Block();
 
+/* Send check. Uses Crc16Block and XferLog. */
 int far SendCheck(char far *transfer)
 {
-    int value, j;
+    int value, j;  /* Result from PutTimed */
 
     if ((*(char far *)(transfer + 73)) != 0) {
         (*(int far *)(transfer + 52)) = Crc16Block((*(int far *)(transfer +

@@ -1,8 +1,9 @@
 /* Draw macros. */
 
-extern char MacroTable[];
+extern char MacroTable[];  /* Shared by DrawMacros and MacroDialog */
 extern int far ShowButton();
 
+/* Draw macros. Calls ShowButton. */
 void far DrawMacros(long macro)
 {
     int i;

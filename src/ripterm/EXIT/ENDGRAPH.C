@@ -1,9 +1,9 @@
 /* End graphics. */
 
-extern int GraphicsMode;
-extern long EndGraphicsBuf;
-extern int MaxY;
-extern int MaxX;
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern long EndGraphicsBuf;  /* Working buffer used by EndGraphics */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far clearviewport();
 extern int far closegraph();
 extern int far clrscr();
@@ -13,6 +13,7 @@ extern int far setviewport();
 extern int far HideMouse();
 extern int far Quit();
 
+/* End graphics. Calls HideMouse and Quit. */
 void far EndGraphics(int value)
 {
     HideMouse();

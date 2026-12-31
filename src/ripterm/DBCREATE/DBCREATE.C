@@ -1,6 +1,6 @@
 /* Database create. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far unlink();
 extern int far DbCreateIndex();
 extern int far DbCreateFile();
@@ -11,10 +11,11 @@ extern long far IndexName();
 extern int far DbInit();
 extern int far IxPageSize();
 
+/* Create database. Uses IxPageSize and DbOpen. */
 long far DbCreate(long db, int record, long field)
 {
-    char buf[80];
-    char buf2[80];
+    char buf[80];  /* Passed to DbCreateFile */
+    char buf2[80];  /* Passed to DbCreateIndex */
 
     DbError = 0;
     if (!(IxPageSize()) && (DbInit(5, 512)) != 1) {

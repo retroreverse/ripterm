@@ -1,8 +1,9 @@
 /* Port descriptor lookup. */
 
-extern char PortTable[];
-extern int ComError;
+extern char PortTable[];  /* Referenced by PortInfo */
+extern int ComError;  /* Shared by PortError and PortInfo */
 
+/* Determine the port info. */
 long far PortInfo(int number)
 {
     if (number < 0 || number >= 35) {

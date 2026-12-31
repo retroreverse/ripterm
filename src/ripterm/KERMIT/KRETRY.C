@@ -2,6 +2,7 @@
 
 extern int far EndXfer();
 
+/* Handle the Kermit retry step. Calls EndXfer. */
 int far KRetry(char far *transfer)
 {
     (*(int far *)(transfer + 60))++;

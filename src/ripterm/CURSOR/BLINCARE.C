@@ -1,16 +1,18 @@
 /* Blink caret. */
 
-extern char TextLeft;
-extern char TextRight;
-extern char TextTop;
-extern char TextBottom;
-extern char CaretEnabled;
-extern long CaretState;
-extern int CaretImage;
-extern char far *AnsiState;
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextRight;  /* Text right shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextBottom;  /* Text bottom shared across routines */
+extern char CaretEnabled;  /* Caret enabled shared across routines */
+extern long CaretState;  /* Caret state shared across routines */
+extern int CaretImage;  /* Caret image shared across routines */
+extern char far *AnsiState;  /* ANSI state shared across routines */
 
+/* Local call target for BCC. The object joiner resolves PaintCaret in its own module. */
 int far PaintCaret() { }
 
+/* Blink caret. Calls PaintCaret. */
 void far BlinkCaret(void)
 {
     if (CaretEnabled != 0 && !CaretImage && !(*(int far *)(AnsiState + 16))

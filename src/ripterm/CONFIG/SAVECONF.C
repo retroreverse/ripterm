@@ -1,12 +1,12 @@
 /* Write the current modem and terminal settings. */
 
-extern char PortNumber[];
-extern int GraphicsMode;
-extern char CmdlineFlag2;
-extern char ConfigFile[];
-extern char ConfigTxtRiptermCnf[];
-extern char ConfigTxtCantCreateConfigFi[];
-extern char _streams[];
+extern char PortNumber[];  /* Port number shared across routines */
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern char CmdlineFlag2;  /* Cmdline flag 2 shared across routines */
+extern char ConfigFile[];  /* Config file shared across routines */
+extern char ConfigTxtRiptermCnf[];  /* Display text for LoadConfig */
+extern char ConfigTxtCantCreateConfigFi[];  /* Display text for SaveConfig */
+extern char _streams[];  /* Streams shared across routines */
 extern int far close();
 extern int far fprintf();
 extern int far open();
@@ -17,10 +17,11 @@ extern int far Message();
 extern int far StoreModem();
 extern int far Quit();
 
+/* Write the current modem and terminal settings. Uses StoreModem and Quit. */
 int far SaveConfig(void)
 {
-    int value;
-    char far *cursor;
+    int value;  /* Result from open */
+    char far *cursor;  /* Local copy of ConfigFile */
 
     if (CmdlineFlag2 != 0) {
         cursor = ConfigFile;

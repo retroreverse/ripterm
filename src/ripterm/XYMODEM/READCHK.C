@@ -4,9 +4,10 @@ extern int far WaitInput();
 extern int far GetTimed();
 extern int far SendNak();
 
+/* Read check. Uses GetTimed and WaitInput. */
 int far ReadCheck(char far *transfer)
 {
-    int value, j;
+    int value, j;  /* Result from GetTimed */
 
     value = GetTimed((*(long far *)(transfer + 40)), 1000L);
     if ((*(char far *)(transfer + 73)) != 0) {

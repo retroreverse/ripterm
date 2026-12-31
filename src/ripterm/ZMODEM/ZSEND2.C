@@ -1,16 +1,22 @@
 /* ZMODEM send. */
 
-extern char ZTxtNone[];
+extern char ZTxtNone[];  /* Display text for ZSend */
 extern int far fclose();
 extern int far StartXfer();
 extern int far EndXfer();
 
+/* Local call target for BCC. The object joiner resolves ZOpenLink in its own module. */
 int far ZOpenLink() { }
+/* Local call target for BCC. The object joiner resolves ZFileInfo in its own module. */
 int far ZFileInfo() { }
+/* Local call target for BCC. The object joiner resolves ZCloseLink in its own module. */
 int far ZCloseLink() { }
+/* Local call target for BCC. The object joiner resolves ZSendFile in its own module. */
 int far ZSendFile() { }
+/* Local call target for BCC. The object joiner resolves ZSendFileData in its own module. */
 int far ZSendFileData() { }
 
+/* Handle the ZMODEM send step. Uses StartXfer and EndXfer. */
 void far ZSend(char far *transfer)
 {
     (*(long far *)(transfer + 4)) = ZTxtNone;

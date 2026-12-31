@@ -1,15 +1,16 @@
 /* ZMODEM long header. */
 
-extern char ZTxtReadbinaryheaderda2[];
+extern char ZTxtReadbinaryheaderda2[];  /* Display text for ZLongHeader */
 extern int far XferLog();
 extern long far Crc32Char(char far *, char);
 extern int far ZReadChar();
 
+/* Handle the ZMODEM long header step. Uses ZReadChar and XferLog. */
 int far ZLongHeader(char far *transfer)
 {
-    int i, result2;
-    int result;
-    long offset;
+    int i, result2;  /* Result from ZReadChar */
+    int result;  /* Result from ZReadChar */
+    long offset;  /* Result from Crc32Char */
 
     result = ZReadChar(transfer);
     if (result >= 0) {

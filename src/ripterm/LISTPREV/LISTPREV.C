@@ -1,5 +1,6 @@
 /* Backward list traversal. */
 
+/* List previous. Called by EarlierPage. */
 int far ListPrev(char far *node, int count)
 {
     int i;

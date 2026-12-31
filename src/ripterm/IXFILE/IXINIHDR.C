@@ -1,21 +1,22 @@
 /* Set up the first page of a new index file. */
 
 typedef struct {
-    int size;
-    long root, first, last, freePage, records;
-    int levels, sum;
-    char links[6];
-    long cache;
+    int size;  /* Storage size */
+    long root, first, last, freePage, records;  /* Root, First, Last, Free page, Records */
+    int levels, sum;  /* Levels, Sum */
+    char links[6];  /* Links */
+    long cache;  /* Cache */
 } Header;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern int far IxHeaderSum();
 extern Header far *CacheNew();
 extern int far CacheWrite();
 
+/* Set up the first page of a new index file. Uses IxHeaderSum and CacheWrite. */
 int far IxInitHeader(Header far *file, int size)
 {
-    Header far *page;
+    Header far *page;  /* Result from CacheNew */
 
     file->size = size;
     file->root = file->first = file->last = file->freePage = file->records =

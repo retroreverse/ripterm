@@ -1,17 +1,17 @@
 /* Save macros. */
 
-extern long MessageBuf;
-extern long MacroHead;
-extern char MacroTxtBlank[];
-extern char MacroTxtRiptermKey[];
-extern char MacroTxtSaveMacroSWhatFile[];
-extern char MacroTxtNoSpacesAllowedFil[];
-extern char MacroTxtInvalidFilename[];
-extern char MacroTxtOverwriteExistingF[];
-extern char MacroTxtW[];
-extern char MacroFmtCannotOpenFileS[];
-extern char MacroFmt08LxS[];
-extern char MacroTxtErrorWritingFile[];
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern long MacroHead;  /* Macro head shared across routines */
+extern char MacroTxtBlank[];  /* Display text for LoadMacros */
+extern char MacroTxtRiptermKey[];  /* Display text for LoadMacros */
+extern char MacroTxtSaveMacroSWhatFile[];  /* Display text for SaveMacros */
+extern char MacroTxtNoSpacesAllowedFil[];  /* Display text for LoadMacros */
+extern char MacroTxtInvalidFilename[];  /* Display text for LoadMacros */
+extern char MacroTxtOverwriteExistingF[];  /* Display text for SaveMacros */
+extern char MacroTxtW[];  /* Display text for SaveMacros */
+extern char MacroFmtCannotOpenFileS[];  /* Format template for ReadMacros */
+extern char MacroFmt08LxS[];  /* Format template for SaveMacros */
+extern char MacroTxtErrorWritingFile[];  /* Display text for SaveMacros */
 extern int far fclose();
 extern long far fopen();
 extern int far fprintf();
@@ -26,13 +26,15 @@ extern int far TrimLeft();
 extern int far Message();
 extern int far Prompt();
 
+/* Local call target for BCC. The object joiner resolves MacroLine in its own module. */
 long far MacroLine() { }
 
+/* Save macros. Uses Prompt and MacroLine. */
 int far SaveMacros(void)
 {
-    long offset;
-    char far *cursor;
-    char far *cursor2;
+    long offset;  /* Result from fopen */
+    char far *cursor;  /* Current position */
+    char far *cursor2;  /* Cursor 2 */
 
     strcpy(MessageBuf, MacroTxtRiptermKey);
     for (;;) {

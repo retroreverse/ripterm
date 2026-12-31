@@ -1,23 +1,25 @@
 /* Save the screen behind a window. */
 
 typedef struct {
-    int left, top, width, height;
-    char frame[8];
-    void *image[4];
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
+    char frame[8];  /* Frame */
+    void *image[4];  /* Image */
     struct {
-        int top, bottom;
+        int top, bottom;  /* Top, Bottom */
     } strip[4];
-    unsigned size[4];
-    char title[6];
-    char name[1];
+    unsigned size[4];  /* Storage size */
+    char title[6];  /* Title */
+    char name[1];  /* Name string */
 } Window;
 
 extern void GetImage(int, int, int, int, void *);
+/* Local call target for BCC. The object joiner resolves WritePanes in its own module. */
 int WritePanes(Window *win) { }
 
+/* Save the screen behind a window. Calls WritePanes and GetImage. */
 void SavePanes(Window *win)
 {
-    int left, right;
+    int left, right;  /* Passed to GetImage, Right */
     register int i;
 
     if (*win->name)

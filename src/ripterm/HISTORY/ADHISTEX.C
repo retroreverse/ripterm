@@ -6,28 +6,32 @@ extern char *strcat(char *, const char *);
 #include <dos.h>
 
 typedef struct {
-    int size, used;
-    char *text;
+    int size, used;  /* Storage size, Used */
+    char *text;  /* Text buffer */
 } Line;
 
 typedef struct {
-    void *next, *prev;
-    Line *line;
+    void *next, *prev;  /* Link to the next entry, Link to the preceding entry */
+    Line *line;  /* Current line */
 } Entry;
 
-extern Entry *HistoryTail;
-extern unsigned HistoryTailSeg, HistoryList, HistoryCountHi;
+extern Entry *HistoryTail;  /* History tail shared across routines */
+extern unsigned HistoryTailSeg, HistoryList, HistoryCountHi;  /* Used together in AddHistoryText */
 extern void HistorySize(long);
 
+/* Local call target for BCC. The object joiner resolves NewHistoryLine in its own module. */
 int NewHistoryLine(void) { }
+/* Local call target for BCC. The object joiner resolves GetMemory in its own module. */
 char *GetMemory(unsigned size) { }
+/* Local call target for BCC. The object joiner resolves DropHistory in its own module. */
 void DropHistory(int count) { }
 
+/* Append a character to the last line of scrollback. Uses NewHistoryLine and DropHistory. */
 int AddHistoryText(char ch)
 {
-    Line *line;
-    char last[2];
-    char *text;
+    Line *line;  /* Current line */
+    char last[2];  /* Last */
+    char *text;  /* Result from GetMemory */
 
     if (!MK_FP(HistoryTailSeg, FP_OFF(HistoryTail)) && !NewHistoryLine())
         return 0;

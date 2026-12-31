@@ -4,11 +4,12 @@ extern int far setmem(char far *, int, char);
 extern long far strchr();
 extern int far toupper();
 
+/* Determine the choice keys. Uses setmem and toupper. */
 int far ChoiceKeys(int value, char far *dest, char far *src)
 {
     int i;
-    int result;
-    char far *cursor;
+    int result;  /* Value returned to the caller */
+    char far *cursor;  /* Result from strchr */
 
     result = 0;
     setmem(src, value, (char)0);

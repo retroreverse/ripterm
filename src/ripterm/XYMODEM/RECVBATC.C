@@ -4,53 +4,55 @@
 
 #pragma option -a-
 typedef struct {
-    int (far *next)();
-    char info[8], name[128];
-    long size, date;
+    int (far *next)();  /* Next callback */
+    char info[8], name[128];  /* Info, Name string */
+    long size, date;  /* Storage size, Date */
 } FileList;
 
 typedef struct {
-    char info[10];
-    int error;
-    char state[50];
-    long (far *pending)();
-    long (far *read)();
-    long (far *available)();
+    char info[10];  /* Info */
+    int error;  /* Error code */
+    char state[50];  /* State */
+    long (far *pending)();  /* Pending callback */
+    long (far *read)();  /* Read callback */
+    long (far *available)();  /* Available callback */
 } Port;
 
 typedef struct {
-    FileList far *files;
-    char far *name;
-    long block, position, size, date;
-    void far *progress, far *notify;
-    char far *data;
-    FILE far *stream;
-    Port far *port;
-    int escape, result, error, length, check, number;
-    int flags, status, errors, retries;
-    char protocol, sending, strip;
-    long timeout;
-    int type;
-    char crc, spare[15];
+    FileList far *files;  /* Files */
+    char far *name;  /* Name string */
+    long block, position, size, date;  /* Block, Position, Storage size, Date */
+    void far *progress, far *notify;  /* Progress, Notify */
+    char far *data;  /* Payload */
+    FILE far *stream;  /* Stream */
+    Port far *port;  /* Port reference */
+    int escape, result, error, length, check, number;  /* Escape, Return value, Error code, Data length, Check, Entry number */
+    int flags, status, errors, retries;  /* Option bits, Operation status, Errors, Retries */
+    char protocol, sending, strip;  /* Protocol, Sending, Strip */
+    long timeout;  /* Timeout limit */
+    int type;  /* Type code */
+    char crc, spare[15];  /* CRC, Spare */
 } Transfer;
 #pragma option -a.
 
 #include <string.h>
 
-extern char XyFmtStrippedNameS[], XyFmtLdLo[], ReceiveBatchBuf[];
-extern int (far *IdleHook)();
+extern char XyFmtStrippedNameS[], XyFmtLdLo[], ReceiveBatchBuf[];  /* Used together in ReceiveBatch */
+extern int (far *IdleHook)();  /* Idle hook shared across routines */
 extern int far StartXfer(), SendNak(), ReceiveBlock(), SendAck();
 extern void far XferLog(), EndXfer();
 extern char far * far BaseName();
 extern long far Millis();
 
+/* Local call target for BCC. The object joiner resolves ReceiveBlocks in its own module. */
 void far ReceiveBlocks() { }
 
+/* Read a YMODEM header and receive each file in turn. Uses StartXfer and EndXfer. */
 void far ReceiveBatch(Transfer far *x)
 {
-    int done = 0;
-    long limit;
-    Transfer header;
+    int done = 0;  /* Done */
+    long limit;  /* Result from Millis */
+    Transfer header;  /* Passed to StartXfer */
 
     header = *x;
     header.sending = 0;

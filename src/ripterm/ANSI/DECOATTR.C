@@ -1,16 +1,17 @@
 /* Decode attr. */
 
-extern char GlyphAttr;
-extern char InkBlue;
-extern char InkGreen;
-extern char InkRed;
-extern char InkBright;
-extern char PaperBlue;
-extern char PaperGreen;
-extern char PaperRed;
-extern char PaperBright;
-extern char far *AnsiState;
+extern char GlyphAttr;  /* Referenced by DecodeAttr */
+extern char InkBlue;  /* Referenced by DecodeAttr */
+extern char InkGreen;  /* Referenced by DecodeAttr */
+extern char InkRed;  /* Referenced by DecodeAttr */
+extern char InkBright;  /* Referenced by DecodeAttr */
+extern char PaperBlue;  /* Referenced by DecodeAttr */
+extern char PaperGreen;  /* Referenced by DecodeAttr */
+extern char PaperRed;  /* Referenced by DecodeAttr */
+extern char PaperBright;  /* Referenced by DecodeAttr */
+extern char far *AnsiState;  /* ANSI state shared across routines */
 
+/* Decode attribute. Called by DoEscape and ResetAnsi. */
 void far DecodeAttr(void)
 {
     PaperBright = (*(char far *)(AnsiState + 6)) & 8;

@@ -1,25 +1,26 @@
 /* Transfer labels. */
 
-extern int XferMode;
-extern char TransferTxtFilename2[];
-extern char TransferTxtFileSize[];
-extern char TransferTxtBytesSent[];
-extern char TransferTxtBytesRead[];
-extern char TransferTxtRemaining[];
-extern char TransferTxtElapsedTime[];
-extern char TransferTxtTimeRemaining[];
-extern char TransferTxtApproxCps[];
-extern char TransferTxtErrorRetries[];
-extern char TransferTxtBlockNumber[];
-extern char far *XferWindow;
+extern int XferMode;  /* Transfer mode shared across routines */
+extern char TransferTxtFilename2[];  /* Display text for TransferLabels */
+extern char TransferTxtFileSize[];  /* Display text for TransferLabels */
+extern char TransferTxtBytesSent[];  /* Display text for TransferLabels */
+extern char TransferTxtBytesRead[];  /* Display text for TransferLabels */
+extern char TransferTxtRemaining[];  /* Display text for TransferLabels */
+extern char TransferTxtElapsedTime[];  /* Display text for TransferLabels */
+extern char TransferTxtTimeRemaining[];  /* Display text for TransferLabels */
+extern char TransferTxtApproxCps[];  /* Display text for TransferLabels */
+extern char TransferTxtErrorRetries[];  /* Display text for TransferLabels */
+extern char TransferTxtBlockNumber[];  /* Display text for TransferLabels */
+extern char far *XferWindow;  /* Transfer window shared across routines */
 extern int far outtextxy();
 extern int far setcolor();
 extern int far ColorText();
 extern int far InsetBox();
 
+/* Handle transfer labels. Calls ColorText and InsetBox. */
 void far TransferLabels(int value)
 {
-    char far *cursor;
+    char far *cursor;  /* Local copy of XferWindow */
 
     cursor = XferWindow;
     ColorText(0, (*(int far *)XferWindow) + 81, (*(int far *)(XferWindow +

@@ -4,20 +4,22 @@
 #include <dos.h>
 
 typedef struct {
-    char head[20];
-    long stamp;
-    char mid[12];
-    FILE far *fp;
+    char head[20];  /* Queue head */
+    long stamp;  /* Stamp */
+    char mid[12];  /* Mid */
+    FILE far *fp;  /* Open stream */
 } StampedFile;
 
+/* Local call target for BCC. The object joiner resolves SplitDate in its own module. */
 void far SplitDate() {}
 
+/* Flush a file, apply its saved timestamp, and close it. Calls SplitDate. */
 void far CloseStamped(StampedFile far *sf)
 {
-    int year, month, day, sec;
-    long days, rem;
-    union REGS regs;
-    int hour, minute;
+    int year, month, day, sec;  /* Year, Month, Day, Seconds */
+    long days, rem;  /* Days, Rem */
+    union REGS regs;  /* Regs */
+    int hour, minute;  /* Hour, Minute */
 
     if (sf->fp == NULL)
         return;

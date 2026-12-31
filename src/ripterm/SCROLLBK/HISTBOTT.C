@@ -2,12 +2,13 @@
 
 #include <dos.h>
 
-extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;
-extern unsigned HistoryPos, HistoryPosSeg;
-extern int HistoryRows;
-extern unsigned HistoryTail, HistoryTailSeg;
+extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;  /* Used together in FindAgain */
+extern unsigned HistoryPos, HistoryPosSeg;  /* Used together in FindAgain */
+extern int HistoryRows;  /* History rows shared across routines */
+extern unsigned HistoryTail, HistoryTailSeg;  /* Used together in AddHistoryText */
 extern long far ListBack();
 
+/* Go to the last screen of scrollback. Calls ListBack. */
 int far HistoryBottom(void)
 {
     _AX = HistoryHeadSeg;

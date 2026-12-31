@@ -1,16 +1,16 @@
 /* View history. */
 
-extern long HistoryList;
-extern char ViewHistoryBuf[];
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int HistoryRows;
-extern int KeyScan;
-extern int KeyCode;
-extern int MaxY;
-extern int MaxX;
+extern long HistoryList;  /* History list shared across routines */
+extern char ViewHistoryBuf[];  /* Working buffer used by ViewHistory */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int HistoryRows;  /* History rows shared across routines */
+extern int KeyScan;  /* Key scan shared across routines */
+extern int KeyCode;  /* Key code shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bioskey();
 extern int far clearviewport();
 extern int far setactivepage();
@@ -30,30 +30,47 @@ extern int far ShowButtons();
 extern int far FreeImages();
 extern int far ReadResources();
 
+/* Local call target for BCC. The object joiner resolves HistoryBottom in its own module. */
 int far HistoryBottom() { }
+/* Local call target for BCC. The object joiner resolves HistoryTop in its own module. */
 int far HistoryTop() { }
+/* Local call target for BCC. The object joiner resolves DrawHistory in its own module. */
 int far DrawHistory() { }
+/* Local call target for BCC. The object joiner resolves HistoryBell in its own module. */
 int far HistoryBell() { }
+/* Local call target for BCC. The object joiner resolves SavePage in its own module. */
 int far SavePage() { }
+/* Local call target for BCC. The object joiner resolves SaveHistory in its own module. */
 int far SaveHistory() { }
+/* Local call target for BCC. The object joiner resolves FindHistory in its own module. */
 int far FindHistory() { }
+/* Local call target for BCC. The object joiner resolves FindAgain in its own module. */
 int far FindAgain() { }
+/* Local call target for BCC. The object joiner resolves PrintHistory in its own module. */
 int far PrintHistory() { }
+/* Local call target for BCC. The object joiner resolves HistoryEnd in its own module. */
 int far HistoryEnd() { }
+/* Local call target for BCC. The object joiner resolves HistoryHome in its own module. */
 int far HistoryHome() { }
+/* Local call target for BCC. The object joiner resolves HistoryPgDn in its own module. */
 int far HistoryPgDn() { }
+/* Local call target for BCC. The object joiner resolves HistoryPgUp in its own module. */
 int far HistoryPgUp() { }
+/* Local call target for BCC. The object joiner resolves HistoryNext in its own module. */
 int far HistoryNext() { }
+/* Local call target for BCC. The object joiner resolves HistoryPrev in its own module. */
 int far HistoryPrev() { }
+/* Local call target for BCC. The object joiner resolves ClearSearch in its own module. */
 int far ClearSearch() { }
 
+/* Handle view history. Uses ReadResources and FreeImages. */
 void far ViewHistory(void)
 {
     int temp;
     int temp2;
     int temp3;
     int temp4;
-    char buf[76];
+    char buf[76];  /* Passed to ShowButtons */
 
     if (ViewBottom != MaxY || ViewTop || ViewLeft || ViewRight != MaxX) {
         setviewport((ViewLeft = 0), (ViewTop = 0), (ViewRight = MaxX),

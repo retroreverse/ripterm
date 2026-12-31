@@ -2,6 +2,7 @@
 
 extern int far TermChar(char);
 
+/* Handle rubout. Calls TermChar. */
 void far Rubout(void)
 {
     TermChar((char)8);

@@ -1,43 +1,44 @@
 /* Choose the branch for a key. */
 
 typedef struct {
-    char header[32];
-    void *cache;
+    char header[32];  /* Header */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
 } Index;
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
 } Key;
 
 typedef struct {
-    char key[8];
-    long child;
+    char key[8];  /* Key code */
+    long child;  /* Child page reference */
 } Branch;
 
 typedef struct {
-    long child, prev, next;
-    int count, level;
-    Branch entries[1];
+    long child, prev, next;  /* Child page reference, Link to the preceding entry, Link to the next entry */
+    int count, level;  /* Element count, Level */
+    Branch entries[1];  /* Entries */
 } Page;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *CacheRead(void *, long);
 extern int CacheRelease(void *, Page *);
 extern int IxScanPage(Index *, char *, int, long, Page *, int *);
 
+/* Choose the branch for a key. Uses CacheRead and CacheRelease. */
 long IxFollow(Index *index, Key *key, long number, int *slot)
 {
-    Page *page;
-    long child;
-    int status;
-    void *cache = index->file->cache;
+    Page *page;  /* Result from CacheRead */
+    long child;  /* Value returned to the caller */
+    int status;  /* Result from IxScanPage */
+    void *cache = index->file->cache;  /* Passed to CacheRead */
 
     if ((page = CacheRead(cache, number)) == 0) {
         IxError = 6;

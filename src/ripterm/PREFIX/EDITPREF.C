@@ -1,17 +1,17 @@
 /* Edit prefixes. */
 
-extern char PrefixOkRect[];
-extern char PrefixCtrl[];
-extern char PrefixCtrl6;
-extern char PrefixCtrl7;
-extern char PrefixCtrl8;
-extern char PrefixCtrl11;
-extern char PrefixCtrl12;
-extern char PrefixData;
-extern char PrefixTxtPrefixSuffixEditor[];
-extern char PrefixTxtModemPrefixSuffixE[];
-extern char PrefixTxtModemPrefixes[];
-extern char PrefixTxtModemSuffixes[];
+extern char PrefixOkRect[];  /* Referenced by EditPrefixes */
+extern char PrefixCtrl[];  /* Shared by EditPrefixes and GetPrefixes */
+extern char PrefixCtrl6;  /* Prefix ctrl 6 shared across routines */
+extern char PrefixCtrl7;  /* Prefix ctrl 7 shared across routines */
+extern char PrefixCtrl8;  /* Prefix ctrl 8 shared across routines */
+extern char PrefixCtrl11;  /* Prefix ctrl 11 shared across routines */
+extern char PrefixCtrl12;  /* Prefix ctrl 12 shared across routines */
+extern char PrefixData;  /* Prefix data shared across routines */
+extern char PrefixTxtPrefixSuffixEditor[];  /* Display text for EditPrefixes */
+extern char PrefixTxtModemPrefixSuffixE[];  /* Display text for EditPrefixes */
+extern char PrefixTxtModemPrefixes[];  /* Display text for EditPrefixes */
+extern char PrefixTxtModemSuffixes[];  /* Display text for EditPrefixes */
 extern int far bioskey();
 extern int far outtextxy();
 extern int far setcolor();
@@ -31,15 +31,18 @@ extern int far ShowButtons();
 extern int far LowMemory();
 extern int far ShowHelp();
 
+/* Local call target for BCC. The object joiner resolves GetPrefixes in its own module. */
 int far GetPrefixes() { }
+/* Local call target for BCC. The object joiner resolves PutPrefixes in its own module. */
 int far PutPrefixes() { }
 
+/* Edit prefixes. Uses GetPrefixes and CloseWindow. */
 void far EditPrefixes(void)
 {
-    int value, j, count;
+    int value, j, count;  /* Result from bioskey, Dispatch selector */
     int temp;
     int temp2;
-    char far *cursor;
+    char far *cursor;  /* Result from OpenWindow */
 
     GetPrefixes();
     if (!(cursor = (char far *)OpenWindow(10, 58, 620, 190, 7, 7, 13))) {

@@ -1,21 +1,21 @@
 /* Edit ports. */
 
-extern char far *ComPort;
-extern int PortNumber;
-extern char PortIrqs[];
-extern char LeaveDtr;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern char PorteditComPort1Ptr[];
-extern char PorteditInterrupt2Ptr[];
-extern char EditPortsTable[];
-extern char EditPortsTable2[];
-extern char PorteditTxtComPorts[];
-extern char PorteditFmtComDInterrupts[];
-extern int MaxY;
-extern int MaxX;
+extern char far *ComPort;  /* Com port shared across routines */
+extern int PortNumber;  /* Port number shared across routines */
+extern char PortIrqs[];  /* Referenced by EditPorts */
+extern char LeaveDtr;  /* Leave DTR shared across routines */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern char PorteditComPort1Ptr[];  /* Referenced by EditPorts */
+extern char PorteditInterrupt2Ptr[];  /* Referenced by EditPorts */
+extern char EditPortsTable[];  /* Referenced by EditPorts */
+extern char EditPortsTable2[];  /* Referenced by EditPorts */
+extern char PorteditTxtComPorts[];  /* Display text for EditPorts */
+extern char PorteditFmtComDInterrupts[];  /* Format template for EditPorts */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far memcmp();
 extern int far movmem();
 extern int far setviewport();
@@ -26,10 +26,11 @@ extern int far SetPortMode();
 extern int far ResetPortMode();
 extern int far StartPort();
 
+/* Edit ports. Uses Choose and StartPort. */
 void far EditPorts(void)
 {
-    int i, pos;
-    char buf[8];
+    int i, pos;  /* Result from Choose */
+    char buf[8];  /* Passed to memcmp */
     int temp;
 
     i = PortNumber;

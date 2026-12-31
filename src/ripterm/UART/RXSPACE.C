@@ -1,9 +1,10 @@
 /* Leave one slot free to tell a full ring from an empty one. */
 
+/* Leave one slot free to tell a full ring from an empty one. */
 long far RxSpace(char far *port)
 {
-    int count;
-    char far *uart;
+    int count;  /* Element count */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     count = (*(int far *)(uart + 12));

@@ -1,17 +1,17 @@
 /* Open upload. */
 
-extern int errno;
-extern char RecoveryOff;
-extern char DownloadDir[];
-extern long TransferPath;
-extern char UploadList[];
-extern long UploadTail;
-extern int XferwinValue4;
-extern int XferMode;
-extern char XferwinFmtSS[];
-extern char XferwinTxtW[];
-extern char XferwinTxtText[];
-extern char OpenUploadBuf[];
+extern int errno;  /* Shared by SysError and OpenUpload */
+extern char RecoveryOff;  /* Recovery off shared across routines */
+extern char DownloadDir[];  /* Download directory shared across routines */
+extern long TransferPath;  /* Shared by OpenDownload and OpenUpload */
+extern char UploadList[];  /* Upload list shared across routines */
+extern long UploadTail;  /* Upload tail shared across routines */
+extern int XferwinValue4;  /* Xferwin value 4 shared across routines */
+extern int XferMode;  /* Transfer mode shared across routines */
+extern char XferwinFmtSS[];  /* Format template for OpenDownload */
+extern char XferwinTxtW[];  /* Display text for OpenDownload */
+extern char XferwinTxtText[];  /* Display text for OpenDownload */
+extern char OpenUploadBuf[];  /* Working buffer used by OpenUpload */
 extern int far farfree();
 extern long far fopen();
 extern int far sprintf();
@@ -26,18 +26,20 @@ extern int far ListDelete();
 extern int far fnmerge();
 extern int far fnsplit();
 
+/* Local call target for BCC. The object joiner resolves SameFile in its own module. */
 int far SameFile() { }
 
+/* Open upload. Return TransferPath. */
 long far OpenUpload(long transfer, long path, long mode)
 {
     int i, j;
-    long offset;
-    long length;
-    char buf[4];
-    char buf2[10];
-    char buf3[6];
-    char far *ptr;
-    char buf4[66];
+    long offset;  /* Result from UniqueName */
+    long length;  /* Result from GetMemory */
+    char buf[4];  /* Working buffer */
+    char buf2[10];  /* Buffer 2 */
+    char buf3[6];  /* Buffer 3 */
+    char far *ptr;  /* Local copy of OpenUploadBuf */
+    char buf4[66];  /* Buffer 4 */
 
     i = 0;
     j = 0;

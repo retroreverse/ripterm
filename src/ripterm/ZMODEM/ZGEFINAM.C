@@ -1,12 +1,12 @@
 /* ZMODEM get file name. */
 
-extern char ZHeader[];
-extern char ZTxtGetfilenameSending[];
-extern char ZGetFileNameData[];
-extern char ZTxtGetfilenameErrorSe[];
-extern char ZTxtGetfilenameGoodZsi[];
-extern char ZTxtGetfilenameZsinitB[];
-extern char ZFmtGetfilenameFrameTy[];
+extern char ZHeader[];  /* Z header shared across routines */
+extern char ZTxtGetfilenameSending[];  /* Display text for ZGetFileName */
+extern char ZGetFileNameData[];  /* Referenced by ZGetFileName */
+extern char ZTxtGetfilenameErrorSe[];  /* Display text for ZGetFileName */
+extern char ZTxtGetfilenameGoodZsi[];  /* Display text for ZGetFileName */
+extern char ZTxtGetfilenameZsinitB[];  /* Display text for ZGetFileName */
+extern char ZFmtGetfilenameFrameTy[];  /* Format template for ZGetFileName */
 extern int far XferLog();
 extern int far RxEmpty();
 extern int far GetTimed();
@@ -15,9 +15,10 @@ extern int far ZReadHeader();
 extern int far ZPutHex(char far *, char, char far *);
 extern int far ZReadData();
 
+/* Handle the ZMODEM get file name step. Uses XferLog and RxEmpty. */
 int far ZGetFileName(char far *transfer)
 {
-    int i, pos;
+    int i, pos;  /* Result from ZReadData */
 
     do {
         XferLog(transfer, ZTxtGetfilenameSending);

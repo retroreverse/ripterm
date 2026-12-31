@@ -6,13 +6,14 @@ extern int far ParseVar();
 extern int far NextToken();
 extern char far *ExpandVar();
 
+/* Expand host variables and skip script names. Uses NextToken and ExpandVar. */
 char far *ExpandHost(char far *text, char far *dest, int limit)
 {
-    int used = 0;
-    char far *start;
-    char far *value;
-    char far *name;
-    volatile int length;
+    int used = 0;  /* Used */
+    char far *start;  /* Value returned to the caller */
+    char far *value;  /* Result from ExpandVar */
+    char far *name;  /* Passed to strlen */
+    volatile int length;  /* Result from strlen */
 
     if (!text || !dest)
         return 0;

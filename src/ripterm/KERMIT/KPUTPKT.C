@@ -1,6 +1,6 @@
 /* Frame a Kermit packet for transmission. */
 
-extern char KTxtErrorSendingBuffer[];
+extern char KTxtErrorSendingBuffer[];  /* Display text for KPutPacket */
 extern int far strlen();
 extern int far XferLog();
 extern int far EndXfer();
@@ -8,10 +8,11 @@ extern int far PutTimed();
 extern int far WriteTimed();
 extern int far KChecksum();
 
+/* Frame a Kermit packet for transmission. Uses KChecksum and XferLog. */
 int far KPutPacket(char far *transfer, char kind, int length, char far *buffer)
 {
     int i, j;
-    int length2;
+    int length2;  /* Result from WriteTimed */
 
     i = 0;
     (*(char far *)((*(char far * far *)(transfer + 32)) + i)) = 1;

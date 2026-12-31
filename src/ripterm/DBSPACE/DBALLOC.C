@@ -3,24 +3,25 @@
 #include <io.h>
 
 typedef struct {
-    void *next, *index;
-    int handle;
-    char info[22];
-    void *space;
+    void *next, *index;  /* Link to the next entry, Entry index */
+    int handle;  /* Resource handle */
+    char info[22];  /* Info */
+    void *space;  /* Space */
 } Database;
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far DbBestFit(void *, int *, long *);
 extern long far DbRemoveBlock(void *, int, long);
 extern long far DbSplitBlock(Database *, int, long, int, long);
 
+/* Handle allocate in the record database. Uses DbBestFit and DbSplitBlock. */
 long far DbAlloc(Database *db, int *size)
 {
-    int avail;
-    long pos;
-    int left;
-    long next;
-    int status;
+    int avail;  /* Avail */
+    long pos;  /* Value returned to the caller */
+    int left;  /* Left */
+    long next;  /* Result from lseek */
+    int status;  /* Result from DbBestFit */
 
     if (db->space) {
         status = DbBestFit(db->space, &avail, &pos);

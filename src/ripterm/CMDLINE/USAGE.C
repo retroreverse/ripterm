@@ -1,23 +1,25 @@
 /* Usage. */
 
-extern char CmdlineTxtLf[];
-extern char CmdlineTxtFormatRiptermEmnoz[];
-extern char CmdlineTxtEDisablesExtendedK[];
-extern char CmdlineTxtMDisablesAllMouseA[];
-extern char CmdlineTxtNParameterSuppress[];
-extern char CmdlineTxtOIndicatesYouAreAl[];
-extern char CmdlineTxtZDisablesZoomingWi[];
-extern char CmdlineTxtDEntryDialEntryUpo[];
-extern char CmdlineTxtPFileUsesAnAlterna[];
-extern char CmdlineTxtRFilePlayBackRipFi[];
-extern char CmdlineTxtSFileUsesAnAlterna[];
-extern char _streams[];
+extern char CmdlineTxtLf[];  /* Display text for Usage */
+extern char CmdlineTxtFormatRiptermEmnoz[];  /* Display text for Usage */
+extern char CmdlineTxtEDisablesExtendedK[];  /* Display text for Usage */
+extern char CmdlineTxtMDisablesAllMouseA[];  /* Display text for Usage */
+extern char CmdlineTxtNParameterSuppress[];  /* Display text for Usage */
+extern char CmdlineTxtOIndicatesYouAreAl[];  /* Display text for Usage */
+extern char CmdlineTxtZDisablesZoomingWi[];  /* Display text for Usage */
+extern char CmdlineTxtDEntryDialEntryUpo[];  /* Display text for Usage */
+extern char CmdlineTxtPFileUsesAnAlterna[];  /* Display text for Usage */
+extern char CmdlineTxtRFilePlayBackRipFi[];  /* Display text for Usage */
+extern char CmdlineTxtSFileUsesAnAlterna[];  /* Display text for Usage */
+extern char _streams[];  /* Streams shared across routines */
 extern int far clrscr();
 extern int far exit();
 extern int far fprintf();
 
+/* Local call target for BCC. The object joiner resolves Banner in its own module. */
 int far Banner() { }
 
+/* Print the command-line syntax. */
 void far Usage(int value)
 {
     clrscr();

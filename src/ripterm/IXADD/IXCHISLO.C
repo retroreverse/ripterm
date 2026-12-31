@@ -1,8 +1,9 @@
 /* Index child slot. */
 
-extern int IxErrorSite;
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxChild();
 
+/* Handle child slot in the index tree. Calls IxChild. */
 int far IxChildSlot(long index, char far *page, int key, char far *slot)
 {
     if ((*(int far *)(page + 12)) > key) {

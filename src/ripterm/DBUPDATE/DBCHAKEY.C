@@ -1,22 +1,22 @@
 /* Update the affected indexes after changing a record. */
 
 typedef struct {
-    char far *data;
-    int limit, length;
+    char far *data;  /* Payload */
+    int limit, length;  /* Upper bound, Data length */
 } KeyBuffer;
 
 typedef struct Key {
-    struct Key far *next;
-    int type;
-    long field;
-    void far *index;
-    char info[10];
-    int state;
-    long position;
+    struct Key far *next;  /* Link to the next entry */
+    int type;  /* Type code */
+    long field;  /* Field */
+    void far *index;  /* Entry index */
+    char info[10];  /* Info */
+    int state;  /* State */
+    long position;  /* Position */
 } Key;
 
-extern KeyBuffer DbKeyBuf;
-extern int DbKeyLimit, DbError;
+extern KeyBuffer DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit, DbError;  /* Used together in DbAddKey */
 extern void far farfree();
 extern KeyBuffer far *malloc();
 extern int far DbKeyType();
@@ -24,14 +24,15 @@ extern int far DbPackKey();
 extern int far IxCurrent();
 extern int far IxChange();
 
+/* Update the affected indexes after changing a record. Uses DbPackKey and DbKeyType. */
 int far DbChangeKeys(char far *db, long oldRecord, long oldPos, long newRecord,
                      long newPos)
 {
-    int status, result;
-    long position;
+    int status, result;  /* Value returned to the caller, Result from IxCurrent */
+    long position;  /* Position */
     Key far *key;
-    KeyBuffer far *before;
-    KeyBuffer far *after;
+    KeyBuffer far *before;  /* Before */
+    KeyBuffer far *after;  /* Result from malloc */
 
     before = &DbKeyBuf;
     if (!(after = malloc(DbKeyLimit + sizeof(KeyBuffer)))) {

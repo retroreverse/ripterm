@@ -1,11 +1,12 @@
 /* Database new index. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern long far malloc();
 
+/* Handle new index in the record database. Calls malloc. */
 long far DbNewIndex(void)
 {
-    char far *cursor;
+    char far *cursor;  /* Result from malloc */
 
     if (!(cursor = (char far *)malloc(30))) {
         DbError = 5;

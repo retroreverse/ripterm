@@ -1,8 +1,9 @@
 /* Look for another marked number, wrapping at the end. */
 
-extern char Marked[], PhoneEntry[];
+extern char Marked[], PhoneEntry[];  /* Used together in Dial */
 extern int far ReadEntry();
 
+/* Look for another marked number, wrapping at the end. Calls ReadEntry. */
 int far NextNumber(int current)
 {
     int i;

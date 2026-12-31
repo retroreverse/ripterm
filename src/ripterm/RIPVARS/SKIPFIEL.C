@@ -1,5 +1,6 @@
 /* Skip field. */
 
+/* Determine the skip field. Called by HostChoice. */
 long far SkipField(char far *text)
 {
     if (text) {

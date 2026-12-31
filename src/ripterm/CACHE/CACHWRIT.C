@@ -1,31 +1,32 @@
 /* Write a page now or mark it for a later flush. */
 
 typedef struct {
-    void *next;
-    int handle;
-    void *cache;
-    int pageSize;
+    void *next;  /* Link to the next entry */
+    int handle;  /* Resource handle */
+    void *cache;  /* Cache */
+    int pageSize;  /* Page size */
 } CacheFile;
 
 typedef struct {
-    void *next, *prev;
-    int locks;
-    long pos;
-    int handle, flags, dirty;
-    void *owner;
+    void *next, *prev;  /* Link to the next entry, Link to the preceding entry */
+    int locks;  /* Locks */
+    long pos;  /* Current position */
+    int handle, flags, dirty;  /* Resource handle, Option bits, Dirty */
+    void *owner;  /* Owner */
 } Page;
 
-extern void *CacheFiles, *CacheList;
-extern int CacheError;
+extern void *CacheFiles, *CacheList;  /* Used together in CacheFlush */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far ChainFind(void **, void *);
 extern void far CacheTouch(void *, Page *);
 
 extern int far WritePage(long, int, int, void *);
 
+/* Write a page now or mark it for a later flush. Uses ChainFind and CacheTouch. */
 int far CacheWrite(CacheFile *file, void *data, int flush)
 {
-    Page *page;
-    void *cache;
+    Page *page;  /* Page */
+    void *cache;  /* Passed to CacheTouch */
 
     if (!ChainFind(&CacheFiles, file)) {
         CacheError = 8;

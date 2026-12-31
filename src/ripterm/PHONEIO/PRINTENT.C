@@ -1,25 +1,26 @@
 /* Print entry. */
 
-extern char far *HostBuffer;
-extern int PrintListMode;
-extern char PhoneioFmtD[];
-extern char PrintEntryValue[];
-extern char PhoneioTxtBlank[];
-extern char PhoneioFmt2020S2020S6LdDCDD4[];
-extern char PhoneioFmt2D[];
-extern char PhoneioFmt02D[];
-extern char PhoneioFmtHostName2424STelep[];
-extern int KeyCode;
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern int PrintListMode;  /* Shared by PrintDirectory and PrintEntry */
+extern char PhoneioFmtD[];  /* Format template for PrintEntry */
+extern char PrintEntryValue[];  /* Referenced by PrintEntry */
+extern char PhoneioTxtBlank[];  /* Display text for PrintEntry */
+extern char PhoneioFmt2020S2020S6LdDCDD4[];  /* Format template for PrintEntry */
+extern char PhoneioFmt2D[];  /* Format template for PrintEntry */
+extern char PhoneioFmt02D[];  /* Format template for PrintEntry */
+extern char PhoneioFmtHostName2424STelep[];  /* Format template for PrintEntry */
+extern int KeyCode;  /* Key code shared across routines */
 extern int far bioskey();
 extern int far sprintf();
 extern int far strlen();
 extern long far Format();
 
+/* Print entry. Calls Format. */
 int far PrintEntry(long entry, char far *dest)
 {
-    int value, j;
-    char buf[4];
-    char buf2[2];
+    int value, j;  /* Result from strlen */
+    char buf[4];  /* Working buffer */
+    char buf2[2];  /* Passed to sprintf */
 
     if ((*(int far *)(dest + 76))) {
         sprintf(buf2, PhoneioFmtD, (((*(int far *)(dest + 76)) >> 9) & 127) +

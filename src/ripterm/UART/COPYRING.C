@@ -1,29 +1,30 @@
 /* Program the baud divisor and line format. */
 
 typedef struct Uart {
-    struct Uart far *next;
-    void far *handler;
-    int tag, base, head, tail, vector, status;
-    int mask, ready, paused, fifo, burst, trigger;
-    char input[4096];
+    struct Uart far *next;  /* Link to the next entry */
+    void far *handler;  /* Handler */
+    int tag, base, head, tail, vector, status;  /* Record tag, Base address, Queue head, Queue tail, Vector, Operation status */
+    int mask, ready, paused, fifo, burst, trigger;  /* Bit selection mask, Ready, Paused, FIFO, Burst, Trigger */
+    char input[4096];  /* Input buffer */
 } Uart;
 
 typedef struct {
-    Uart far *uart;
-    void far *driver;
-    int number, error;
-    long timeout;
-    unsigned count;
+    Uart far *uart;  /* Serial controller state */
+    void far *driver;  /* Driver */
+    int number, error;  /* Entry number, Error code */
+    long timeout;  /* Timeout limit */
+    unsigned count;  /* Element count */
 } Port;
 
 extern int far PortIn();
 extern void far PortOut();
 extern int far toupper();
 
+/* Program the baud divisor and line format. Calls PortOut. */
 int far CopyRing(Port far *port, long baud, char parity, int bits, int stops)
 {
-    int line, divisor;
-    Uart far *uart = port->uart;
+    int line, divisor;  /* Current line, Divisor */
+    Uart far *uart = port->uart;  /* Serial controller state */
 
     if (!uart->base)
         return -6;

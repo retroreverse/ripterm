@@ -1,16 +1,17 @@
 /* Cache done. */
 
-extern char CacheList[];
-extern int CacheError;
+extern char CacheList[];  /* Cache list shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far farfree();
 extern int far WritePage();
 extern int far ChainFind();
 extern int far ChainRemove();
 
+/* Determine the cache done. Uses ChainFind and ChainRemove. */
 int far CacheDone(char far *cache)
 {
-    char far *pagePtr;
-    long offset;
+    char far *pagePtr;  /* Address of the index page */
+    long offset;  /* Displacement */
 
     if (!(ChainFind(CacheList, cache))) {
         CacheError = 1;

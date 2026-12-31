@@ -1,21 +1,22 @@
 /* Unique name. */
 
-extern char XferwinFmt03D[];
-extern char UniqueNameBuf[];
+extern char XferwinFmt03D[];  /* Format template for UniqueName */
+extern char UniqueNameBuf[];  /* Working buffer used by UniqueName */
 extern int far access();
 extern int far sprintf();
 extern int far strlen();
 extern int far fnmerge();
 extern int far fnsplit();
 
+/* Determine the unique name. Uses access and fnmerge. */
 long far UniqueName(long path)
 {
-    char drive[4];
-    char name[10];
-    char ext[6];
-    int serial;
-    int len;
-    char pathBuf[66];
+    char drive[4];  /* Drive */
+    char name[10];  /* Name string */
+    char ext[6];  /* Passed to strlen */
+    int serial;  /* Result from fnsplit */
+    int len;  /* Data length */
+    char pathBuf[66];  /* Path buffer */
 
     if (!(access(path, 0)) && ((unsigned)(strlen(path))) <= 127) {
         serial = fnsplit(path, drive, pathBuf, name, ext);

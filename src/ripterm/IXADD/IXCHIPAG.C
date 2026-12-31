@@ -1,15 +1,16 @@
 /* Index child page. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle child page in the index tree. Calls CacheRead and CacheRelease. */
 int far IxChildPage(char far *index, char far *page, int key, char far *slot,
     char far *size)
 {
-    char far *pagePtr;
-    long offset;
+    char far *pagePtr;  /* Result from CacheRead */
+    long offset;  /* Passed to CacheRead */
 
     offset = (*(long far *)((*(char far * far *)(index + 4)) + 32));
     (*(int far *)slot) = key - 1;

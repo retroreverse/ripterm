@@ -1,7 +1,8 @@
 /* Check the string for special button characters. */
 
-extern char ButtonData[];
+extern char ButtonData[];  /* Shared by DrawButton and ScanParam */
 
+/* Check the string for special button characters. Called by DrawButton. */
 int far ScanParam(char far *text)
 {
     while ((*(char far *)text) != 0) {

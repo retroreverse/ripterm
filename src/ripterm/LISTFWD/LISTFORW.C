@@ -1,8 +1,9 @@
 /* Forward list offset. */
 
+/* List forward. */
 long far ListForward(char far *node, long count)
 {
-    long offset;
+    long offset;  /* Displacement */
 
     if (!node) {
         return 0L;

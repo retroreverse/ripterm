@@ -1,5 +1,6 @@
 /* Point each field at its string in the record buffer. */
 
+/* Handle unpack in the record database. Called by DbLoad and DbRead. */
 void far DbUnpack(char far *buffer, int length, char far *fields, int count)
 {
     int i;

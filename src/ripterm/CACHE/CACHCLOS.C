@@ -1,16 +1,17 @@
 /* Cache close. */
 
-extern char CacheFiles[];
-extern int CacheError;
+extern char CacheFiles[];  /* Cache files shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far close();
 extern int far farfree();
 extern int far CacheFlush();
 extern int far ChainRemove();
 
+/* Close cache. Calls CacheFlush and ChainRemove. */
 int far CacheClose(char far *cache)
 {
-    int result;
-    char far *pagePtr;
+    int result;  /* Value returned to the caller */
+    char far *pagePtr;  /* Address of the index page */
 
     if ((CacheFlush(cache)) != 1) {
         close((*(int far *)(cache + 4)));

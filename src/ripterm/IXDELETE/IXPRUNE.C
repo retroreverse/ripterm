@@ -1,12 +1,13 @@
 /* Index prune. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxRemoveChild();
 extern int far IxDeletePage();
 extern long far IxFollow();
 extern int far IxChild();
 
+/* Remove an empty index page and detach it from its parent. */
 int far IxPrune(index, key, page, parent, slot)
     long index;
     long key;
@@ -14,10 +15,10 @@ int far IxPrune(index, key, page, parent, slot)
     long parent;
     int slot;
 {
-    int result2;
+    int result2;  /* Result from IxDeletePage */
     int result;
-    long slotNo;
-    long child;
+    long slotNo;  /* Result from IxFollow */
+    long child;  /* Child page reference */
 
     if ((slotNo = IxFollow(index, key, page, (char far *)&result)) == (-1L)) {
         return -1;

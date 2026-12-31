@@ -1,13 +1,13 @@
 /* Count the space added on the left side of a split. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 #define LEAF(i) (((LeafEntry far *)(page + 16))[i])
@@ -15,10 +15,11 @@ typedef struct {
 
 extern int far IxKeySize();
 
+/* Count the space added on the left side of a split. Calls IxKeySize. */
 int far IxLeftSize(void far *index, char far *key, char far *page, int insert,
                    register int slot)
 {
-    int size;
+    int size;  /* Value returned to the caller */
 
     if (*(long far *)page == -1L) {
         size = sizeof(LeafEntry);

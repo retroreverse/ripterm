@@ -4,17 +4,17 @@
 
 #pragma option -a-
 typedef struct {
-    int left, top, right, bottom;
-    char style[11];
-    char far *text;
-    char state[49];
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
+    char style[11];  /* Style */
+    char far *text;  /* Text buffer */
+    char state[49];  /* State */
 } MouseField;
 #pragma option -a.
 
-extern MouseField far *Buttons;
-extern unsigned MessageBuf, MessageSeg;
-extern unsigned char ButtonCount;
-extern char InfoFmtD[], InfoFmtDNone[], InfoFmtTotalMouseFieldsD[];
+extern MouseField far *Buttons;  /* Buttons shared across routines */
+extern unsigned MessageBuf, MessageSeg;  /* Used together in CopyFile */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char InfoFmtD[], InfoFmtDNone[], InfoFmtTotalMouseFieldsD[];  /* Used together in MouseFields */
 extern void far bar(), rectangle(), setcolor(), setfillstyle();
 extern void far setlinestyle(), settextstyle(), setwritemode();
 extern int far sprintf(), textheight(), textwidth();
@@ -23,9 +23,10 @@ extern void far JustifyLeft(), ColorText(), ShowMouse(), HideMouse(),
 
 #define Label ((char far *)MK_FP(MessageSeg, MessageBuf))
 
+/* Process field events for the mouse dialog. Uses HideMouse and ShowMouse. */
 void far MouseFields(void)
 {
-    int i, x, y, width;
+    int i, x, y, width;  /* Result from textwidth */
 
     HideMouse();
     setwritemode(1);

@@ -1,3 +1,3 @@
 /* Index page links. */
 
-int IxErrorSite;
+int IxErrorSite;  /* Used by IxAddBuffers and IxDropBuffers */

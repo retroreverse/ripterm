@@ -1,10 +1,11 @@
 /* Restore status. */
 
-extern int StatusCovered;
-extern long StatusImage;
-extern int MaxY;
+extern int StatusCovered;  /* Status covered shared across routines */
+extern long StatusImage;  /* Shared by RestoreStatus and SaveStatus */
+extern int MaxY;  /* Maximum y shared across routines */
 extern int far putimage();
 
+/* Restore status. Calls putimage. */
 void far RestoreStatus(void)
 {
     if (StatusImage && !StatusCovered) {

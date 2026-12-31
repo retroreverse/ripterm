@@ -4,23 +4,24 @@
 #include <bios.h>
 
 typedef struct {
-    long number;
-    char far *text;
+    long number;  /* Entry number */
+    char far *text;  /* Text buffer */
 } Line;
 
 typedef struct Entry {
-    struct Entry far *next, far *prev;
-    Line far *line;
+    struct Entry far *next, far *prev;  /* Link to the next entry, Link to the preceding entry */
+    Line far *line;  /* Current line */
 } Entry;
 
-extern int KeyCode;
+extern int KeyCode;  /* Key code shared across routines */
 
+/* Print scrollback lines until stopped by Escape. Uses bioskey and output. */
 int far OutputHistory(int (far *output)(int), Entry far *entry, long count)
 {
-    int i, ok = 1;
+    int i, ok = 1;  /* Value returned to the caller */
     long row;
-    int length;
-    Line far *line;
+    int length;  /* Result from strlen */
+    Line far *line;  /* Current line */
 
     for (row = 0; row < count && entry; ++row) {
         if (((KeyCode = bioskey(1)) & 255) == 27) {

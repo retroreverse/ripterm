@@ -1,18 +1,19 @@
 /* Database delete key. */
 
-extern long DbKeyBuf;
-extern int DbKeyLimit;
-extern int DbKeyLen;
-extern int DbError;
+extern long DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit;  /* Database key limit shared across routines */
+extern int DbKeyLen;  /* Database key length shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbKeyType();
 extern int far DbPackKey();
 extern int far IxCurrent();
 extern int far IxDelete();
 
+/* Delete database key. Uses DbPackKey and DbKeyType. */
 int far DbDeleteKey(char far *db, long record, long field)
 {
-    int value;
-    char buf[4];
+    int value;  /* Result from IxCurrent */
+    char buf[4];  /* Working buffer */
 
     if ((DbKeyLen = DbPackKey(db, record, DbKeyBuf, DbKeyLimit)) == (-1)) {
         return -1;

@@ -1,14 +1,15 @@
 /* Read block no. */
 
-extern char XyFmtBadBlockNumbers02X[];
+extern char XyFmtBadBlockNumbers02X[];  /* Format template for ReadBlockNo */
 extern int far XferLog();
 extern int far WaitInput();
 extern int far GetTimed();
 extern int far SendNak();
 
+/* Read block no. Uses GetTimed and XferLog. */
 int far ReadBlockNo(char far *transfer)
 {
-    int value, pos;
+    int value, pos;  /* Result from GetTimed */
 
     value = GetTimed((*(long far *)(transfer + 40)), 1000L);
     pos = GetTimed((*(long far *)(transfer + 40)), 1000L);

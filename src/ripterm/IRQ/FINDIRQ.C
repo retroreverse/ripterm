@@ -1,8 +1,9 @@
 /* Find IRQ. */
 
-extern char far IrqTable[];
-extern char far IrqVector[];
+extern char far IrqTable[];  /* IRQ table shared across routines */
+extern char far IrqVector[];  /* IRQ vector shared across routines */
 
+/* Find IRQ. Called by HookUart and RestoreUart. */
 long far FindIrq(int vector)
 {
     int i;

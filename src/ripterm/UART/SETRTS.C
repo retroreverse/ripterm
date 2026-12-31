@@ -3,10 +3,11 @@
 extern int far PortIn();
 extern int far PortOut();
 
+/* Change RTS without disturbing DTR. Calls PortIn and PortOut. */
 int far SetRts(char far *port, int value)
 {
-    int status;
-    char far *uart;
+    int status;  /* Result from PortIn */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     status = PortIn((*(int far *)(uart + 10)) + 4);

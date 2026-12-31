@@ -1,16 +1,17 @@
 /* Database read spec. */
 
-extern char DbspaceFlag;
-extern int DbError;
+extern char DbspaceFlag;  /* Shared by DbKeySpec and DbReadSpec */
+extern int DbError;  /* Database error shared across routines */
 extern int far IxReadKey();
 extern int far IxKeyLength();
 extern int far IxNext();
 
+/* Read database spec. Uses IxNext and IxReadKey. */
 int far DbReadSpec(long db, char far *record, int field, long length, char
     far *pos)
 {
-    int value;
-    char buf[4];
+    int value;  /* Result from IxNext */
+    char buf[4];  /* Working buffer */
 
     if ((value = IxNext(db, buf)) == 1) {
         (*(int far *)pos) = (*(int *)buf);

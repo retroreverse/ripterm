@@ -2,6 +2,7 @@
 
 #include "RIPTYPES.H"
 
+/* Find the next edit field, wrapping at the end. Called by DoDialog. */
 int far NextButton(int count, int current, DialogButton far *buttons)
 {
     int i;

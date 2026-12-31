@@ -2,6 +2,7 @@
 
 extern unsigned far strlen();
 
+/* Determine the port string. Calls strlen. */
 int far PortString(char far *port, long text, int endChar)
 {
     (*(int far *)(port + 16)) = 0;

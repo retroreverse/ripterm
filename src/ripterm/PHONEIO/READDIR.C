@@ -1,18 +1,20 @@
 /* Read directory. */
 
-extern int PhoneioValue;
-extern char PhoneioFmtCantSeekSRecordD[];
-extern char PhoneioFmtErrorReadingRecord[];
+extern int PhoneioValue;  /* Shared by CopyEntries and ReadDirectory */
+extern char PhoneioFmtCantSeekSRecordD[];  /* Format template for ReadDirectory */
+extern char PhoneioFmtErrorReadingRecord[];  /* Format template for ReadDirectory */
 extern long far lseek();
 extern int far read();
 extern int far Message();
 
+/* Local call target for BCC. The object joiner resolves EntryUsed in its own module. */
 int far EntryUsed() { }
 
+/* Read directory. Calls Message and EntryUsed. */
 int far ReadDirectory(long path, int handle)
 {
     int i;
-    char buf[100];
+    char buf[100];  /* Passed to EntryUsed */
 
     i = 0;
     do {

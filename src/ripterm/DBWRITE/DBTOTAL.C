@@ -1,5 +1,6 @@
 /* Database total. */
 
+/* Handle total in the record database. Called by DbResize and DbStore. */
 int far DbTotal(char far *lengths, int count)
 {
     int i, j;

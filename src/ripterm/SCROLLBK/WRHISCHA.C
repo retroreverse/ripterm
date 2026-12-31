@@ -1,10 +1,11 @@
 /* Write history char. */
 
-extern long HistoryFile;
-extern char ScrollbkTxtErrorWritingFile[];
+extern long HistoryFile;  /* History file shared across routines */
+extern char ScrollbkTxtErrorWritingFile[];  /* Display text for WriteHistoryChar */
 extern int far fputc();
 extern int far Message();
 
+/* Write history character. Calls Message. */
 int far WriteHistoryChar(int ch)
 {
     if (!HistoryFile) {

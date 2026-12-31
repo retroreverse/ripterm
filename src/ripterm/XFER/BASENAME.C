@@ -2,9 +2,10 @@
 
 extern long far strrchr();
 
+/* Determine the base name. Calls strrchr. */
 long far BaseName(long path)
 {
-    char far *ptr;
+    char far *ptr;  /* Result from strrchr */
 
     ptr = (char far *)strrchr(path, 92);
     if (ptr) {

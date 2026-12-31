@@ -1,14 +1,15 @@
 /* ZMODEM read char. */
 
-extern char ZTxtReadbyteRemoteEndS[];
+extern char ZTxtReadbyteRemoteEndS[];  /* Display text for ZReadChar */
 extern int far XferLog();
 extern int far AbortXfer();
 extern int far RxEmpty();
 extern int far GetTimed();
 
+/* Handle the ZMODEM read character step. Uses RxEmpty and XferLog. */
 int far ZReadChar(char far *transfer)
 {
-    int result;
+    int result;  /* Result from GetTimed */
 
     (*(int far *)(transfer + 67)) = 0;
     if (RxEmpty((*(long far *)(transfer + 40))) && AbortXfer(transfer)) {

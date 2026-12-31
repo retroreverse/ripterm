@@ -24,6 +24,7 @@ _DATA ends
 SWAP_TEXT segment byte public 'CODE'
     assume   cs:SWAP_TEXT, ds:DGROUP
     public   _SwapStub
+; Transfer control to the resident swapper.
 _SwapStub label near
     public   _SwapExec
     call     near ptr getDosVector
@@ -83,23 +84,23 @@ moveStub:
     nop
 enterStub:
     db       0eah, 0, 0, 0, 0   ; far jump to relocated code
-firstMcb label word
+firstMcb label word  ; First DOS memory control block
     db       2 dup (0)
-stubSegment label word
+stubSegment label word  ; Stub segment
     db       2 dup (0)
-arenaEnd label word
+arenaEnd label word  ; Arena end
     db       2 dup (0)
-stackSegment label word
+stackSegment label word  ; Stack segment
     db       6 dup (0)
-stubFlags label word
+stubFlags label word  ; Stub flags
     db       249, 0
-execBlock label word
+execBlock label word  ; Exec block
     db      0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0
     db      0, 0, 0, 0, 0, 0, 0, 0
     db       24 dup (0)
     db       24 dup (0)
     db       18 dup (0)
-commandTail label word
+commandTail label word  ; DOS command line passed to the child
     db      0, '/C ', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     db      0, 0
     db       24 dup (0)
@@ -107,9 +108,9 @@ commandTail label word
     db       24 dup (0)
     db       24 dup (0)
     db       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13
-savedSS label word
+savedSS label word  ; Stack segment before the swap
     db       2 dup (0)
-savedSP label word
+savedSP label word  ; Stack pointer before the swap
     db       2 dup (0)
 runChild:
     push     bp
@@ -134,9 +135,9 @@ childDone:
     pop      ds
     pop      bp
     ret
-oldDos label word
+oldDos label word  ; Saved DOS vector offset
     db       2 dup (0)
-oldDosSeg label word
+oldDosSeg label word  ; Saved DOS vector segment
     db       2 dup (0)
 trapExit:
     pushf
@@ -172,57 +173,57 @@ restoreDosVector:
     int      21h
     pop      ds
     ret
-execArgs label word
+execArgs label word  ; Exec arguments
     db       2 dup (0)
-argOffset label word
+argOffset label word  ; Argument offset
     db       2 dup (0)
-argSegment label word
+argSegment label word  ; Argument segment
     db       2 dup (0)
-rangeStart label word
+rangeStart label word  ; Range start
     db       4 dup (0)
-rangeEnd label word
+rangeEnd label word  ; Range end
     db       4 dup (0)
-srcBlock label word
+srcBlock label word  ; Source memory block
     db       4 dup (0)
-destBlock label word
+destBlock label word  ; Destination memory block
     db       4 dup (0)
-swapMask label word
+swapMask label word  ; Swap mask
     db       'ESAAAAAA.$$$', 0
-swapFile label word
+swapFile label word  ; Swap file
     db      0, ':\', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     db      0, 0
     db       24 dup (0)
     db       24 dup (0)
     db       9 dup (0)
-diskBuf label word
+diskBuf label word  ; Buffer for disk transfers
     db       6 dup (0)
-storeHandle label word
+storeHandle label word  ; Store handle
     db       2 dup (0)
-pageOffset label word
+pageOffset label word  ; Page offset
     db       2 dup (0)
-chunkLeft label word
+chunkLeft label word  ; Bytes left in the current chunk
     db       2 dup (0)
-storePos label word
+storePos label word  ; Store position
     db       2 dup (0)
-storePosHi label word
+storePosHi label word  ; Store position hi
     db       2 dup (0)
-pageFrame label word
+pageFrame label word  ; EMS page frame
     db       2 dup (0)
-xmsDriver label word
+xmsDriver label word  ; XMS driver
     db       2 dup (0)
-xmsSegment label word
+xmsSegment label word  ; XMS segment
     db       2 dup (0)
-storeType label word
+storeType label word  ; Store type
     db       1 dup (0)
-returnMode label word
+returnMode label word  ; Return mode
     db       1 dup (0)
-exitCode label word
+exitCode label word  ; Child process exit status
     db       1 dup (0)
-execState label word
+execState label word  ; Exec state
     db       1 dup (0)
-execResult label word
+execResult label word  ; Exec result
     db       2 dup (0)
-xmsMove label word
+xmsMove label word  ; XMS block move descriptor
     db       16 dup (0)
 moveEms:
     push     ds
@@ -624,7 +625,7 @@ again10:
     db       'SSSSSSSSSSSSSSSSSSSSSSSS'
     db       'SSSSSSSSSSSSSSSSSSSSSSSS'
     db       'SSSSSSSSSSSSSSSSSSSSSSSS'
-stubEnd label word
+stubEnd label word  ; End of resident swap code
     db       1 dup (0)
 residentEnd:
     nop
@@ -917,6 +918,7 @@ clearReg:
     call     near ptr splitPage
     pop      bp
     retf
+; Swap out the terminal while running an external program.
 _SwapExec label far
     push     bp
     mov      bp, sp
@@ -1902,7 +1904,7 @@ transferScreen:
     call     near ptr diskIO
     pop      ds
     ret
-screenLength label word
+screenLength label word  ; Screen length
     db       1 dup (0)
     inc      ax
 readDisk:
@@ -2326,7 +2328,7 @@ again39:
 portIO2:
     out      dx, al
     ret
-videoParams label word
+videoParams label word  ; Video params
     db       1 dup (0)
     xor      ax, 2d01h
     add      ch, byte ptr ds:again11+4

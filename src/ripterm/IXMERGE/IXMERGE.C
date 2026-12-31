@@ -1,18 +1,19 @@
 /* Merge a page with its neighbor. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxReleasePage();
 extern int far IxJoinPages();
 extern long far CacheRead();
 extern int far CacheWrite();
 extern int far CacheRelease();
 
+/* Merge a page with its neighbor. Uses CacheRead and CacheWrite. */
 int far IxMerge(char far *index, long number)
 {
-    int count;
-    char far *page;
-    long cache;
+    int count;  /* Element count */
+    char far *page;  /* Result from CacheRead */
+    long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     if (!(page = (char far *)CacheRead(cache, number))) {

@@ -2,8 +2,8 @@
 
 #include "RIPTYPES.H"
 
-extern int EditWidth;
-extern int EditHeight;
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far bioskey();
 extern int far outtextxy();
 extern int far setcolor();
@@ -27,23 +27,24 @@ extern int far LabelSize();
 
 #include <stdarg.h>
 
-extern int MaxX, MaxY;
-extern char MessageTxtOk[], MessageTxtHelp[];
+extern int MaxX, MaxY;  /* Used together in AsciiStatus */
+extern char MessageTxtOk[], MessageTxtHelp[];  /* Used together in Message */
 extern int far vsprintf();
 
+/* Show a message with an optional help button. Uses LabelSize and CloseWindow. */
 void far Message(int help, char far *format, ...)
 {
-    char far *window;
-    int x, y, mouseX, mouseY;
-    int right, okWidth, helpWidth, pressed;
-    char far *ok = MessageTxtOk;
-    char far *more = MessageTxtHelp;
+    char far *window;  /* Result from OpenWindow */
+    int x, y, mouseX, mouseY;  /* Passed to GetMouse, Mouse y */
+    int right, okWidth, helpWidth, pressed;  /* Right, Ok width, Help width, Pressed */
+    char far *ok = MessageTxtOk;  /* Local copy of MessageTxtOk */
+    char far *more = MessageTxtHelp;  /* Local copy of MessageTxtHelp */
     va_list args;
-    int labelWidth;
-    volatile int top;
-    DialogButton buttons[2];
-    char prompt[80];
-    int length, width, height, left, gap, labelX, key, answer;
+    int labelWidth;  /* Result from textwidth */
+    volatile int top;  /* Top */
+    DialogButton buttons[2];  /* Buttons */
+    char prompt[80];  /* Passed to vsprintf */
+    int length, width, height, left, gap, labelX, key, answer;  /* length, width, height, left, gap, label x, key, answer */
 
     va_start(args, format);
     vsprintf(prompt, format, args);

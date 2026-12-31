@@ -5,20 +5,22 @@
 #include <dos.h>
 #include <conio.h>
 
-extern unsigned MessageBuf, MessageSeg;
-extern char MovedataTxtDeviceName[], MovedataTxtRb[], MovedataTxtCantRead[];
-extern char MovedataTxtWb[], MovedataTxtCantWrite[];
-extern char MovedataFmtReadErrorCurD[], MovedataFmtWriteErrorCurD[];
+extern unsigned MessageBuf, MessageSeg;  /* Used together in CopyFile */
+extern char MovedataTxtDeviceName[], MovedataTxtRb[], MovedataTxtCantRead[];  /* Used together in CopyFile */
+extern char MovedataTxtWb[], MovedataTxtCantWrite[];  /* Used together in CopyFile */
+extern char MovedataFmtReadErrorCurD[], MovedataFmtWriteErrorCurD[];  /* Used together in CopyFile */
 extern int far CheckPath();
 extern void far NeedMemory();
 
+/* Copy a data file and carry its DOS date and time across. Called by MoveFont and
+   MoveIcon. */
 int far CopyFile(char far *source, char far *dest)
 {
-    int size, ok = 1;
-    FILE far *in, far *out;
-    long length, block, blocks;
-    int tail;
-    unsigned date, time;
+    int size, ok = 1;  /* Storage size, Value returned to the caller */
+    FILE far *in, far *out;  /* Result from fopen */
+    long length, block, blocks;  /* Result from filelength, Blocks */
+    int tail;  /* Queue tail */
+    unsigned date, time;  /* Date, Time */
 
     NeedMemory();
     if (CheckPath(source)) {

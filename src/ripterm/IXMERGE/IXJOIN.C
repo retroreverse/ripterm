@@ -3,6 +3,7 @@
 extern int far IxRoom();
 extern int far IxJoinSize();
 
+/* Join index. Calls IxRoom and IxJoinSize. */
 int far IxJoin(long index, long page, long key)
 {
     int temp;

@@ -6,26 +6,27 @@
 #include <stat.h>
 
 typedef struct {
-    int left, top, width, height;
-    char frame[8];
-    void *image[4];
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
+    char frame[8];  /* Frame */
+    void *image[4];  /* Image */
     struct {
-        int top, bottom;
+        int top, bottom;  /* Top, Bottom */
     } strip[4];
-    unsigned size[4];
-    char title[6];
-    char name[1];
+    unsigned size[4];  /* Storage size */
+    char title[6];  /* Title */
+    char name[1];  /* Name string */
 } Window;
 
-extern unsigned WorkBuf, WorkSeg;
-extern char WindowTxtErrorClipPaneBuffe[], WindowFmtErrorWritingTempFi[];
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
+extern char WindowTxtErrorClipPaneBuffe[], WindowFmtErrorWritingTempFi[];  /* Used together in WritePanes */
 extern void Message(int, char *, ...);
 extern void HideMouse(void);
 extern void GetImage(int, int, int, int, unsigned, unsigned);
 
+/* Save the strips of a window in a temporary file. Uses Message and HideMouse. */
 int WritePanes(Window *win)
 {
-    int left, right, i, file;
+    int left, right, i, file;  /* Passed to GetImage, Right, Result from open */
 
     left = win->left;
     right = win->left + win->width - 1;

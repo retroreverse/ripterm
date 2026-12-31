@@ -1,9 +1,9 @@
 /* Open help. */
 
-extern char far *HelpFile;
-extern int HelpOffsets;
-extern char HelpFmtCantOpenFileS[];
-extern char HelpTxtCantReadHelpFile[];
+extern char far *HelpFile;  /* Help file shared across routines */
+extern int HelpOffsets;  /* Shared by OpenHelp and ReadHelp */
+extern char HelpFmtCantOpenFileS[];  /* Format template for OpenHelp */
+extern char HelpTxtCantReadHelpFile[];  /* Display text for OpenHelp */
 extern int far open();
 extern long far GetMemory();
 extern int far CheckPath();
@@ -11,6 +11,7 @@ extern int far read();
 extern int far Message();
 extern int far ErrorBox();
 
+/* Open help. Return HelpFile. */
 long far OpenHelp(long path)
 {
     if (!(HelpFile = (char far *)GetMemory(4))) {

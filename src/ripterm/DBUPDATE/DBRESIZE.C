@@ -1,6 +1,6 @@
 /* Database resize. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern long far malloc();
 extern int far DbRewrite();
@@ -9,11 +9,12 @@ extern int far DbStore();
 extern int far DbLengths();
 extern int far DbTotal();
 
+/* Resize database. Uses DbLengths and DbRelease. */
 int far DbResize(char far *db, char far *record, long field, long length,
     char far *pos)
 {
-    int value, result;
-    long offset;
+    int value, result;  /* Result from DbTotal, Result from DbRewrite */
+    long offset;  /* Result from malloc */
 
     offset = malloc((*(int far *)(db + 10)) << 2);
     if (!offset) {

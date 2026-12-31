@@ -1,8 +1,9 @@
 /* Prev link. */
 
-extern int LinkCount;
-extern char far *HelpLinks;
+extern int LinkCount;  /* Link count shared across routines */
+extern char far *HelpLinks;  /* Help links shared across routines */
 
+/* Link previous. Called by ShowHelp. */
 int far PrevLink(int link)
 {
     int i;

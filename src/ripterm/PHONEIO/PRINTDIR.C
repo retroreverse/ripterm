@@ -1,23 +1,23 @@
 /* Print directory. */
 
-extern char far *HostBuffer;
-extern int PrintListMode;
-extern char PhoneioTxtPrintFileOrPrinter[];
-extern char PhoneioTxtFile[];
-extern char PhoneioTxtPrinter[];
-extern char PhoneioTxtPrintWhatFile[];
-extern char PhoneioTxtPrintTableDetailed[];
-extern char PhoneioTxtDetail[];
-extern char PhoneioTxtTable[];
-extern char PrintDirectoryData[];
-extern char PhoneioTxtPrinting[];
-extern char PhoneioTxtSaving[];
-extern char PhoneioTxtY[];
-extern char PhoneioTxtIes[];
-extern char PhoneioTxtOneMomentPlease[];
-extern char PhoneioTxtBaudComComLastMod[];
-extern char PhoneioTxtHostNameHostPhoneN[];
-extern char PhoneEntry[];
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern int PrintListMode;  /* Shared by PrintDirectory and PrintEntry */
+extern char PhoneioTxtPrintFileOrPrinter[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtFile[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtPrinter[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtPrintWhatFile[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtPrintTableDetailed[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtDetail[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtTable[];  /* Display text for PrintDirectory */
+extern char PrintDirectoryData[];  /* Referenced by PrintDirectory */
+extern char PhoneioTxtPrinting[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtSaving[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtY[];  /* Display text for CopyEntries */
+extern char PhoneioTxtIes[];  /* Display text for CopyEntries */
+extern char PhoneioTxtOneMomentPlease[];  /* Display text for CopyEntries */
+extern char PhoneioTxtBaudComComLastMod[];  /* Display text for PrintDirectory */
+extern char PhoneioTxtHostNameHostPhoneN[];  /* Display text for PrintDirectory */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
 extern int far bioskey();
 extern int far setmem(char far *, int, char);
 extern int far sleep();
@@ -37,20 +37,25 @@ extern int far ListingChar();
 extern int far EntryUsed();
 extern int far ReadEntry();
 
+/* Local call target for BCC. The object joiner resolves OpenListing in its own module. */
 int far OpenListing() { }
+/* Local call target for BCC. The object joiner resolves CloseListing in its own module. */
 int far CloseListing() { }
+/* Local call target for BCC. The object joiner resolves PrintEntry in its own module. */
 int far PrintEntry() { }
+/* Local call target for BCC. The object joiner resolves ListingText in its own module. */
 int far ListingText() { }
 
+/* Print directory. Uses CountMarked and ShowRows. */
 void far PrintDirectory(long entry)
 {
-    int value, j;
+    int value, j;  /* Result from Question */
     int temp;
-    long offset;
+    long offset;  /* Local copy of ListingChar */
     int temp2;
-    long offset2;
-    char buf[62];
-    char buf2[80];
+    long offset2;  /* Result from Notice */
+    char buf[62];  /* Passed to OpenListing */
+    char buf2[80];  /* Passed to sprintf */
 
     (*(char *)buf) = 0;
     PrintListMode = 1;

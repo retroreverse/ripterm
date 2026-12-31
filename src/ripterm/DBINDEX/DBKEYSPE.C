@@ -1,9 +1,10 @@
 /* Assemble the key description from a list of fields. */
 
-extern char DbspaceFlag;
-extern int DbError;
+extern char DbspaceFlag;  /* Shared by DbKeySpec and DbReadSpec */
+extern int DbError;  /* Database error shared across routines */
 extern int DbFieldOffset(char *, char **, int, char *);
 
+/* Handle key spec in the record database. Calls DbFieldOffset. */
 int DbKeySpec(char *first, char **fields, char *key, int size)
 {
     char *p = key;

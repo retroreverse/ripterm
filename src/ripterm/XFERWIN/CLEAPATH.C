@@ -1,12 +1,14 @@
 /* Clean path. */
 
-extern char _ctype[];
+extern char _ctype[];  /* Ctype shared across routines */
 extern int far strupr();
 extern int far TrimRight();
 extern int far TrimLeft();
 
+/* Local call target for BCC. The object joiner resolves JoinPath in its own module. */
 int far JoinPath() { }
 
+/* Clean path. Uses JoinPath and TrimLeft. */
 void far CleanPath(char far *dest, char far *path, long file)
 {
     char far *ptr;

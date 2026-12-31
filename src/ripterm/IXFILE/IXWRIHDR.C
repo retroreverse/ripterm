@@ -1,15 +1,16 @@
 /* Index write header. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxValidFile();
 extern int far IxHeaderSum();
 extern long far CacheRead();
 extern int far CacheWrite();
 
+/* Write index header. Uses IxValidFile and CacheWrite. */
 int far IxWriteHeader(char far *index)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Result from CacheRead */
 
     if (!(IxValidFile(index))) {
     resume:;

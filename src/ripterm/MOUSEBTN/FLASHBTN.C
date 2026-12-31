@@ -1,19 +1,19 @@
 /* Show a button press and update the rest of its group. */
 
 typedef struct {
-    int left, top, right, bottom;
-    unsigned flags;
-    int invert, style;
-    char icon, type;
-    int group;
-    char down, label[38];
-    unsigned options;
-    char extra[13];
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
+    unsigned flags;  /* Option bits */
+    int invert, style;  /* Invert, Style */
+    char icon, type;  /* Icon, Type code */
+    int group;  /* Group */
+    char down, label[38];  /* Down, Label */
+    unsigned options;  /* Options */
+    char extra[13];  /* Extra */
 } MouseButton;
 
-extern MouseButton *Buttons;
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;
-extern unsigned WorkBuf, WorkSeg;
+extern MouseButton *Buttons;  /* Buttons shared across routines */
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;  /* Used together in AutoZmodem */
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
 extern void far GetImage(), far putimage(), far setviewport();
 extern void far ShowMouse(void), far HideMouse(void);
 extern int far LeftButton(void);
@@ -23,13 +23,15 @@ extern int far LeftButton(void);
 #define Y Buttons[button].top
 #define RECT X, Y, Buttons[button].right, Buttons[button].bottom
 
-extern unsigned char ButtonCount;
+extern unsigned char ButtonCount;  /* Button count shared across routines */
 extern void far FocusOn(void), far InvertGroup(int);
 extern void far PaintIconButton(int, int);
 
 #define GROUP 0x4000
 #define WAIT_UP() { ShowMouse(); while (LeftButton()) ; HideMouse(); }
 
+/* Show a button press and update the rest of its group. Uses HideMouse and
+   PaintIconButton. */
 void far FlashButton(int button, int wait)
 {
     int i;

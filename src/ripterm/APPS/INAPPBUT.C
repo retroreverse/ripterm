@@ -1,12 +1,13 @@
 /* Init app buttons. */
 
-extern char AppCtrl8[];
-extern char AppCtrl9;
-extern char AppCtrl10;
-extern char AppData3;
-extern int AppMode;
-extern char AppFlags;
+extern char AppCtrl8[];  /* App ctrl 8 shared across routines */
+extern char AppCtrl9;  /* App ctrl 9 shared across routines */
+extern char AppCtrl10;  /* App ctrl 10 shared across routines */
+extern char AppData3;  /* Shared by InitAppButtons and ReadAppButtons */
+extern int AppMode;  /* App mode shared across routines */
+extern char AppFlags;  /* App flags shared across routines */
 
+/* Initialize app buttons. Called by EditApp. */
 void far InitAppButtons(void)
 {
     (*(char *)AppCtrl8) = 0;

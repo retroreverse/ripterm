@@ -1,7 +1,7 @@
 /* Remove a page from the index. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxDropKey();
 extern int far IxBalance();
 extern int far IxReleasePage();
@@ -11,14 +11,15 @@ extern long far CacheRead();
 extern int far CacheWrite();
 extern int far CacheRelease();
 
+/* Remove a page from the index. Uses CacheRead and CacheWrite. */
 int far IxDeletePage(char far *index, long key, long pageNo, long parent,
                      int parentSlot)
 {
-    int status;
-    char far *page;
-    int balance;
-    int slot;
-    long cache;
+    int status;  /* Value returned to the caller */
+    char far *page;  /* Result from CacheRead */
+    int balance;  /* Result from IxBalance */
+    int slot;  /* Slot number */
+    long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     if (!(page = (char far *)CacheRead(cache, pageNo))) {

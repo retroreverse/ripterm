@@ -1,8 +1,9 @@
 /* First leaf position. */
 
+/* Handle head in the index tree. Called by IxStep. */
 int far IxHead(char far *index)
 {
-    char far *file;
+    char far *file;  /* File reference */
 
     file = (*(char far * far *)(index + 4));
     if (!(*(long far *)(file + 2))) {

@@ -1,36 +1,37 @@
 /* Wait up to thirty seconds to send a character. */
 
 typedef struct Port {
-    char driver[10];
-    int flags;
-    char queue[4];
-    int sent;
-    char input[8];
-    int (*put)(struct Port *, int);
-    char output[48];
-    int (*write)(struct Port *, char *, int);
+    char driver[10];  /* Driver */
+    int flags;  /* Option bits */
+    char queue[4];  /* Queue */
+    int sent;  /* Sent */
+    char input[8];  /* Input buffer */
+    int (*put)(struct Port *, int);  /* Put callback */
+    char output[48];  /* Output buffer */
+    int (*write)(struct Port *, char *, int);  /* Write callback */
 } Port;
 
 typedef struct {
-    char files[40];
-    Port *port;
-    int escape, count, error;
+    char files[40];  /* Files */
+    Port *port;  /* Port reference */
+    int escape, count, error;  /* Escape, Element count, Error code */
 } Transfer;
 
 extern long Millis(void);
 extern int AbortXfer(Transfer *);
-extern int (*IdleHook)(Port *);
+extern int (*IdleHook)(Port *);  /* Idle hook shared across routines */
 extern void XferLog(Transfer *, char *, ...);
-extern char TxwaitTxtTimeoutErrorSendin[], TxwaitFmtErrorDSendingBuffe[];
-extern char TxwaitFmtDSecLeftWritechar[];
+extern char TxwaitTxtTimeoutErrorSendin[], TxwaitFmtErrorDSendingBuffe[];  /* Used together in PutTimed */
+extern char TxwaitFmtDSecLeftWritechar[];  /* Format template for PutTimed */
 
+/* Wait up to thirty seconds to send a character. Uses Millis and IdleHook. */
 int PutTimed(Transfer *xfer, int ch)
 {
-    Port *port = xfer->port;
-    long deadline;
-    int flags = port->flags;
-    int warning;
-    register int status, left;
+    Port *port = xfer->port;  /* Passed to put */
+    long deadline;  /* Result from Millis */
+    int flags = port->flags;  /* Option bits */
+    int warning;  /* Warning */
+    register int status, left;  /* Result from IdleHook, Left */
 
     deadline = Millis() + 30000L;
     warning = 25;

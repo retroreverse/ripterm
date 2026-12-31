@@ -1,13 +1,14 @@
 /* Search history. */
 
-extern long HistoryHead;
-extern long HistoryPos;
+extern long HistoryHead;  /* History head shared across routines */
+extern long HistoryPos;  /* History position shared across routines */
 extern long far FindNoCase();
 
+/* Search history. Calls FindNoCase. */
 long far SearchHistory(long line)
 {
-    char far *node;
-    char far *line2;
+    char far *node;  /* Node */
+    char far *line2;  /* Value returned to the caller */
 
     line2 = (*(char far * *)&HistoryPos);
     if (line) {

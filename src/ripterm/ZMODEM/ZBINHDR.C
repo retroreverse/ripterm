@@ -1,14 +1,15 @@
 /* ZMODEM bin header. */
 
-extern char ZTxtReadbinaryheaderda[];
+extern char ZTxtReadbinaryheaderda[];  /* Display text for ZBinHeader */
 extern int far XferLog();
 extern int far Crc16Char(int, char);
 extern int far ZReadChar();
 
+/* Handle the ZMODEM bin header step. Uses ZReadChar and XferLog. */
 int far ZBinHeader(char far *transfer)
 {
-    int value, j, result2;
-    int result;
+    int value, j, result2;  /* Result from Crc16Char, Result from ZReadChar */
+    int result;  /* Result from ZReadChar */
 
     result = ZReadChar(transfer);
     if (result >= 0) {

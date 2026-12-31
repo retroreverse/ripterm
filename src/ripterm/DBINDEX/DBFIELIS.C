@@ -1,11 +1,12 @@
 /* Database field list. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 
+/* Handle field list in the record database. Called by DbReindex. */
 int far DbFieldList(char far *db)
 {
     int i, j;
-    char far *cursor;
+    char far *cursor;  /* Current position */
 
     i = 0;
     do {

@@ -3,22 +3,22 @@
 #include <dos.h>
 
 typedef struct {
-    int x, y, flags;
-    void far *normal, *pressed;
-    int face, size;
-    char far *label;
-    int limit;
-    char far *text;
-    unsigned char down;
-    char rest[27];
+    int x, y, flags;  /* Horizontal and vertical position */
+    void far *normal, *pressed;  /* Normal, Pressed */
+    int face, size;  /* Face, Storage size */
+    char far *label;  /* Label */
+    int limit;  /* Upper bound */
+    char far *text;  /* Text buffer */
+    unsigned char down;  /* Down */
+    char rest[27];  /* Rest */
 } PhoneBtn;
 
-extern int FirstEntry;
-extern char Marked[];
-extern PhoneBtn PhoneValue[];
-extern PhoneBtn TermTxt250[];
-extern unsigned WorkBuf, WorkSeg;
-extern char PhoneEntry[];
+extern int FirstEntry;  /* First entry shared across routines */
+extern char Marked[];  /* Marked shared across routines */
+extern PhoneBtn PhoneValue[];  /* Shared by PhoneDown and PhoneUp */
+extern PhoneBtn TermTxt250[];  /* Display text for EditEntries */
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
 extern void far KeyClick();
 extern void far GetImage();
 extern void far ShowMouse();
@@ -29,11 +29,13 @@ extern int far ReadEntry();
 extern void far putimage();
 extern void far setmem(void far *, unsigned, char);
 
+/* Local call target for BCC. The object joiner resolves FormatEntry in its own module. */
 void far FormatEntry() {}
 
+/* Scroll the phone directory list up by one entry. Uses HideMouse and KeyClick. */
 void far PhoneUp(int far *win)
 {
-    int i, left, top;
+    int i, left, top;  /* Left, Top */
 
     left = win[0];
     top = win[1];

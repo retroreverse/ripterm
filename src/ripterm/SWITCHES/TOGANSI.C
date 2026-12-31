@@ -1,11 +1,12 @@
 /* Toggle ANSI. */
 
-extern int AnsiDisabled;
-extern char AnsiMessage[];
-extern char SwitchesTxtDisabled[];
-extern char SwitchesTxtEnabled[];
+extern int AnsiDisabled;  /* Shared by ToggleAnsi and TermChar */
+extern char AnsiMessage[];  /* Referenced by ToggleAnsi */
+extern char SwitchesTxtDisabled[];  /* Display text for ToggleAnsi */
+extern char SwitchesTxtEnabled[];  /* Display text for ToggleAnsi */
 extern int far Message();
 
+/* Toggle ANSI. Calls Message. */
 void far ToggleAnsi(void)
 {
     AnsiDisabled = !AnsiDisabled;

@@ -7,6 +7,7 @@ extern int far setlinestyle();
 extern int far setwritemode();
 extern int far FillQuad();
 
+/* Handle bevel. Calls FillQuad. */
 void far Bevel(int start, int corner, int width, int height, int light, int
     dark, int face, int inset, int pos, int pos2)
 {

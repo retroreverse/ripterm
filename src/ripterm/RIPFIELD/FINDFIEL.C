@@ -2,8 +2,9 @@
 
 #include <string.h>
 
-extern char FindFieldFlag[], RipfieldTxtText[];
+extern char FindFieldFlag[], RipfieldTxtText[];  /* Used together in FindField */
 
+/* Split the field at the first two separators. Calls strstr. */
 void far FindField(char *text, char **first, char **second, char **third)
 {
     char *p;

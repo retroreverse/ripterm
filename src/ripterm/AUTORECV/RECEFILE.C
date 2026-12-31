@@ -4,19 +4,21 @@
 #include <string.h>
 
 typedef struct File {
-    struct File *next, *prev;
-    char *name;
+    struct File *next, *prev;  /* Link to the next entry, Link to the preceding entry */
+    char *name;  /* Name string */
 } File;
 
-extern unsigned ReceivedHead, ReceivedHeadSeg;
-extern char ReceivedList[], AutorecvTxtRiptermHl2[], AutorecvTxtRip[];
+extern unsigned ReceivedHead, ReceivedHeadSeg;  /* Used together in ReceivedFile */
+extern char ReceivedList[], AutorecvTxtRiptermHl2[], AutorecvTxtRip[];  /* Used together in ReceivedFile */
 extern void PlayRip(char *, int);
 extern char *FindNoCase(char *, char *);
 extern void ListFree(void *, int);
 extern void setmem(void *, unsigned, char);
 
+/* Local call target for BCC. The object joiner resolves UpdateHelp in its own module. */
 void UpdateHelp(char *name) { }
 
+/* Process the files received by an automatic transfer. Uses PlayRip and ListFree. */
 void ReceivedFile(int action)
 {
     File *file;

@@ -1,11 +1,11 @@
 /* Merge directory. */
 
-extern long HostBuffer;
-extern char PhoneioTxtR[];
-extern char PhoneioFmtMergeDirectorySOrO[];
-extern char PhoneioTxtMerge[];
-extern char PhoneioTxtOverwrite[];
-extern char PhoneioFmtOverwriteFile12S[];
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern char PhoneioTxtR[];  /* Display text for MergeDirectory */
+extern char PhoneioFmtMergeDirectorySOrO[];  /* Format template for MergeDirectory */
+extern char PhoneioTxtMerge[];  /* Display text for MergeDirectory */
+extern char PhoneioTxtOverwrite[];  /* Display text for MergeDirectory */
+extern char PhoneioFmtOverwriteFile12S[];  /* Format template for MergeDirectory */
 extern int far fclose();
 extern long far filelength();
 extern long far fopen();
@@ -17,12 +17,13 @@ extern int far YesNo();
 extern long far Format();
 extern int far Question();
 
+/* Merge directory. Uses StripDir and Format. */
 int far MergeDirectory(long path)
 {
-    int result;
-    char far *cursor;
-    long offset;
-    char buf[128];
+    int result;  /* Result from Question */
+    char far *cursor;  /* Result from fopen */
+    long offset;  /* Result from filelength */
+    char buf[128];  /* Passed to strcpy */
 
     strcpy(buf, path);
     StripDir(buf);

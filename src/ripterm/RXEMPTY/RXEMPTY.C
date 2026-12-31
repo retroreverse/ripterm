@@ -1,8 +1,9 @@
 /* Receive queue test. */
 
+/* Receive empty. */
 int far RxEmpty(char far *port)
 {
-    long offset;
+    long offset;  /* Displacement */
 
     offset = ((long (far *)())(*(long far *)(port + 70)))(port);
     if (offset < 0L) {

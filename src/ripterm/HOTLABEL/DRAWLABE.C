@@ -1,20 +1,21 @@
 /* Draw label. */
 
-extern int LabelInk;
-extern int HotInk;
-extern int HotlabelValue2;
-extern int HotlabelValue;
+extern int LabelInk;  /* Label ink shared across routines */
+extern int HotInk;  /* Shared by DrawLabel and LabelColors */
+extern int HotlabelValue2;  /* Hotlabel value 2 shared across routines */
+extern int HotlabelValue;  /* Hotlabel value shared across routines */
 extern int far moveto();
 extern int far outtext();
 extern int far setcolor();
 extern long far strchr();
 extern int far strcpy();
 
+/* Draw label. Uses setcolor and outtext. */
 void far DrawLabel(long point, long text)
 {
-    char far *mark;
-    char far *pos;
-    char buf[256];
+    char far *mark;  /* Result from strchr */
+    char far *pos;  /* Passed to strcpy */
+    char buf[256];  /* Working buffer */
 
     HotlabelValue = (HotlabelValue2 = 0);
     setcolor(LabelInk);

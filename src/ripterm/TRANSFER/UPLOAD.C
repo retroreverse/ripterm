@@ -3,20 +3,20 @@
 #include <mem.h>
 #include <string.h>
 
-extern char far *TransferBuf;
-extern void far *ComPort;
-extern int DataBits;
-extern char UploadDir[];
-extern char TransferPending;
-extern char ReceiveProtocols[];
-extern char far *SendProtocols[];
-extern int XferMode, XferwinValue5, TransferValue;
-extern char TransferTxtTransferBuffers[], TransferTxtBlank[];
-extern char TransferTxtSpecifyOnlyOneFil[], TransferTxtUploadProtocols[];
-extern char TransferTxtUploadWhatFileS[], TransferTxtUpload[];
-extern char TransferTxtUploadWindow[];
-extern char far *WorkBuf;
-extern void far *XferWindow;
+extern char far *TransferBuf;  /* Working buffer used by DrawButton */
+extern void far *ComPort;  /* Com port shared across routines */
+extern int DataBits;  /* Data bits shared across routines */
+extern char UploadDir[];  /* Upload directory shared across routines */
+extern char TransferPending;  /* Transfer pending shared across routines */
+extern char ReceiveProtocols[];  /* Shared by Download and Upload */
+extern char far *SendProtocols[];  /* Shared by Download and Upload */
+extern int XferMode, XferwinValue5, TransferValue;  /* Used together in Download */
+extern char TransferTxtTransferBuffers[], TransferTxtBlank[];  /* Used together in Download */
+extern char TransferTxtSpecifyOnlyOneFil[], TransferTxtUploadProtocols[];  /* Used together in Upload */
+extern char TransferTxtUploadWhatFileS[], TransferTxtUpload[];  /* Used together in Upload */
+extern char TransferTxtUploadWindow[];  /* Display text for Upload */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern void far *XferWindow;  /* Transfer window shared across routines */
 extern void far FullMouse();
 extern char far *far GetMemory();
 extern void far XferStatus();
@@ -45,14 +45,17 @@ extern int far XSend();
 extern void far TransferError();
 extern int far ZmodemSend();
 
+/* Local call target for BCC. The object joiner resolves RunExtension in its own module. */
 void far RunExtension() {}
+/* Local call target for BCC. The object joiner resolves TransferWindow in its own module. */
 void far *far TransferWindow() {}
 
+/* Prompt for an upload protocol and send files to the host. Called by KeyUpload. */
 void far Upload(void)
 {
-    char far *probe;
-    char name[128];
-    int status, proto;
+    char far *probe;  /* Result from GetMemory */
+    char name[128];  /* Passed to TrimLeft */
+    int status, proto;  /* Result from XSend, Result from Choose */
 
     name[0] = 0;
     *TransferBuf = 0;

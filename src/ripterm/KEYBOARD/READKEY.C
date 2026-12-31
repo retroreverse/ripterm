@@ -1,15 +1,18 @@
 /* Read a key through the selected BIOS service. */
 
-extern int KeysReady;
-extern char ReadKeyFn;
+extern int KeysReady;  /* Keys ready shared across routines */
+extern char ReadKeyFn;  /* Read key function shared across routines */
 extern int far int86();
 
+/* Local call target for BCC. The object joiner resolves InitKeys in its own module. */
 int far InitKeys() { }
+/* Local call target for BCC. The object joiner resolves CheckBreak in its own module. */
 int far CheckBreak() { }
 
+/* Read a keystroke, preserving the extended key sequence. */
 int far ReadKey(void)
 {
-    char regs[16];
+    char regs[16];  /* Regs */
 
     if (!KeysReady) {
         InitKeys();

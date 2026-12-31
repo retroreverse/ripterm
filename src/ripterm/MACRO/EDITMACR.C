@@ -1,8 +1,8 @@
 /* Edit macro. */
 
-extern long MacroTop;
-extern char MacroTxtMacroText[];
-extern char MacroTxtEditMacroUseBefore[];
+extern long MacroTop;  /* Macro top shared across routines */
+extern char MacroTxtMacroText[];  /* Display text for EditMacro */
+extern char MacroTxtEditMacroUseBefore[];  /* Display text for EditMacro */
 extern int far farfree();
 extern int far strcpy();
 extern int far strlen();
@@ -11,16 +11,18 @@ extern long far ListForward();
 extern int far Prompt();
 extern int far LowMemory();
 
+/* Local call target for BCC. The object joiner resolves MacroLine in its own module. */
 long far MacroLine() { }
 
+/* Edit macro. Uses ListForward and LowMemory. */
 int far EditMacro(int slot)
 {
     int i;
-    char far *cursor;
-    char far *cursor2;
-    long offset;
-    long length;
-    char buf[62];
+    char far *cursor;  /* Result from ListForward */
+    char far *cursor2;  /* Cursor 2 */
+    long offset;  /* Result from MacroLine */
+    long length;  /* Result from GetMemory */
+    char buf[62];  /* Passed to strcpy */
 
     i = 1;
     cursor = (char far *)ListForward(MacroTop, (long)(slot - 1));

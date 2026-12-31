@@ -7,20 +7,21 @@
 #include <stat.h>
 #include <time.h>
 
-extern char FilePresent[], FileFound[], FileSizeReply[], FilePrefix[];
-extern char FileAbsent[], FileTimeFormat[], FileDateReply[], FileNoDate[];
-extern char FileNameReply[], FileNoStamp[], FileMissing[], FileNotFound[];
+extern char FilePresent[], FileFound[], FileSizeReply[], FilePrefix[];  /* Used together in FileQuery */
+extern char FileAbsent[], FileTimeFormat[], FileDateReply[], FileNoDate[];  /* Used together in FileQuery */
+extern char FileNameReply[], FileNoStamp[], FileMissing[], FileNotFound[];  /* Used together in FileQuery */
 extern int CheckPath(char *);
 extern char *FindIcon(char *), *Format(char *, ...);
 extern void SendHost(char *);
 
+/* Answer a host request for file information. Uses CheckPath and Format. */
 void FileQuery(int flags, int *query, char *name)
 {
-    char *reply;
-    struct tm *date;
-    struct stat info;
-    char line[256], stamp[80];
-    int file;
+    char *reply;  /* Result from FindIcon */
+    struct tm *date;  /* Result from localtime */
+    struct stat info;  /* Info */
+    char line[256], stamp[80];  /* Passed to strftime */
+    int file;  /* Result from open */
 
     if (flags) {
         /* no options in use */

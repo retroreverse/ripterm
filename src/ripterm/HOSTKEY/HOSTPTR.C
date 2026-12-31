@@ -1,11 +1,12 @@
 /* Host pointer. */
 
-extern long HostBuffer;
+extern long HostBuffer;  /* Host buffer shared across routines */
 
+/* Host pointer. Return HostBuffer. */
 long far HostPointer(long data)
 {
     char far *ptr;
-    char far *ptr2;
+    char far *ptr2;  /* Pointer 2 */
 
     ptr2 = (*(char far * *)&HostBuffer);
     ptr = (*(char far * *)&data);

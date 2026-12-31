@@ -1,12 +1,13 @@
 /* Resume mouse. */
 
-extern int MouseX;
-extern int MouseY;
-extern int ResumeMouseValue;
-extern int MouseVisible;
+extern int MouseX;  /* Shared by ResumeMouse and SuspendMouse */
+extern int MouseY;  /* Shared by ResumeMouse and SuspendMouse */
+extern int ResumeMouseValue;  /* Referenced by ResumeMouse */
+extern int MouseVisible;  /* Mouse visible shared across routines */
 extern int far GetMouse();
 extern int far ShowMouse();
 
+/* Resume mouse. Calls GetMouse and ShowMouse. */
 void far ResumeMouse(void)
 {
     int x;

@@ -1,49 +1,50 @@
 /* Compare the current leaf key with the search key. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, next, prev;
-    int count, used;
+    long child, next, prev;  /* Child page reference, Link to the next entry, Link to the preceding entry */
+    int count, used;  /* Element count, Used */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slot;
 } Page;
 
 typedef struct {
-    char header[32];
-    void *file;
+    char header[32];  /* Header */
+    void *file;  /* File reference */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *owner;
-    int (far *compare)(char *, int, char *, int);
-    int flags;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *owner;  /* Owner */
+    int (far *compare)(char *, int, char *, int);  /* Compare callback */
+    int flags;  /* Option bits */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *far CacheRead(void *, long);
 extern int far CacheRelease(void *, Page *);
 
+/* Compare the current leaf key with the search key. Calls CacheRead and CacheRelease. */
 int far IxEqual(Index *index, char *key, int size)
 {
-    Page *page;
-    char *text;
-    int len;
-    void *file;
-    int equal;
+    Page *page;  /* Result from CacheRead */
+    char *text;  /* Text buffer */
+    int len;  /* Data length */
+    void *file;  /* Passed to CacheRead */
+    int equal;  /* Value returned to the caller */
 
     file = index->owner->file;
     if (!(page = CacheRead(file, index->page))) {

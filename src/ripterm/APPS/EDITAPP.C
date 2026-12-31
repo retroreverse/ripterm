@@ -1,17 +1,17 @@
 /* Edit the command and options for one application. */
 
 typedef struct {
-    int left, top, width, height;
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
 } Window;
 
-extern char AppOkRect[];
-extern char EditAppCtrl[];
-extern char AppCtrl8;
-extern char AppCtrl9;
-extern char AppCtrl10;
-extern char AppFmtApplicationDEditor[];
-extern char AppTxtApplicationsDialog[];
-extern unsigned PaneSize, PaneSizeHi;
+extern char AppOkRect[];  /* Referenced by EditApp */
+extern char EditAppCtrl[];  /* Referenced by EditApp */
+extern char AppCtrl8;  /* App ctrl 8 shared across routines */
+extern char AppCtrl9;  /* App ctrl 9 shared across routines */
+extern char AppCtrl10;  /* App ctrl 10 shared across routines */
+extern char AppFmtApplicationDEditor[];  /* Format template for EditApp */
+extern char AppTxtApplicationsDialog[];  /* Display text for EditApp */
+extern unsigned PaneSize, PaneSizeHi;  /* Used together in EditApp */
 extern int far bioskey();
 extern int far line();
 extern int far outtextxy();
@@ -34,17 +34,20 @@ extern int far ShowButtons();
 extern int far LowMemory();
 extern int far ShowHelp();
 
+/* Local call target for BCC. The object joiner resolves InitAppButtons in its own module. */
 int far InitAppButtons() { }
+/* Local call target for BCC. The object joiner resolves ReadAppButtons in its own module. */
 int far ReadAppButtons() { }
 
+/* Edit the command and options for one application. Uses InitAppButtons and CloseWindow. */
 int far EditApp(int number)
 {
-    int key, scan, button;
-    Window far *window;
+    int key, scan, button;  /* Result from textwidth, Dispatch selector, Result from DoDialog */
+    Window far *window;  /* Result from OpenWindow */
     int x;
     int y;
-    int shift;
-    char title[80];
+    int shift;  /* Result from bioskey */
+    char title[80];  /* Passed to sprintf */
 
     sprintf(title, AppFmtApplicationDEditor, number);
     InitAppButtons();

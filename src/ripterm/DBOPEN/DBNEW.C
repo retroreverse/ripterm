@@ -1,13 +1,14 @@
 /* Database new. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern long far malloc();
 extern int far ChainAdd();
 
+/* Handle new in the record database. Calls ChainAdd. */
 long far DbNew(void)
 {
-    char far *cursor;
+    char far *cursor;  /* Result from malloc */
 
     if (!(cursor = (char far *)malloc(42))) {
         DbError = 5;

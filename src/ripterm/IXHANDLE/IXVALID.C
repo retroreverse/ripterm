@@ -1,12 +1,13 @@
 /* Index valid. */
 
-extern long IxHandles;
-extern int IxError;
-extern int IxErrorSite;
+extern long IxHandles;  /* Index handles shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 
+/* Handle valid in the index tree. */
 int far IxValid(long index)
 {
-    char far *handle;
+    char far *handle;  /* Resource handle */
 
     handle = (*(char far * *)&IxHandles);
     while (handle) {

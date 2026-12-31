@@ -1,10 +1,11 @@
 /* Focus rect. */
 
-extern char far *Buttons;
-extern char FocusShown;
+extern char far *Buttons;  /* Buttons shared across routines */
+extern char FocusShown;  /* Focus shown shared across routines */
 extern int far rectangle();
 extern int far setcolor();
 
+/* Handle focus rectangle. Calls setcolor and rectangle. */
 void far FocusRect(void)
 {
     char far *ptr;

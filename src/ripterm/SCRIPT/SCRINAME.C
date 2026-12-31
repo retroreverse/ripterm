@@ -1,8 +1,8 @@
 /* Script name. */
 
-extern char ScriptList[];
-extern char ScriptTxtDot[];
-extern char ScriptTxtRip[];
+extern char ScriptList[];  /* Referenced by ScriptName */
+extern char ScriptTxtDot[];  /* Display text for ScriptName */
+extern char ScriptTxtRip[];  /* Display text for ScriptName */
 extern int far farfree();
 extern int far setmem(char far *, int, char);
 extern int far strcat();
@@ -14,10 +14,11 @@ extern int far strupr();
 extern long far GetMemory();
 extern long far ListAdd();
 
+/* Handle the script name operation. Calls GetMemory and ListAdd. */
 int far ScriptName(long path)
 {
-    long length;
-    char buf[32];
+    long length;  /* Result from GetMemory */
+    char buf[32];  /* Passed to setmem */
 
     setmem(buf, 31, (char)0);
     strncpy(buf, path, 30);

@@ -1,13 +1,14 @@
 /* Select database index. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far stricmp();
 extern int far ChainFind();
 
+/* Select database. Calls ChainFind. */
 long far DbSelect(char far *db, long name)
 {
-    char far *cursor;
+    char far *cursor;  /* Value returned to the caller */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

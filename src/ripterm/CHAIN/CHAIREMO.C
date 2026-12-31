@@ -1,9 +1,10 @@
 /* Unlink an item and clear its forward link. */
 
 typedef struct link {
-    struct link far *next;
+    struct link far *next;  /* Link to the next entry */
 } Link;
 
+/* Unlink an item and clear its forward link. */
 int far ChainRemove(Link far **head, Link far *item)
 {
     Link far *p;

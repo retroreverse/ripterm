@@ -3,10 +3,11 @@
 extern int far PortIn();
 extern int far PortOut();
 
+/* Determine the DTR dsr. Calls PortIn and PortOut. */
 int far DtrDsr(char far *port, int value)
 {
-    int status;
-    char far *uart;
+    int status;  /* Result from PortIn */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     if (value) {

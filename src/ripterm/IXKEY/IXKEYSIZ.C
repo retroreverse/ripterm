@@ -1,5 +1,6 @@
 /* Index key size. */
 
+/* Handle key size in the index tree. */
 int far IxKeySize(char far *index, char far *page, char far *key, int slot)
 {
     if ((*(long far *)key) == (-1L)) {

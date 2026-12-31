@@ -1,10 +1,10 @@
 /* Confirm a host request before sending local files. */
 
-extern char far *ComPort;
-extern char DataSecurity;
-extern char AutorecvTxtText[];
-extern char AutorecvTxtUploadFileS[];
-extern char far *WorkBuf;
+extern char far *ComPort;  /* Com port shared across routines */
+extern char DataSecurity;  /* Data security shared across routines */
+extern char AutorecvTxtText[];  /* Display text for HostTransfer */
+extern char AutorecvTxtUploadFileS[];  /* Display text for HostTransfer */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far delay();
 extern int far sprintf();
 extern int far strlen();
@@ -12,14 +12,16 @@ extern long far strstr();
 extern int far KeyClick();
 extern int far YesNo();
 
+/* Local call target for BCC. The object joiner resolves AutoTransfer in its own module. */
 int far AutoTransfer() { }
 
+/* Confirm a host request before sending local files. Uses KeyClick and AutoTransfer. */
 void far HostTransfer(char far *request, long text)
 {
-    int upload, protocol;
-    int mode;
-    int answer;
-    char far *fileName;
+    int upload, protocol;  /* Passed to AutoTransfer, Protocol */
+    int mode;  /* Operating mode */
+    int answer;  /* Result from YesNo */
+    char far *fileName;  /* Result from strstr */
 
     upload = (*(int far *)request);
     protocol = (*(int far *)(request + 2));

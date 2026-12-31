@@ -1,38 +1,41 @@
 /* Attach the interrupt handler and set the FIFO trigger. */
 
 typedef struct Uart {
-    struct Uart far *next;
-    void far *handler;
-    int tag, base, head, tail, vector, status;
-    int mask, ready, paused, fifo, burst, trigger;
-    char input[4096];
+    struct Uart far *next;  /* Link to the next entry */
+    void far *handler;  /* Handler */
+    int tag, base, head, tail, vector, status;  /* Record tag, Base address, Queue head, Queue tail, Vector, Operation status */
+    int mask, ready, paused, fifo, burst, trigger;  /* Bit selection mask, Ready, Paused, FIFO, Burst, Trigger */
+    char input[4096];  /* Input buffer */
 } Uart;
 
 typedef struct {
-    Uart far *uart;
-    void far *driver;
-    int number, error;
-    long timeout;
-    unsigned count;
+    Uart far *uart;  /* Serial controller state */
+    void far *driver;  /* Driver */
+    int number, error;  /* Entry number, Error code */
+    long timeout;  /* Timeout limit */
+    unsigned count;  /* Element count */
 } Port;
 
 extern int far PortIn();
 extern void far PortOut();
 
-extern int PortBases[], AltPortBases[], PortVectors[], AltVectors[];
-extern int FifoMode, TriggerLevel, PortCount;
+extern int PortBases[], AltPortBases[], PortVectors[], AltVectors[];  /* Used together in BindUart */
+extern int FifoMode, TriggerLevel, PortCount;  /* Used together in BindUart */
 extern int far DosEnvironment();
 
+/* Local call target for BCC. The object joiner resolves CopyRing in its own module. */
 int far CopyRing(Port far *port, long baud, char parity, int bits, int stops)
 {
 }
 
+/* Local call target for BCC. The object joiner resolves HookUart in its own module. */
 int far HookUart() { }
 
+/* Attach the interrupt handler and set the FIFO trigger. Uses DosEnvironment and PortIn. */
 int far BindUart(Port far *port, long baud, char parity, int bits, int stops)
 {
-    int number, result;
-    Uart far *uart = port->uart;
+    int number, result;  /* Entry number, Result from HookUart */
+    Uart far *uart = port->uart;  /* Passed to HookUart */
 
     uart->tag = 16634;
     number = port->number;

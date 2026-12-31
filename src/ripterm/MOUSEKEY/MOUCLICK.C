@@ -1,25 +1,25 @@
 /* Terminal mouse actions. */
 
-extern char TextLeft;
-extern char TextTop;
-extern char TextCols;
-extern char TextRows;
-extern long GraphClick;
-extern long TextClick;
-extern char InTextWindow;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int MouseEnabled;
-extern int ButtonMask;
-extern char MenuChoice[];
-extern char MenuNumber[];
-extern int HitField;
-extern char ClickY[];
-extern char ClickX[];
-extern int MaxY;
-extern int MaxX;
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char TextRows;  /* Text rows shared across routines */
+extern long GraphClick;  /* Graph click shared across routines */
+extern long TextClick;  /* Text click shared across routines */
+extern char InTextWindow;  /* Shared by MouseAction and ExpandVar */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int MouseEnabled;  /* Mouse enabled shared across routines */
+extern int ButtonMask;  /* Referenced by MouseAction */
+extern char MenuChoice[];  /* Referenced by MouseAction */
+extern char MenuNumber[];  /* Referenced by MouseAction */
+extern int HitField;  /* Referenced by MouseAction */
+extern char ClickY[];  /* Referenced by MouseAction */
+extern char ClickX[];  /* Referenced by MouseAction */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far setviewport();
 extern int far FullMouse();
 extern int far CellHeight();
@@ -38,6 +38,7 @@ extern int far MouseMenu();
 extern int far MenuLocks();
 extern int far MenuHelp();
 
+/* Determine the mouse action. Uses FullMouse and HostCommand. */
 int far MouseAction(void)
 {
     (*(long *)MenuChoice) = 0L;

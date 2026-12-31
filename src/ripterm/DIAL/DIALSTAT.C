@@ -1,19 +1,19 @@
 /* Dial status. */
 
-extern char DialStatusFlag[];
-extern char DialFmtX[];
-extern char DialFmt03D[];
-extern char DialFmtD[];
-extern char DialPtr2[];
-extern long DialStatusPtr;
-extern long DialValue17;
-extern int DialValue14;
-extern int DialValue13;
-extern char DialBuf[];
-extern int DialY;
-extern int DialX;
-extern long DialValue10;
-extern long DialValue8;
+extern char DialStatusFlag[];  /* Referenced by DialStatus */
+extern char DialFmtX[];  /* Format template for Dial */
+extern char DialFmt03D[];  /* Format template for DialStatus */
+extern char DialFmtD[];  /* Format template for Dial */
+extern char DialPtr2[];  /* Shared by Dial and DialStatus */
+extern long DialStatusPtr;  /* Referenced by DialStatus */
+extern long DialValue17;  /* Shared by Dial and DialStatus */
+extern int DialValue14;  /* Shared by Dial and DialStatus */
+extern int DialValue13;  /* Shared by Dial and DialStatus */
+extern char DialBuf[];  /* Working buffer used by Dial */
+extern int DialY;  /* Dial y shared across routines */
+extern int DialX;  /* Dial x shared across routines */
+extern long DialValue10;  /* Shared by Dial and DialStatus */
+extern long DialValue8;  /* Shared by Dial and DialStatus */
 extern long far localtime();
 extern int far setcolor();
 extern int far setfillstyle();
@@ -24,9 +24,12 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern long far Format();
 
+/* Local call target for BCC. The object joiner resolves DialText in its own module. */
 int far DialText() { }
+/* Local call target for BCC. The object joiner resolves DialMessage in its own module. */
 int far DialMessage() { }
 
+/* Handle dial status. Uses HideMouse and ShowMouse. */
 void far DialStatus(void)
 {
     HideMouse();

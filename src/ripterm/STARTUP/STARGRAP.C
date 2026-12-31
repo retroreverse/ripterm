@@ -1,19 +1,19 @@
 /* Start graphics. */
 
-extern int GraphicsMode;
-extern char RipPalette[];
-extern char StartupTxtFonts[];
-extern char StartGraphicsData[];
-extern char StartupTxtF[];
-extern char StartupTxtFillOff[];
-extern int MouseEnabled;
-extern char SavedPalette[];
-extern int MenuCharWidth;
-extern int MenuHeight;
-extern int ScreenColors;
-extern int MaxColor;
-extern int MaxY;
-extern int MaxX;
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern char RipPalette[];  /* RIP palette shared across routines */
+extern char StartupTxtFonts[];  /* Display text for InitTerminal */
+extern char StartGraphicsData[];  /* Referenced by StartGraphics */
+extern char StartupTxtF[];  /* Display text for StartGraphics */
+extern char StartupTxtFillOff[];  /* Display text for StartGraphics */
+extern int MouseEnabled;  /* Mouse enabled shared across routines */
+extern char SavedPalette[];  /* Saved palette shared across routines */
+extern int MenuCharWidth;  /* Menu character width shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
+extern int ScreenColors;  /* Referenced by StartGraphics */
+extern int MaxColor;  /* Shared by InitPen and StartGraphics */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far clrscr();
 extern int far getmaxcolor();
 extern int far getmaxx();
@@ -29,10 +29,11 @@ extern int far textwidth();
 extern int far SystemFace();
 extern int far ErrorBox();
 
+/* Start graphics. Calls ErrorBox and SystemFace. */
 int far StartGraphics(int value)
 {
-    int value2;
-    long offset;
+    int value2;  /* Result from graphresult */
+    long offset;  /* Displacement */
 
     offset = 196609L;
     initgraph(((char far *)&offset + 2), (char far *)&offset, StartupTxtFonts);

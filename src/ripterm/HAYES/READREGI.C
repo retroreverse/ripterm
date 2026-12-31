@@ -12,16 +12,20 @@ extern int far strcpy();
 extern int far strlen();
 extern long far ReadReply();
 
+/* Local call target for BCC. The object joiner resolves AppendNumber in its own module. */
 int far AppendNumber() { }
+/* Local call target for BCC. The object joiner resolves AtCommand in its own module. */
 int far AtCommand() { }
+/* Local call target for BCC. The object joiner resolves WriteCommand in its own module. */
 int far WriteCommand() { }
 
+/* Read a numeric response to an S register query. Uses AppendNumber and AtCommand. */
 int far ReadRegister(void far *port, int reg)
 {
-    int result, i;
-    unsigned char value;
-    long timeout;
-    char reply[40];
+    int result, i;  /* Result from WriteCommand */
+    unsigned char value;  /* Value returned to the caller */
+    long timeout;  /* Result from ReadReply */
+    char reply[40];  /* Passed to strcpy */
 
     strcpy(reply, ReadPrefix);
     AppendNumber(reply, reg);

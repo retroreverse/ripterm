@@ -2,6 +2,7 @@
 
 extern int far farfree();
 
+/* Free panes. Calls farfree. */
 void far FreePanes(char far *window)
 {
     int i;

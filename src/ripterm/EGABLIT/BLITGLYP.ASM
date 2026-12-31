@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _BlitGlyph
+; Transfer the glyph bitmap to the display.
 _BlitGlyph label far
     push     bp
     mov      bp, sp

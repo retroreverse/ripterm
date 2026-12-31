@@ -4,37 +4,37 @@
 #include <string.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern char far *MenuLabel264Ptr[];
-extern char TermCom1Ptr[];
-extern char far *MenuLabel274Ptr[];
-extern char Term300BaudPtr[];
-extern char far *MenuLabel292Ptr[];
-extern char Term8BitsPtr[];
-extern char far *MenuLabel296Ptr[];
-extern char TermNoParityPtr[];
-extern char far *MenuLabel264Ptr2[];
-extern char Term1BitPtr[];
-extern char far *MenuLabel305Ptr[];
-extern char TermDefaultPtr[];
-extern char far *MenuLabel305Ptr2[];
-extern char TermDefaultPtr2[];
-extern char PhoneEdOkRect[];
-extern char PhoneEdOkPtr[];
-extern char EditEntryValue[];
-extern char PhoneEdTxtPhoneEditor[], PhoneEdTxtPhoneEntryEditor[];
-extern char PhoneEdTxtComPorts[], PhoneEdTxtBaudRates[];
-extern char PhoneEdTxtDataBits2[], PhoneEdTxtParity2[];
-extern char PhoneEdTxtStopBits2[], PhoneEdTxtDialingPrefix[];
-extern char PhoneEdTxtDialingSuffix[];
-extern long PaneSize;
-extern char PhoneEdFlag2, PhoneEdFlag;
-extern char EditParity, EditStops, EditBits;
-extern long EditBaud;
-extern int EditPort;
-extern int ShiftState, KeyScan, KeyCode;
+extern char far *MenuLabel264Ptr[];  /* Shared by EditModem and EditEntry */
+extern char TermCom1Ptr[];  /* Shared by EditModem and EditEntry */
+extern char far *MenuLabel274Ptr[];  /* Menu label274 pointer shared across routines */
+extern char Term300BaudPtr[];  /* Shared by EditModem and EditEntry */
+extern char far *MenuLabel292Ptr[];  /* Menu label292 pointer shared across routines */
+extern char Term8BitsPtr[];  /* Shared by EditModem and EditEntry */
+extern char far *MenuLabel296Ptr[];  /* Menu label296 pointer shared across routines */
+extern char TermNoParityPtr[];  /* Shared by EditModem and EditEntry */
+extern char far *MenuLabel264Ptr2[];  /* Menu label264 pointer 2 shared across routines */
+extern char Term1BitPtr[];  /* Shared by EditModem and EditEntry */
+extern char far *MenuLabel305Ptr[];  /* Shared by EditEntry and GetEntry */
+extern char TermDefaultPtr[];  /* Referenced by EditEntry */
+extern char far *MenuLabel305Ptr2[];  /* Shared by EditEntry and GetEntry */
+extern char TermDefaultPtr2[];  /* Referenced by EditEntry */
+extern char PhoneEdOkRect[];  /* Referenced by EditEntry */
+extern char PhoneEdOkPtr[];  /* Referenced by EditEntry */
+extern char EditEntryValue[];  /* Referenced by EditEntry */
+extern char PhoneEdTxtPhoneEditor[], PhoneEdTxtPhoneEntryEditor[];  /* Used together in EditEntry */
+extern char PhoneEdTxtComPorts[], PhoneEdTxtBaudRates[];  /* Used together in EditEntry */
+extern char PhoneEdTxtDataBits2[], PhoneEdTxtParity2[];  /* Used together in EditEntry */
+extern char PhoneEdTxtStopBits2[], PhoneEdTxtDialingPrefix[];  /* Used together in EditEntry */
+extern char PhoneEdTxtDialingSuffix[];  /* Display text for EditEntry */
+extern long PaneSize;  /* Pane size shared across routines */
+extern char PhoneEdFlag2, PhoneEdFlag;  /* Used together in EditEntry */
+extern char EditParity, EditStops, EditBits;  /* Used together in ApplyModem */
+extern long EditBaud;  /* Edit baud shared across routines */
+extern int EditPort;  /* Edit port shared across routines */
+extern int ShiftState, KeyScan, KeyCode;  /* Used together in EditEntry */
 extern void far KeyClick();
 extern int far GetMouse();
 extern void far ShowMouse();
@@ -54,14 +54,17 @@ extern void far setcolor();
 extern void far settextjustify();
 extern void far settextstyle();
 
+/* Local call target for BCC. The object joiner resolves GetEntry in its own module. */
 void far GetEntry() {}
+/* Local call target for BCC. The object joiner resolves PutEntry in its own module. */
 void far PutEntry() {}
 
+/* Run the phone directory entry editor dialog. Uses GetEntry and PutEntry. */
 int far EditEntry(void far *unused, void far *entry)
 {
-    Window far *win;
-    int sel, mx, my;
-    int canceled, btn;
+    Window far *win;  /* Result from OpenWindow */
+    int sel, mx, my;  /* Result from Choose, Passed to GetMouse, My */
+    int canceled, btn;  /* Canceled, Result from DoDialog */
 
     if (unused)
         ;

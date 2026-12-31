@@ -1,11 +1,11 @@
 /* Run app menu. */
 
-extern char App123456789012345678Ptr[];
-extern char AppTxtCantOpenApplicatio[];
-extern char AppTxtApplicationExecuti[];
-extern char AppFmtCantReadApplicatio[];
-extern char AppCommand[];
-extern int AppFlags;
+extern char App123456789012345678Ptr[];  /* App123456789012345678 pointer shared across routines */
+extern char AppTxtCantOpenApplicatio[];  /* Display text for EditApps */
+extern char AppTxtApplicationExecuti[];  /* Display text for RunAppMenu */
+extern char AppFmtCantReadApplicatio[];  /* Format template for EditApps */
+extern char AppCommand[];  /* App command shared across routines */
+extern int AppFlags;  /* App flags shared across routines */
 extern int far close();
 extern int far ExpandHost();
 extern int far DosShell();
@@ -17,10 +17,11 @@ extern int far OpenApps();
 extern int far ReadApp();
 extern int far ListApps();
 
+/* Run app menu. Uses OpenApps and RunProgram. */
 void far RunAppMenu(void)
 {
-    int value, pos;
-    char buf[256];
+    int value, pos;  /* Result from OpenApps, Result from Choose */
+    char buf[256];  /* Passed to RunProgram */
 
     if ((value = OpenApps()) == (-1)) {
         Message(-1, AppTxtCantOpenApplicatio);

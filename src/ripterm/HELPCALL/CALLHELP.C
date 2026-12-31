@@ -1,8 +1,9 @@
 /* Context help hook. */
 
-extern long HelpHook;
+extern long HelpHook;  /* Shared by CallHelp and SetHelp */
 extern int far WarningBell();
 
+/* Call help. Calls WarningBell. */
 int far CallHelp(int topic)
 {
     if (HelpHook) {

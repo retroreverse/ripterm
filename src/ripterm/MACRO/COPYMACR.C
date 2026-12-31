@@ -5,9 +5,10 @@ extern int far strcpy();
 extern int far strlen();
 extern long far GetMemory();
 
+/* Copy macro. Calls GetMemory. */
 long far CopyMacro(char far *macro, long slot)
 {
-    long length;
+    long length;  /* Result from GetMemory */
 
     if (!macro) {
         return 0L;

@@ -1,6 +1,6 @@
 /* New window. */
 
-extern long AllocHook;
+extern long AllocHook;  /* Allocate hook shared across routines */
 extern int far farfree();
 extern int far setmem(char far *, int, char);
 extern int far strcpy();
@@ -9,10 +9,11 @@ extern int far SplitPanes();
 extern int far SizePanes();
 extern int far InitPanes();
 
+/* Determine the new window. Uses SplitPanes and InitPanes. */
 long far NewWindow(int start, int corner, int flags, int title, int flags2,
     int size, int option)
 {
-    char far *cursor;
+    char far *cursor;  /* Passed to setmem */
 
     if ((cursor = (char far *)((long (far *)())AllocHook)(75))) {
         setmem(cursor, 75, (char)0);

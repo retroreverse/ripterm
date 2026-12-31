@@ -1,19 +1,21 @@
 /* Keep the new value in the session variable list. */
 
-extern char VarList[];
+extern char VarList[];  /* Referenced by SetVar */
 extern int far farfree();
 extern int far strcpy();
 extern int far strlen();
 extern long far GetMemory();
 extern long far ListAdd();
 
+/* Local call target for BCC. The object joiner resolves LookupVar in its own module. */
 long far LookupVar() { }
 
+/* Keep the new value in the session variable list. Uses GetMemory and ListAdd. */
 int far SetVar(long name, long value)
 {
-    char far *entry;
-    char far *key;
-    char far *copy;
+    char far *entry;  /* Result from LookupVar */
+    char far *key;  /* Result from GetMemory */
+    char far *copy;  /* Copy */
 
     if (!name || !value) {
         return 0;

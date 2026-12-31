@@ -1,14 +1,14 @@
 /* Open download. */
 
-extern long TransferPath;
-extern char ReceivedList[];
-extern long ReceivedTail;
-extern int XferwinValue4;
-extern char XferwinFmtSS[];
-extern char XferwinTxtRiptermHlp[];
-extern char XferwinTxtRiptermHl2[];
-extern char XferwinTxtW[];
-extern char XferwinTxtText[];
+extern long TransferPath;  /* Shared by OpenDownload and OpenUpload */
+extern char ReceivedList[];  /* Shared by ReceivedFile and OpenDownload */
+extern long ReceivedTail;  /* Referenced by OpenDownload */
+extern int XferwinValue4;  /* Xferwin value 4 shared across routines */
+extern char XferwinFmtSS[];  /* Format template for OpenDownload */
+extern char XferwinTxtRiptermHlp[];  /* Display text for OpenDownload */
+extern char XferwinTxtRiptermHl2[];  /* Display text for OpenDownload */
+extern char XferwinTxtW[];  /* Display text for OpenDownload */
+extern char XferwinTxtText[];  /* Display text for OpenDownload */
 extern int far farfree();
 extern long far fopen();
 extern int far sprintf();
@@ -23,15 +23,17 @@ extern long far ListAdd();
 extern int far ListDelete();
 extern int far fnsplit();
 
+/* Local call target for BCC. The object joiner resolves SameFile in its own module. */
 int far SameFile() { }
 
+/* Open download. Return TransferPath. */
 long far OpenDownload(long transfer, long path, long mode)
 {
     int i;
-    long offset;
-    long length;
-    char buf[10];
-    char buf2[6];
+    long offset;  /* Result from IconPath */
+    long length;  /* Result from GetMemory */
+    char buf[10];  /* Working buffer */
+    char buf2[6];  /* Buffer 2 */
 
     i = 0;
     if (transfer) ;

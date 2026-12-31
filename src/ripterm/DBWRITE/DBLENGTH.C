@@ -2,6 +2,7 @@
 
 extern unsigned far strlen();
 
+/* Handle lengths in the record database. Calls strlen. */
 void far DbLengths(char far *fields, int count, char far *lengths)
 {
     int i;

@@ -2,4 +2,4 @@
 
 char MaxX[3];                               /* last screen column */
 int MaxY;                                   /* last screen row */
-char ScrollFlag;
+char ScrollFlag;  /* Scroll flag */

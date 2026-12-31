@@ -2,8 +2,8 @@
 
 #include <graphics.h>
 
-extern int ButtonState, HotlabelValue, HotlabelValue2;
-extern char DialogTxtTilde[];
+extern int ButtonState, HotlabelValue, HotlabelValue2;  /* Used together in PaintLabel */
+extern char DialogTxtTilde[];  /* Display text for ShowButton */
 extern int far CountChar(char *, char);
 extern void far Panel(), far Bevel(), far RaiseEdge(), far SunkenRim();
 extern void far DrawLabel(), far PlainLabel();
@@ -12,11 +12,13 @@ extern void far DrawLabel(), far PlainLabel();
 #define INNER x + dx, y + dy, *right - dx, *bottom - dy
 #define RIM x - 1, y - 1, *right + 1, *bottom + 1
 
+/* Draw a raised or depressed label and set the hot key limits. Called by ButtonLabel and
+   ShowButton. */
 void far PaintLabel(int x, int y, int flags, char *label, int *right,
                     int *bottom, int face, int size, int active,
                     int color, int down)
 {
-    int width, height, dx, dy, left, base;
+    int width, height, dx, dy, left, base;  /* Result from textwidth, Result from textheight, Dx, Dy, Passed to PlainLabel, Base address */
 
     if (face == -1)
         face = 0;

@@ -1,22 +1,23 @@
 /* Highlight a row of the pull-down menu. */
 
 typedef struct {
-    int value;
-    char rest[32];
+    int value;  /* Working value */
+    char rest[32];  /* Rest */
 } MenuField;
 
-extern MenuField DropLeft[], DropTop[], DropRight[];
-extern unsigned HostBuffer, HostBufSeg;
-extern int MenuHeight;
+extern MenuField DropLeft[], DropTop[], DropRight[];  /* Used together in CountLines */
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
+extern int MenuHeight;  /* Menu height shared across routines */
 extern void HideMouse(void), ShowMouse(void);
 extern void putimage(int, int, unsigned, unsigned, int);
 extern void GetImage(int, int, int, int, unsigned, unsigned);
 extern void ShadeBox(int, int, int, int, int, int, int);
 extern void rectangle(int, int, int, int), setcolor(int);
 
+/* Highlight a row of the pull-down menu. Uses HideMouse and ShowMouse. */
 int HiliteItem(int menu, int item, int raised)
 {
-    int left, top, right, bottom;
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
 
     left = DropLeft[menu].value + 2;
     top = DropTop[menu].value + (MenuHeight + 4) * item + 1;

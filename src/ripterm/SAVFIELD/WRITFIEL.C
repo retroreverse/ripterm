@@ -3,9 +3,10 @@
 extern int far strlen();
 extern int far write();
 
+/* Write field. Calls strlen and write. */
 int far WriteField(int dest, long src)
 {
-    int length;
+    int length;  /* Data length */
 
     if (src) {
         length = (strlen(src)) + 1;

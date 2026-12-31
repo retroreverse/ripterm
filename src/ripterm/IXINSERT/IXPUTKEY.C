@@ -1,12 +1,13 @@
 /* Index put key. */
 
-extern long IxHandles;
+extern long IxHandles;  /* Index handles shared across routines */
 extern int far IxMakeSlot();
 
+/* Put index key. Calls IxMakeSlot. */
 int far IxPutKey(char far *index, long page, long key, char far *slot, int
     size)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Address of the index page */
 
     if ((IxMakeSlot(index, page, slot, size)) == (-1)) {
         return -1;

@@ -1,14 +1,15 @@
 /* Seek to a phone record and read the complete entry. */
 
-extern char PhoneioFmtInvalidDirectoryD[];
-extern char PhoneioFmtCantSeekDirectoryD[];
-extern char PhoneioFmtErrorReadingDirect[];
+extern char PhoneioFmtInvalidDirectoryD[];  /* Format template for ReadPhone */
+extern char PhoneioFmtCantSeekDirectoryD[];  /* Format template for ReadPhone */
+extern char PhoneioFmtErrorReadingDirect[];  /* Format template for ReadPhone */
 extern long far lseek();
 extern int far setmem(char far *, int, char);
 extern int far read();
 extern int far Message();
 extern int far NoDirectory();
 
+/* Seek to a phone record and read the complete entry. Calls NoDirectory and Message. */
 int far ReadPhone(int handle, int slot, long entry)
 {
     setmem((*(char far * *)&entry), 100, (char)0);

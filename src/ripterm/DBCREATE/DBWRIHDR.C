@@ -1,10 +1,11 @@
 /* Database write header. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern long far lseek();
 extern int far strlen();
 extern int far write();
 
+/* Write database header. Uses lseek and strlen. */
 int far DbWriteHeader(int db, char far *record)
 {
     int value;

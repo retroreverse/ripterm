@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _PutGlyph
+; Write a glyph to the display.
 _PutGlyph label far
     push     bp
     mov      bp, sp

@@ -5,9 +5,10 @@ extern int far TestCarrier();
 extern int far ReadKey();
 extern int far KeyReady();
 
+/* Determine the transfer key. Uses KeyReady and TestCarrier. */
 int far XferKey(char far *transfer)
 {
-    int value;
+    int value;  /* Result from ReadKey */
 
     while (KeyReady()) {
         value = ReadKey();

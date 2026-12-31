@@ -1,16 +1,17 @@
 /* Drain the receive queue in blocks. */
 
 typedef struct Port {
-    char header[16];
-    int pending;
-    char control[64];
-    int(far *read)();
+    char header[16];  /* Header */
+    int pending;  /* Pending */
+    char control[64];  /* Control */
+    int(far *read)();  /* Read callback */
 } Port;
 
+/* Drain the receive queue in blocks. Calls read. */
 int far FlushInput(Port far *port)
 {
-    char buffer[64];
-    int status;
+    char buffer[64];  /* Working storage */
+    int status;  /* Value returned to the caller */
 
     do {
         status = port->read(port, buffer, sizeof buffer);

@@ -1,34 +1,35 @@
 /* Bind images. */
 
-extern long ResourceBuf;
-extern long ResourceBuf2;
-extern long ResourceBuf3;
-extern long ResourceBuf4;
-extern long ResourceBuf5;
-extern long ResourceBuf6;
-extern long ResourceBuf7;
-extern long ResourceBuf8;
-extern long ResourceBuf9;
-extern long ResourceBuf10;
-extern long ResourceBuf11;
-extern long ResourceBuf12;
-extern long ResourceBuf13;
-extern long ResourceBuf14;
-extern long BindImagesBuf;
-extern long BindImagesBuf2;
-extern long BindImagesBuf3;
-extern long BindImagesBuf4;
-extern long BindImagesBuf5;
-extern long BindImagesBuf6;
-extern long BindImagesBuf7;
-extern long BindImagesBuf8;
-extern long BindImagesBuf9;
-extern long BindImagesBuf10;
-extern long BindImagesBuf11;
-extern long BindImagesBuf12;
-extern long BindImagesBuf13;
-extern long BindImagesBuf14;
+extern long ResourceBuf;  /* Working buffer used by BindImages */
+extern long ResourceBuf2;  /* Working buffer used by BindImages */
+extern long ResourceBuf3;  /* Working buffer used by BindImages */
+extern long ResourceBuf4;  /* Working buffer used by BindImages */
+extern long ResourceBuf5;  /* Working buffer used by BindImages */
+extern long ResourceBuf6;  /* Working buffer used by BindImages */
+extern long ResourceBuf7;  /* Working buffer used by BindImages */
+extern long ResourceBuf8;  /* Working buffer used by BindImages */
+extern long ResourceBuf9;  /* Working buffer used by BindImages */
+extern long ResourceBuf10;  /* Working buffer used by BindImages */
+extern long ResourceBuf11;  /* Working buffer used by BindImages */
+extern long ResourceBuf12;  /* Working buffer used by BindImages */
+extern long ResourceBuf13;  /* Working buffer used by BindImages */
+extern long ResourceBuf14;  /* Working buffer used by BindImages */
+extern long BindImagesBuf;  /* Working buffer used by BindImages */
+extern long BindImagesBuf2;  /* Working buffer used by BindImages */
+extern long BindImagesBuf3;  /* Working buffer used by BindImages */
+extern long BindImagesBuf4;  /* Working buffer used by BindImages */
+extern long BindImagesBuf5;  /* Working buffer used by BindImages */
+extern long BindImagesBuf6;  /* Working buffer used by BindImages */
+extern long BindImagesBuf7;  /* Working buffer used by BindImages */
+extern long BindImagesBuf8;  /* Working buffer used by BindImages */
+extern long BindImagesBuf9;  /* Working buffer used by BindImages */
+extern long BindImagesBuf10;  /* Working buffer used by BindImages */
+extern long BindImagesBuf11;  /* Working buffer used by BindImages */
+extern long BindImagesBuf12;  /* Working buffer used by BindImages */
+extern long BindImagesBuf13;  /* Working buffer used by BindImages */
+extern long BindImagesBuf14;  /* Working buffer used by BindImages */
 
+/* Bind images. Called by ReadResources. */
 void far BindImages(void)
 {
     BindImagesBuf = ResourceBuf14;

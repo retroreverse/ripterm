@@ -1,9 +1,9 @@
 /* Database open. */
 
-extern long DbKeyBuf;
-extern int DbKeyLimit;
-extern int DbKeyLen;
-extern int DbError;
+extern long DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit;  /* Database key limit shared across routines */
+extern int DbKeyLen;  /* Database key length shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern long far malloc();
 extern long far DbNew();
 extern int far DbOpenFile();
@@ -17,11 +17,12 @@ extern long far IndexName();
 extern int far DbInit();
 extern int far IxPageSize();
 
+/* Open database. Uses IxPageSize and DbNewKey. */
 long far DbOpen(long db)
 {
-    long result;
-    char buf[80];
-    char buf2[80];
+    long result;  /* Result from DbNew */
+    char buf[80];  /* Working buffer */
+    char buf2[80];  /* Buffer 2 */
 
     DbError = 0;
     if (!(IxPageSize()) && (DbInit(5, 512)) != 1) {

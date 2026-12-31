@@ -2,10 +2,11 @@
 
 extern int far PortIn();
 
+/* Count transmit. Calls PortIn. */
 long far TxCount(char far *port)
 {
-    int status;
-    char far *uart;
+    int status;  /* Result from PortIn */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     status = PortIn((*(int far *)(uart + 10)) + 5);

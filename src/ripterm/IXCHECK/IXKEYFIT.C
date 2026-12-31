@@ -2,6 +2,7 @@
 
 extern int far IxPageSize();
 
+/* Handle key fits in the index tree. Calls IxPageSize. */
 int far IxKeyFits(int index)
 {
     if (((unsigned)(((unsigned)(IxPageSize())) - 28u)) >= (*(unsigned int

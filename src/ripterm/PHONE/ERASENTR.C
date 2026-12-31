@@ -1,19 +1,19 @@
 /* Erase entries. */
 
-extern long HostBuffer;
-extern int PhoneHandle;
-extern char PhoneFlag[];
-extern char PhoneFmtEraseSselectedEntr[];
-extern char PhoneFmtD2[];
-extern char PhoneTxtY[];
-extern char PhoneTxtIes[];
-extern char PhoneTxtAreYouAbsolutelySu[];
-extern char PhoneFmtErasingDDialingDir[];
-extern char PhoneTxtOneMomentPlease[];
-extern char PhoneFmtCantSeekRecordD[];
-extern char PhoneFmtCouldNotReadEntryD[];
-extern char PhoneFmtCouldNotWriteEntry[];
-extern char PhoneEntry[];
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern int PhoneHandle;  /* Phone handle shared across routines */
+extern char PhoneFlag[];  /* Shared by ClearRows and EraseEntries */
+extern char PhoneFmtEraseSselectedEntr[];  /* Format template for EraseEntries */
+extern char PhoneFmtD2[];  /* Format template for EraseEntries */
+extern char PhoneTxtY[];  /* Display text for EraseEntries */
+extern char PhoneTxtIes[];  /* Display text for EraseEntries */
+extern char PhoneTxtAreYouAbsolutelySu[];  /* Display text for EraseEntries */
+extern char PhoneFmtErasingDDialingDir[];  /* Format template for EraseEntries */
+extern char PhoneTxtOneMomentPlease[];  /* Display text for EraseEntries */
+extern char PhoneFmtCantSeekRecordD[];  /* Format template for EraseEntries */
+extern char PhoneFmtCouldNotReadEntryD[];  /* Format template for EraseEntries */
+extern char PhoneFmtCouldNotWriteEntry[];  /* Format template for EraseEntries */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
 extern long far lseek();
 extern int far sprintf();
 extern int far YesNo();
@@ -25,18 +25,25 @@ extern int far CloseWindow();
 extern int far ErrorBox();
 extern int far ClearEntry();
 
+/* Local call target for BCC. The object joiner resolves CountMarked in its own module. */
 int far CountMarked() { }
+/* Local call target for BCC. The object joiner resolves MarkedEntry in its own module. */
 int far MarkedEntry() { }
+/* Local call target for BCC. The object joiner resolves MarkEntry in its own module. */
 int far MarkEntry() { }
+/* Local call target for BCC. The object joiner resolves ShowRows in its own module. */
 int far ShowRows() { }
+/* Local call target for BCC. The object joiner resolves NoSelection in its own module. */
 int far NoSelection() { }
+/* Local call target for BCC. The object joiner resolves LoadPage in its own module. */
 int far LoadPage() { }
 
+/* Erase entries. Uses CountMarked and ShowRows. */
 void far EraseEntries(long entry)
 {
-    int value, pos;
+    int value, pos;  /* Result from CountMarked, Result from MarkedEntry */
     int temp;
-    long offset;
+    long offset;  /* Result from Notice */
 
     offset = 0L;
     if (!(value = CountMarked())) {

@@ -1,25 +1,26 @@
 /* Flush the indexes of an open database. */
 
 typedef struct Key {
-    struct Key far *next;
-    int active;
-    long field;
-    void far *index;
+    struct Key far *next;  /* Link to the next entry */
+    int active;  /* Active */
+    long field;  /* Field */
+    void far *index;  /* Entry index */
 } Key;
 
 typedef struct {
-    char header[38];
-    Key far *keys;
+    char header[38];  /* Header */
+    Key far *keys;  /* Keys */
 } Database;
 
-extern Database far *DbList;
-extern int DbError;
+extern Database far *DbList;  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far IxFlush();
 extern int far ChainFind();
 
+/* Flush the indexes of an open database. Calls ChainFind and IxFlush. */
 int far DbFlush(Database far *db)
 {
-    int status;
+    int status;  /* Value returned to the caller */
     Key far *key;
 
     DbError = 0;

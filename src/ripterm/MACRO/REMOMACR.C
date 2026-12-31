@@ -1,15 +1,16 @@
 /* Remove macro. */
 
-extern char MacroList[];
-extern char far *MacroTop;
+extern char MacroList[];  /* Macro list shared across routines */
+extern char far *MacroTop;  /* Macro top shared across routines */
 extern int far farfree();
 extern int far ListDelete();
 extern long far ListForward();
 
+/* Remove macro. Calls ListForward and ListDelete. */
 void far RemoveMacro(int slot)
 {
-    char far *cursor;
-    char far *cursor2;
+    char far *cursor;  /* Result from ListForward */
+    char far *cursor2;  /* Cursor 2 */
 
     cursor = (char far *)ListForward(MacroTop, (long)(slot - 1));
     if ((*(long *)&cursor) == (*(long *)&MacroTop)) {

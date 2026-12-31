@@ -1,5 +1,6 @@
 /* Is digit 36. */
 
+/* Test whether the character is a valid base-36 digit. */
 int far IsDigit36(char ch)
 {
     if (ch >= 48 && ch <= 57) {

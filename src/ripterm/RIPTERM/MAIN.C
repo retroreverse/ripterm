@@ -5,6 +5,7 @@ extern int far ParseArgs();
 extern int far InitTerminal();
 extern int far Quit();
 
+/* Start the terminal and enter its command loop. */
 int far main(int argc, long argv)
 {
     ParseArgs(argc, argv);

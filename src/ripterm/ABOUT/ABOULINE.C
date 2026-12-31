@@ -4,6 +4,7 @@ extern int far line();
 extern int far setcolor();
 extern int far setlinestyle();
 
+/* Alternate complementary line masks to shade the About panel. */
 void far AboutLines(int value, int count, int limit, int mode, int flags, int
     size)
 {

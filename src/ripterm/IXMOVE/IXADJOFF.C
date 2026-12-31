@@ -1,5 +1,6 @@
 /* Index adjust offsets. */
 
+/* Handle adjust offsets in the index tree. Called by IxMoveData. */
 void far IxAdjustOffsets(char far *index, char far *page, int key)
 {
     int value, j, k;

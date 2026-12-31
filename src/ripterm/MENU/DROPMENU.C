@@ -1,18 +1,19 @@
 /* Restore the screen under a pull-down menu. */
 
 typedef struct {
-    int value;
-    char rest[32];
+    int value;  /* Working value */
+    char rest[32];  /* Rest */
 } MenuField;
 
-extern MenuField MenuImageSeg[], DropTop[], DropLeft[];
-extern MenuField MenuRight[], MenuLeft[];
-extern unsigned WorkBuf, WorkSeg, HostBuffer, HostBufSeg;
-extern int MenuHeight;
+extern MenuField MenuImageSeg[], DropTop[], DropLeft[];  /* Used together in CountLines */
+extern MenuField MenuRight[], MenuLeft[];  /* Used together in CountLines */
+extern unsigned WorkBuf, WorkSeg, HostBuffer, HostBufSeg;  /* Used together in DropMenu */
+extern int MenuHeight;  /* Menu height shared across routines */
 extern void HideMouse(void), ShowMouse(void), FreeMouse(void);
 extern void putimage(int, int, unsigned, unsigned, int);
 extern void GetImage(int, int, int, int, unsigned, unsigned);
 
+/* Restore the screen under a pull-down menu. Uses HideMouse and FreeMouse. */
 int DropMenu(int menu, int highlight)
 {
     HideMouse();

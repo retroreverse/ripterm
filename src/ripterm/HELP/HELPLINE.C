@@ -1,9 +1,9 @@
 /* Draw a line of help text and collect its links. */
 
 void __emit__(unsigned char, ...);
-extern char LinkMark[];
-extern char LinkFormat[];
-extern char _ctype[];
+extern char LinkMark[];  /* Referenced by HelpLine */
+extern char LinkFormat[];  /* Referenced by HelpLine */
+extern char _ctype[];  /* Ctype shared across routines */
 extern int far outtextxy();
 extern int far setcolor();
 extern int far sscanf();
@@ -12,23 +12,26 @@ extern int far strtol();
 extern int far textwidth();
 extern int far ColorText();
 
+/* Local call target for BCC. The object joiner resolves AddLink in its own module. */
 int far AddLink() { }
+/* Local call target for BCC. The object joiner resolves HelpFrame in its own module. */
 int far HelpFrame() { }
 
+/* Draw a line of help text and collect its links. Uses ColorText and AddLink. */
 void far HelpLine(int x, int y, long text)
 {
-    int fields;
-    char far *mark;
-    char far *end;
-    char far *run;
-    int link;
-    int left;
-    int top;
-    int right;
-    int bottom;
-    int xPos;
-    int yPos;
-    char tail[2];
+    int fields;  /* Result from sscanf */
+    char far *mark;  /* Result from strstr */
+    char far *end;  /* Result from strstr */
+    char far *run;  /* Passed to textwidth */
+    int link;  /* Result from strtol */
+    int left;  /* Left */
+    int top;  /* Top */
+    int right;  /* Right */
+    int bottom;  /* Bottom */
+    int xPos;  /* Passed to HelpFrame */
+    int yPos;  /* Y position */
+    char tail[2];  /* Queue tail */
 
     if (!(mark = (char far *)strstr(text, LinkMark))) {
         ColorText(0, x, y, text);

@@ -3,17 +3,18 @@
 #include <string.h>
 
 typedef struct {
-    char *name;
-    int topic;
-    int left, top, right, bottom;
+    char *name;  /* Name string */
+    int topic;  /* Topic */
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
 } Link;
 
-extern Link *HelpLinks;
-extern int LinkCount;
+extern Link *HelpLinks;  /* Help links shared across routines */
+extern int LinkCount;  /* Link count shared across routines */
 extern void KeyClick(void);
 extern char *GetMemory(unsigned);
 extern int textwidth(char *), textheight(char *);
 
+/* Save the topic name and screen bounds for a help link. Calls KeyClick and GetMemory. */
 int AddLink(char *name, int topic, int x, int y)
 {
     if (LinkCount >= 50) {

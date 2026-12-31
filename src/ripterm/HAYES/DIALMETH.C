@@ -1,5 +1,6 @@
 /* Dial method. */
 
+/* Determine the dial method. */
 int far DialMethod(char far *port, int value)
 {
     if (!port) {

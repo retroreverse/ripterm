@@ -1,19 +1,20 @@
 /* Fetch the selected record and split its fields. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbReadData();
 extern int far DbUnpack();
 extern int far DbReadSize();
 extern int far IxCurrent();
 extern int far ChainFind();
 
+/* Handle read in the record database. Uses ChainFind and DbUnpack. */
 int far DbRead(char far *db, char far *index, long fields, char far *buffer,
     int capacity)
 {
-    int status;
-    long position;
-    int length;
+    int status;  /* Result from IxCurrent */
+    long position;  /* Position */
+    int length;  /* Data length */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

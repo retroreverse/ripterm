@@ -8,14 +8,15 @@ extern int far IxMoveKeys();
 extern int far IxEntrySize();
 extern int far IxKeySize();
 
+/* Find a split point and move the left group of keys. Uses IxEntrySize and IxInsertPage. */
 int far IxSplitLeft(char far *index, char far *key, long number,
                     char far *page, int slot, long parent, int parentSlot)
 {
-    register int right;
-    int extra;
-    int left;
-    int split;
-    int limit;
+    register int right;  /* Result from IxEntrySize */
+    int extra;  /* Result from IxLeftSize */
+    int left;  /* Result from IxEntrySize */
+    int split;  /* Split */
+    int limit;  /* Upper bound */
 
     limit = (*(unsigned int far *)(*(char far **)(index + 4))) - 16u;
     split = slot;

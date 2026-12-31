@@ -1,7 +1,8 @@
 /* Send modem text, including quoted NULs. */
 
-extern char far *ComPort;
+extern char far *ComPort;  /* Com port shared across routines */
 
+/* Send modem text, including quoted NULs. */
 void far SendControl(char far *text)
 {
     for (; (*(char far *)text) != 0; (*(int *)(char *)&text)++) {

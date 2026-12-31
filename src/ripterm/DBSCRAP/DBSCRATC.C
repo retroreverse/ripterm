@@ -1,13 +1,14 @@
 /* Database scratch area. */
 
-extern int DbScratchValue;
-extern char far *DbScratchBuf;
-extern char DbList[];
-extern int DbError;
+extern int DbScratchValue;  /* Referenced by DbScratch */
+extern char far *DbScratchBuf;  /* Working buffer used by DbScratch */
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern long far malloc();
 extern int far ChainFind();
 
+/* Database operation for scratch. Return DbScratchBuf. */
 long far DbScratch(char far *db, char far *record)
 {
     int i;

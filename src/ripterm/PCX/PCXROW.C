@@ -1,12 +1,13 @@
 /* Expand one run length encoded scan line. */
 
-extern int PcxStride;
+extern int PcxStride;  /* Pcx stride shared across routines */
 extern int far fgetc();
 extern int far memset();
 
+/* Expand one run length encoded scan line. Calls memset and fgetc. */
 int far PcxRow(char far *row, long stream)
 {
-    int col, pixel, run;
+    int col, pixel, run;  /* Value returned to the caller, Result from fgetc, Run */
 
     col = 0;
     memset(row, 0, PcxStride);

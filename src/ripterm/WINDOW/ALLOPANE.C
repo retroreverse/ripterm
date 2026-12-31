@@ -1,23 +1,24 @@
 /* Allocate all four screen images or release the partial set. */
 
 typedef struct {
-    int left, top, width, height;
-    char frame[8];
-    void *image[4];
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
+    char frame[8];  /* Frame */
+    void *image[4];  /* Image */
     struct {
-        int top, bottom;
+        int top, bottom;  /* Top, Bottom */
     } strip[4];
-    unsigned size[4];
-    char title[6];
-    char name[1];
+    unsigned size[4];  /* Storage size */
+    char title[6];  /* Title */
+    char name[1];  /* Name string */
 } Window;
 
 #include <alloc.h>
 
+/* Allocate all four screen images or release the partial set. Called by InitPanes. */
 int AllocPanes(Window *win)
 {
-    void *image[4];
-    int failed = 0;
+    void *image[4];  /* Image */
+    int failed = 0;  /* Failed */
     int i;
 
     image[0] = image[1] = image[2] = image[3] = 0;

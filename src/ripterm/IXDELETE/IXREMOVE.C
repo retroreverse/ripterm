@@ -1,17 +1,18 @@
 /* Index remove. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxPrune();
 extern int far IxShrinkRoot();
 extern int far IxDeletePage();
 extern int far IxChild();
 
+/* Remove index. Uses IxChild and IxShrinkRoot. */
 int far IxRemove(char far *index, long page)
 {
-    int result;
-    char far *pagePtr;
-    long offset;
+    int result;  /* Result from IxDeletePage */
+    char far *pagePtr;  /* Address of the index page */
+    long offset;  /* Displacement */
 
     pagePtr = (*(char far * far *)(index + 4));
     if ((IxChild(index, (*(long far *)(pagePtr + 2)), (char far *)&offset))

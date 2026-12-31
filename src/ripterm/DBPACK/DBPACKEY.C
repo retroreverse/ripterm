@@ -1,15 +1,16 @@
 /* Build a composite key. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far strcpy();
 extern int far strlen();
 
+/* Pack database key. Calls strlen and strcpy. */
 int far DbPackKey(char far *db, char far *record, char far *field, int length)
 {
     int i, j;
-    int length2;
-    long offset;
-    char far *cursor;
+    int length2;  /* Length 2 */
+    long offset;  /* Passed to strlen */
+    char far *cursor;  /* Current position */
 
     i = 0;
     (*(char far *)field) = (*(char far *)(db + 4));

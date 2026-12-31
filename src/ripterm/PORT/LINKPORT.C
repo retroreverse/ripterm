@@ -4,21 +4,21 @@
 
 typedef int(far *Handler)();
 typedef struct Port {
-    long id;
-    struct Port far *next;
-    char state[6];
-    int error;
-    int flags;
-    Handler enable, disable, status, close, command;
-    Handler inReady, outReady, inEmpty, outEmpty, carrier;
-    Handler inCount, outCount, inSize, outSize, reset;
-    Handler read, write, dump, getStatus, start, stop, flush, pause,
+    long id;  /* Identifier */
+    struct Port far *next;  /* Link to the next entry */
+    char state[6];  /* State */
+    int error;  /* Error code */
+    int flags;  /* Option bits */
+    Handler enable, disable, status, close, command;  /* Enable, Disable, Operation status, Close, Command code */
+    Handler inReady, outReady, inEmpty, outEmpty, carrier;  /* In ready, Output ready, In empty, Output empty, Carrier */
+    Handler inCount, outCount, inSize, outSize, reset;  /* In count, Output count, In size, Output size, Reset */
+    Handler read, write, dump, getStatus, start, stop, flush, pause,  /* Read, Write, Dump, Get status, Starting position, Stop, Flush, Pause */
         clearError;
-    long user;
+    long user;  /* User */
 } Port;
 
-extern unsigned PortList, PortListSeg;
-extern int PortCleanup;
+extern unsigned PortList, PortListSeg;  /* Used together in LinkPort */
+extern int PortCleanup;  /* Referenced by LinkPort */
 extern int far atexit();
 extern int far NoControl();
 extern int far NoStatus();
@@ -30,6 +30,7 @@ extern int far ClosePort();
 extern int far ClearPortError();
 extern int far ClosePorts();
 
+/* Link a port into the active list and install default handlers. Calls atexit. */
 void far LinkPort(Port far *port)
 {
     if (!PortCleanup) {

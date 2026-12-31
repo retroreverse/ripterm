@@ -1,21 +1,23 @@
 /* Join button text. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
-extern char far *WorkBuf;
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far farfree();
 extern int far strcat();
 extern int far strcpy();
 extern int far strlen();
 extern long far GetMemory();
 
+/* Local call target for BCC. The object joiner resolves SaveButtonText in its own module. */
 int far SaveButtonText() { }
 
+/* Join button text. Calls GetMemory and SaveButtonText. */
 int far JoinButtonText(long text, int slot)
 {
     int value;
     char far *ptr;
-    long length;
+    long length;  /* Result from GetMemory */
 
     value = (*(int far *)(Buttons + (slot * 72) + 16));
     if ((*(long far *)(Buttons + (slot * 72) + 59))) {

@@ -3,12 +3,13 @@
 #include <dos.h>
 #include <ctype.h>
 
-extern unsigned HostBuffer, HostBufSeg;
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
 extern void far setmem(int, int, int, char);
 
+/* Expand control characters in the host string. Uses setmem and toupper. */
 char far *UpperHost(char far *text)
 {
-    char far *out;
+    char far *out;  /* Result from MK_FP */
 
     setmem(HostBuffer, HostBufSeg, 4096, 0);
     out = MK_FP(HostBufSeg, HostBuffer);

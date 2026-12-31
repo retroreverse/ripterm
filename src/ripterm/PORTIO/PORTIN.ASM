@@ -9,6 +9,7 @@ _DATA ends
 PORTIO_TEXT segment byte public 'CODE'
     assume   cs:PORTIO_TEXT, ds:DGROUP
     public   _PortIn
+; Read a byte from the selected I/O port.
 _PortIn label far
     push     bp
     mov      bp, sp

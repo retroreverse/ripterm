@@ -1,15 +1,16 @@
 /* Database close. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbCloseKeys();
 extern int far DbCloseFile();
 extern int far DbFlush();
 extern int far ChainFind();
 
+/* Close database. Uses ChainFind and DbCloseFile. */
 int far DbClose(long db)
 {
-    int result;
+    int result;  /* Value returned to the caller */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

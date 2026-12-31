@@ -2,6 +2,7 @@
 
 extern int far setfillstyle();
 
+/* Fill back. Calls setfillstyle. */
 void far BackFill(int color)
 {
     if (!color) {

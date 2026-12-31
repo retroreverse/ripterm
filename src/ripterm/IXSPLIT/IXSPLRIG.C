@@ -8,10 +8,11 @@ extern int far IxMoveKeys();
 extern int far IxEntrySize();
 extern int far IxKeySize();
 
+/* Split index right. Uses IxEntrySize and IxInsertPage. */
 int far IxSplitRight(char far *index, char far *page, long key, char far
     *slot, int size, long offset, int record)
 {
-    int value;
+    int value;  /* Result from IxEntrySize */
     int temp;
     int temp2;
     int temp3;

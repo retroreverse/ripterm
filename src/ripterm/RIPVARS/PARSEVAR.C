@@ -3,14 +3,15 @@
 #include <ctype.h>
 #include <string.h>
 
-extern int VarValue2;
-extern char VarBuf[], VarBuf2[];
+extern int VarValue2;  /* Shared by NextToken and ParseVar */
+extern char VarBuf[], VarBuf2[];  /* Used together in NextToken */
 
+/* Read a variable name between dollar signs. Uses strchr and strupr. */
 int far ParseVar(char far *text, char far **name)
 {
     int i;
-    char far *end;
-    char far *buffer;
+    char far *end;  /* Result from strchr */
+    char far *buffer;  /* Local copy of VarBuf2 */
 
     if (VarValue2)
         buffer = VarBuf2;

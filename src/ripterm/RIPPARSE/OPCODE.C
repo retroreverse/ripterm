@@ -2,8 +2,9 @@
 
 #include <ctype.h>
 
-extern char far *RipSyntax[];
+extern char far *RipSyntax[];  /* Referenced by FindOpcode */
 
+/* Locate a command and skip its one or two character name. Calls isdigit. */
 int far FindOpcode(char far *line, char far **args, char far **syntax)
 {
     int i;

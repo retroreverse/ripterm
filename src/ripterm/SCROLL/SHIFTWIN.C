@@ -2,17 +2,19 @@
 
 #include <dos.h>
 
-extern int MaxY, MaxX;
+extern int MaxY, MaxX;  /* Used together in AsciiStatus */
 extern void far SortCorners(), SuspendMouse(), ResumeMouse();
 extern void far CopyPlanes(), MovePlanes();
 
+/* Local call target for BCC. The object joiner resolves MoveRowsDown in its own module. */
 void far MoveRowsDown() { }
 
+/* Move the window on scan line boundaries. Uses SuspendMouse and ResumeMouse. */
 void far ShiftWindow(int left, int top, int right, int bottom, volatile int x,
     int y)
 {
-    unsigned base = 0;
-    int height, remainder, column;
+    unsigned base = 0;  /* Base address */
+    int height, remainder, column;  /* Vertical extent, Remainder, Column */
 
     SuspendMouse();
     SortCorners(&left, &top, &right, &bottom);

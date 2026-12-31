@@ -1,19 +1,21 @@
 /* Load fields. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
-extern char SavfieldTxtRipfieldSav[];
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char SavfieldTxtRipfieldSav[];  /* Display text for LoadFields */
 extern int far close();
 extern int far open();
 extern int far unlink();
 extern int far FreeRipFields();
 extern int far read();
 
+/* Local call target for BCC. The object joiner resolves ReadField in its own module. */
 int far ReadField() { }
 
+/* Process field events for the load dialog. Calls FreeRipFields and ReadField. */
 int far LoadFields(void)
 {
-    int value;
+    int value;  /* Result from open */
     int temp;
     int temp2;
 

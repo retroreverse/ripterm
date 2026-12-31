@@ -1,15 +1,16 @@
 /* Echo output to the log and printer when enabled. */
 
-extern long LogFile;
-extern long TermoutValue;
-extern char LogPaused;
-extern int PrintEcho;
-extern char TermoutTxtErrorWritingFile[];
+extern long LogFile;  /* Log file shared across routines */
+extern long TermoutValue;  /* Shared by PauseLog and CaptureChar */
+extern char LogPaused;  /* Log paused shared across routines */
+extern int PrintEcho;  /* Print echo shared across routines */
+extern char TermoutTxtErrorWritingFile[];  /* Display text for CaptureChar */
 extern int far fputc();
 extern int far EchoPrinter();
 extern int far Message();
 extern int far PauseLog();
 
+/* Echo output to the log and printer when enabled. Uses EchoPrinter and PauseLog. */
 void far CaptureChar(int ch)
 {
     if (PrintEcho) {

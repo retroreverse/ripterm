@@ -1,9 +1,10 @@
 /* Send block no. */
 
-extern char XyTxtErrorSendingBlockN[];
+extern char XyTxtErrorSendingBlockN[];  /* Display text for SendBlockNo */
 extern int far XferLog();
 extern int far PutTimed();
 
+/* Send block no. Calls PutTimed and XferLog. */
 int far SendBlockNo(char far *transfer)
 {
     int temp;

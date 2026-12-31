@@ -1,5 +1,6 @@
 /* Advertise packet limits and quoting conventions. */
 
+/* Advertise packet limits and quoting conventions. Called by KInitAck and KSend. */
 int far KInitParams(char far *transfer, char far *buffer)
 {
     (*(char far *)buffer) = 126;

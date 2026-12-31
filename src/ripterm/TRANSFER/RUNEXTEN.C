@@ -1,17 +1,17 @@
 /* Run extension. */
 
-extern char DataSecurity;
-extern long HostBuffer;
-extern char UploadList[];
-extern long UploadHead;
-extern char AppExtension[];
-extern char AppTemplate[];
-extern char TransferTxtCantOpenApplicati[];
-extern char TransferFmtCantReadApplicati[];
-extern char TransferTxtFilename[];
-extern char TransferFmtRunS[];
-extern char AppCommand[];
-extern int AppFlags;
+extern char DataSecurity;  /* Data security shared across routines */
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern char UploadList[];  /* Upload list shared across routines */
+extern long UploadHead;  /* Referenced by RunExtension */
+extern char AppExtension[];  /* App extension shared across routines */
+extern char AppTemplate[];  /* Shared by EditApps and RunExtension */
+extern char TransferTxtCantOpenApplicati[];  /* Display text for RunExtension */
+extern char TransferFmtCantReadApplicati[];  /* Format template for RunExtension */
+extern char TransferTxtFilename[];  /* Display text for RunExtension */
+extern char TransferFmtRunS[];  /* Format template for RunExtension */
+extern char AppCommand[];  /* App command shared across routines */
+extern int AppFlags;  /* App flags shared across routines */
 extern int far close();
 extern int far sprintf();
 extern long far strchr();
@@ -26,15 +26,16 @@ extern int far Message();
 extern int far OpenApps();
 extern int far ReadApp();
 
+/* Run extension. Uses OpenApps and ListFree. */
 void far RunExtension(void)
 {
-    int value, j;
+    int value, j;  /* Result from OpenApps */
     int temp;
     int temp2;
-    char far *cursor;
-    long offset;
-    char far *cursor2;
-    char buf[256];
+    char far *cursor;  /* Current position */
+    long offset;  /* Passed to strchr */
+    char far *cursor2;  /* Result from strchr */
+    char buf[256];  /* Passed to RunProgram */
 
     value = -1;
     cursor = (*(char far * *)&UploadHead);

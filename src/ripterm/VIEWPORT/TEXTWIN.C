@@ -1,14 +1,14 @@
 /* Text window. */
 
-extern char CursorCol;
-extern char CursorRow;
-extern char TextLeft;
-extern char TextRight;
-extern char TextTop;
-extern char TextBottom;
-extern int StatusVisible;
-extern int MaxY;
-extern int MaxX;
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextRight;  /* Text right shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextBottom;  /* Text bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far clearviewport();
 extern int far setfillstyle();
@@ -23,9 +23,10 @@ extern int far ShowCaret();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Handle text window. Uses HideMouse and ShowMouse. */
 void far TextWindow(int value, int count)
 {
-    int i, pos, count2;
+    int i, pos, count2;  /* Local copy of MaxX, Count 2 */
     int temp;
     int temp2;
 

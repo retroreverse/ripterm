@@ -2,9 +2,10 @@
 
 extern int PutTimed(void *, int);
 
+/* Quote control characters on the way out. Calls PutTimed. */
 int ZPutChar(void *xfer, char ch)
 {
-    int status;
+    int status;  /* Result from PutTimed */
 
     switch (ch & 255) {
     case 13: case 16: case 17: case 19: case 24:

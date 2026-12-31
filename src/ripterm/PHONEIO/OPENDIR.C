@@ -2,19 +2,19 @@
 
 #include <dos.h>
 
-extern char DefaultPort;
-extern unsigned DefaultBaud, DefaultBaudHi;
-extern unsigned HostBuffer, HostBufSeg;
-extern int PhoneHandle;
-extern int TermTxt250;
-extern unsigned PhoneRow, PhoneBuf12;
-extern char far *TermDialingDirectoryXxPtr;
-extern char FirstuseFlag;
-extern char PhoneioFmtCantOpenFileS[];
-extern char PhoneioFmtDialingDirectoryS[];
-extern char PhoneEntry[];
-extern int DialValue4;
-extern unsigned DialValue3, OpenDirectoryValue;
+extern char DefaultPort;  /* Default port shared across routines */
+extern unsigned DefaultBaud, DefaultBaudHi;  /* Used together in GetModem */
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
+extern int PhoneHandle;  /* Phone handle shared across routines */
+extern int TermTxt250;  /* Display text for EditEntries */
+extern unsigned PhoneRow, PhoneBuf12;  /* Used together in OpenDirectory */
+extern char far *TermDialingDirectoryXxPtr;  /* Referenced by OpenDirectory */
+extern char FirstuseFlag;  /* Shared by FirstSetup and OpenDirectory */
+extern char PhoneioFmtCantOpenFileS[];  /* Format template for CopyEntries */
+extern char PhoneioFmtDialingDirectoryS[];  /* Format template for OpenDirectory */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
+extern int DialValue4;  /* Shared by ClearEntry and OpenDirectory */
+extern unsigned DialValue3, OpenDirectoryValue;  /* Used together in OpenDirectory */
 extern int far close();
 extern long far filelength();
 extern int far open();
@@ -25,10 +25,14 @@ extern long far StripDir();
 extern int far CountChar(char far *, char);
 extern int far Message();
 
+/* Local call target for BCC. The object joiner resolves ReadEntry in its own module. */
 int far ReadEntry() {}
+/* Local call target for BCC. The object joiner resolves WriteEntry in its own module. */
 int far WriteEntry() {}
+/* Local call target for BCC. The object joiner resolves InitDirectory in its own module. */
 int far InitDirectory() {}
 
+/* Open the dialing directory and center the file name. Return PhoneHandle. */
 int far OpenDirectory(char far *path)
 {
     int i;

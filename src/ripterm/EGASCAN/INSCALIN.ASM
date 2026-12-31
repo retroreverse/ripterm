@@ -8,6 +8,7 @@ _DATA ends
 EGASCAN_TEXT segment byte public 'CODE'
     assume   cs:EGASCAN_TEXT, ds:DGROUP
     public   _InitScanLines
+; Prepare the scan line address table.
 _InitScanLines label far
     push     bp
     push     ax

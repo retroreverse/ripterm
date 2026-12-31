@@ -6,26 +6,28 @@
 #include <fcntl.h>
 
 typedef struct {
-    char links[12];
-    int capacity;
+    char links[12];  /* Links */
+    int capacity;  /* Capacity */
 } Cache;
 
 typedef struct {
-    void *next;
-    int handle;
-    Cache *cache;
-    int pageSize;
+    void *next;  /* Link to the next entry */
+    int handle;  /* Resource handle */
+    Cache *cache;  /* Cache */
+    int pageSize;  /* Page size */
 } CacheFile;
 
-extern CacheFile *CacheFiles;
-extern int CacheError;
+extern CacheFile *CacheFiles;  /* Cache files shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far ReadPage(int, long, int, void *);
 extern void far ChainAdd(CacheFile **, CacheFile *);
 
+/* Open a cached file and check the page size in its header. Called by IxCreate and
+   IxOpen. */
 CacheFile *far CacheOpen(char *name, Cache *cache)
 {
-    CacheFile *file;
-    int size;
+    CacheFile *file;  /* Result from malloc */
+    int size;  /* Storage size */
 
     if (!(file = malloc(sizeof(CacheFile)))) {
         CacheError = 2;

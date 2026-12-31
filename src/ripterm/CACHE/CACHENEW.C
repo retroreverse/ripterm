@@ -1,17 +1,18 @@
 /* Cache new. */
 
-extern char CacheList[];
-extern char CacheFiles[];
-extern int CacheError;
+extern char CacheList[];  /* Cache list shared across routines */
+extern char CacheFiles[];  /* Cache files shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far memset();
 extern long far CacheVictim();
 extern int far CacheTouch();
 extern int far ChainFind();
 
+/* Determine the cache new. Uses ChainFind and CacheTouch. */
 long far CacheNew(char far *cache, long page)
 {
-    char far *pagePtr;
-    char far *pagePtr2;
+    char far *pagePtr;  /* Result from CacheVictim */
+    char far *pagePtr2;  /* Passed to CacheVictim */
 
     if (!(ChainFind(CacheFiles, cache))) {
         CacheError = 8;

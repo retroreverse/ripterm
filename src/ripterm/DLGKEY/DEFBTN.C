@@ -2,6 +2,7 @@
 
 extern int far bioskey();
 
+/* Determine the default button. Calls bioskey. */
 int far DefaultButton(int count, char far *buttons)
 {
     int i;

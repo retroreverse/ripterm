@@ -1,7 +1,8 @@
 /* Unmark macros. */
 
-extern char MacroMarks[];
+extern char MacroMarks[];  /* Macro marks shared across routines */
 
+/* Unmark macros. */
 void far UnmarkMacros(void)
 {
     int i;

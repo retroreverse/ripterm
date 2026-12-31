@@ -2,6 +2,7 @@
 
 extern int far GetMouse();
 
+/* Determine the choice at. Calls GetMouse. */
 int far ChoiceAt(int value, char far *dest)
 {
     int i;

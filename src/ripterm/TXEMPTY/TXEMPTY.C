@@ -1,9 +1,10 @@
 /* Transmit queue test. */
 
+/* Determine the transmit empty. Called by HangUp. */
 int far TxEmpty(char far *port)
 {
     int temp;
-    long offset;
+    long offset;  /* Displacement */
 
     temp = (*(int far *)(port + 10));
     offset = ((long (far *)())(*(long far *)(port + 62)))(port);

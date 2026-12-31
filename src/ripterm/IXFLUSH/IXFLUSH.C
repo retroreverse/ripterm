@@ -1,34 +1,35 @@
 /* Flush the index and retain the first error. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
-extern int IxOperation, IxError, IxErrorSite;
+extern int IxOperation, IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern int IxValid(Index *);
 extern int IxValidFile(IndexFile *);
 extern int CacheFlush(void *);
 extern int IxWriteHeader(IndexFile *);
 
+/* Flush the index and retain the first error. Uses IxValid and IxWriteHeader. */
 int IxFlush(Index *index)
 {
-    IndexFile *file;
-    void *cache;
-    int error, site;
+    IndexFile *file;  /* Passed to IxValidFile */
+    void *cache;  /* Passed to CacheFlush */
+    int error, site;  /* Local copy of IxError, Local copy of IxErrorSite */
 
     IxOperation = 5;
     IxError = error = 0;

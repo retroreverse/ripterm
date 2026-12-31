@@ -4,17 +4,17 @@
 #include <stddef.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern int PhoneHandle, FirstEntry;
-extern char PhoneBookFlag[];
-extern char Marked[];
-extern char TermTxt250[];
-extern char PhoneMark[];
-extern int PhoneData4, TransferValue;
-extern char PhoneTxtDialingDirectory[];
-extern int KeyScan, KeyCode;
+extern int PhoneHandle, FirstEntry;  /* Used together in PhoneBook */
+extern char PhoneBookFlag[];  /* Referenced by PhoneBook */
+extern char Marked[];  /* Marked shared across routines */
+extern char TermTxt250[];  /* Display text for EditEntries */
+extern char PhoneMark[];  /* Phone mark shared across routines */
+extern int PhoneData4, TransferValue;  /* Used together in PhoneBook */
+extern char PhoneTxtDialingDirectory[];  /* Display text for PhoneBook */
+extern int KeyScan, KeyCode;  /* Used together in EditEntry */
 extern void far KeyClick();
 extern void far ResetScreen();
 extern void far RaiseEdge();
@@ -36,32 +36,53 @@ extern void far CopyEntries();
 extern void far LoadDirectory();
 extern void far setcolor();
 
+/* Local call target for BCC. The object joiner resolves CountMarked in its own module. */
 int far CountMarked() {}
+/* Local call target for BCC. The object joiner resolves NoDirectory in its own module. */
 void far NoDirectory() {}
+/* Local call target for BCC. The object joiner resolves NoSelection in its own module. */
 void far NoSelection() {}
+/* Local call target for BCC. The object joiner resolves LoadPage in its own module. */
 int far LoadPage() {}
+/* Local call target for BCC. The object joiner resolves SelectRow in its own module. */
 void far SelectRow() {}
+/* Local call target for BCC. The object joiner resolves PhoneHome in its own module. */
 void far PhoneHome() {}
+/* Local call target for BCC. The object joiner resolves PhoneEnd in its own module. */
 void far PhoneEnd() {}
+/* Local call target for BCC. The object joiner resolves PhonePgUp in its own module. */
 void far PhonePgUp() {}
+/* Local call target for BCC. The object joiner resolves PhonePgDn in its own module. */
 void far PhonePgDn() {}
+/* Local call target for BCC. The object joiner resolves PhoneUp in its own module. */
 void far PhoneUp() {}
+/* Local call target for BCC. The object joiner resolves PhoneDown in its own module. */
 void far PhoneDown() {}
+/* Local call target for BCC. The object joiner resolves EraseEntries in its own module. */
 void far EraseEntries() {}
+/* Local call target for BCC. The object joiner resolves MarkRange in its own module. */
 void far MarkRange() {}
+/* Local call target for BCC. The object joiner resolves ClearMarks in its own module. */
 void far ClearMarks() {}
+/* Local call target for BCC. The object joiner resolves ShowMarks in its own module. */
 void far ShowMarks() {}
+/* Local call target for BCC. The object joiner resolves PhoneFormat in its own module. */
 void far PhoneFormat() {}
+/* Local call target for BCC. The object joiner resolves PhoneHelp in its own module. */
 void far PhoneHelp() {}
+/* Local call target for BCC. The object joiner resolves EditEntries in its own module. */
 void far EditEntries() {}
+/* Local call target for BCC. The object joiner resolves FreeRows in its own module. */
 void far FreeRows() {}
+/* Local call target for BCC. The object joiner resolves AllocRows in its own module. */
 int far AllocRows() {}
 
+/* Display and run the dialing directory dialog. Uses NoDirectory and DialMarked. */
 void far PhoneBook(void)
 {
-    Window far *win;
-    int mx, my, dial;
-    int i, btn;
+    Window far *win;  /* Result from OpenWindow */
+    int mx, my, dial;  /* Passed to GetMouse, My, Dial */
+    int i, btn;  /* Result from DoDialog */
 
     dial = 0;
     TransferValue = 1;

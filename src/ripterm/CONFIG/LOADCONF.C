@@ -1,71 +1,71 @@
 /* Read the setup file or prepare the first session. */
 
-extern char DefaultPort;
-extern char DefaultParity;
-extern char DefaultStops;
-extern char DefaultBits;
-extern long DefaultBaud;
-extern char PortNumber[];
-extern char Parity;
-extern char StopBits;
-extern char DataBits;
-extern int LoadConfigValue;
-extern char DefaultDuplex;
-extern int DefaultZoom;
-extern char DefaultModem;
-extern char AnswerString[];
-extern char InitString[];
-extern char ResetCommand[];
-extern char DefaultCrLf;
-extern char DialTimeout[];
-extern int LoadConfigValue2;
-extern int LoadConfigValue3;
-extern char SetupFont;
-extern long BaudRate;
-extern char FlowFlags;
-extern char DataSecurity;
-extern int Com3Addr;
-extern int Com4Addr;
-extern char PrefixA[];
-extern char PrefixB[];
-extern char PrefixC[];
-extern char SuffixA[];
-extern char SuffixB[];
-extern char SuffixC[];
-extern char FieldSelectOff;
-extern int PrinterPort;
-extern int LoadConfigValue4;
-extern char AboutFlag;
-extern char AboutFlag2;
-extern char AboutFlag3;
-extern char TermTxtBackspace2;
-extern int GraphicsMode;
-extern char ModemInit[];
-extern char ModemAnswer[];
-extern char ResetString[];
-extern char DialTime[];
-extern char FullDuplex;
-extern char UseModem;
-extern char AddCrLf;
-extern char DefaultFont;
-extern char FlowControl;
-extern char CmdlineFlag2;
-extern char ConfigFile[];
-extern char VarFlag4;
-extern int ShowAbout;
-extern int SavePending;
-extern char ConfigTxtRiptermCnf[];
-extern char ConfigTxtRb[];
-extern char ConfigTxtDefaultSetupSavedT[];
-extern char ConfigTxtDefaultSetupSaved[];
-extern char ConfigTxtAtdt[];
-extern char ConfigTxtAtdp[];
-extern char ConfigTxtAtdt9[];
-extern char ConfigTxtM[];
-extern char ConfigTxtCorruptConfigurati[];
-extern char ConfigTxtCorruptConfigurati2[];
-extern char ConfigTxtTryDeletingRipterm[];
-extern int ZoomEnabled;
+extern char DefaultPort;  /* Default port shared across routines */
+extern char DefaultParity;  /* Default parity shared across routines */
+extern char DefaultStops;  /* Default stops shared across routines */
+extern char DefaultBits;  /* Default bits shared across routines */
+extern long DefaultBaud;  /* Default baud shared across routines */
+extern char PortNumber[];  /* Port number shared across routines */
+extern char Parity;  /* Parity shared across routines */
+extern char StopBits;  /* Stop bits shared across routines */
+extern char DataBits;  /* Data bits shared across routines */
+extern int LoadConfigValue;  /* Referenced by LoadConfig */
+extern char DefaultDuplex;  /* Default duplex shared across routines */
+extern int DefaultZoom;  /* Default zoom shared across routines */
+extern char DefaultModem;  /* Default modem shared across routines */
+extern char AnswerString[];  /* Answer string shared across routines */
+extern char InitString[];  /* Initialize string shared across routines */
+extern char ResetCommand[];  /* Reset command shared across routines */
+extern char DefaultCrLf;  /* Default cr lf shared across routines */
+extern char DialTimeout[];  /* Dial timeout shared across routines */
+extern int LoadConfigValue2;  /* Referenced by LoadConfig */
+extern int LoadConfigValue3;  /* Referenced by LoadConfig */
+extern char SetupFont;  /* Setup font shared across routines */
+extern long BaudRate;  /* Baud rate shared across routines */
+extern char FlowFlags;  /* Flow flags shared across routines */
+extern char DataSecurity;  /* Data security shared across routines */
+extern int Com3Addr;  /* Shared by LoadConfig and InitTerminal */
+extern int Com4Addr;  /* Shared by LoadConfig and InitTerminal */
+extern char PrefixA[];  /* Prefix a shared across routines */
+extern char PrefixB[];  /* Prefix b shared across routines */
+extern char PrefixC[];  /* Prefix c shared across routines */
+extern char SuffixA[];  /* Suffix a shared across routines */
+extern char SuffixB[];  /* Suffix b shared across routines */
+extern char SuffixC[];  /* Suffix c shared across routines */
+extern char FieldSelectOff;  /* Field select off shared across routines */
+extern int PrinterPort;  /* Printer port shared across routines */
+extern int LoadConfigValue4;  /* Referenced by LoadConfig */
+extern char AboutFlag;  /* Shared by AboutBox and LoadConfig */
+extern char AboutFlag2;  /* Shared by AboutBox and LoadConfig */
+extern char AboutFlag3;  /* Shared by AboutBox and LoadConfig */
+extern char TermTxtBackspace2;  /* Display text for AboutBox */
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern char ModemInit[];  /* Modem initialize shared across routines */
+extern char ModemAnswer[];  /* Modem answer shared across routines */
+extern char ResetString[];  /* Reset string shared across routines */
+extern char DialTime[];  /* Dial time shared across routines */
+extern char FullDuplex;  /* Full duplex shared across routines */
+extern char UseModem;  /* Use modem shared across routines */
+extern char AddCrLf;  /* Add cr lf shared across routines */
+extern char DefaultFont;  /* Default font shared across routines */
+extern char FlowControl;  /* Flow control shared across routines */
+extern char CmdlineFlag2;  /* Cmdline flag 2 shared across routines */
+extern char ConfigFile[];  /* Config file shared across routines */
+extern char VarFlag4;  /* Variable flag 4 shared across routines */
+extern int ShowAbout;  /* Shared by LoadConfig and Terminal */
+extern int SavePending;  /* Save pending shared across routines */
+extern char ConfigTxtRiptermCnf[];  /* Display text for LoadConfig */
+extern char ConfigTxtRb[];  /* Display text for LoadConfig */
+extern char ConfigTxtDefaultSetupSavedT[];  /* Display text for LoadConfig */
+extern char ConfigTxtDefaultSetupSaved[];  /* Display text for LoadConfig */
+extern char ConfigTxtAtdt[];  /* Display text for LoadConfig */
+extern char ConfigTxtAtdp[];  /* Display text for LoadConfig */
+extern char ConfigTxtAtdt9[];  /* Display text for LoadConfig */
+extern char ConfigTxtM[];  /* Display text for LoadConfig */
+extern char ConfigTxtCorruptConfigurati[];  /* Display text for LoadConfig */
+extern char ConfigTxtCorruptConfigurati2[];  /* Display text for LoadConfig */
+extern char ConfigTxtTryDeletingRipterm[];  /* Display text for LoadConfig */
+extern int ZoomEnabled;  /* Zoom enabled shared across routines */
 extern int far cprintf();
 extern int far delay();
 extern int far fclose();
@@ -83,14 +83,16 @@ extern int far SetupPrinter();
 extern int far LoadModem();
 extern int far Quit();
 
+/* Local call target for BCC. The object joiner resolves SaveConfig in its own module. */
 int far SaveConfig() { }
 
+/* Read the setup file or prepare the first session. Uses FirstSetup and LoadModem. */
 void far LoadConfig(void)
 {
-    int value;
-    char far *cursor;
-    char far *cursor2;
-    char buf[512];
+    int value;  /* Result from filelength */
+    char far *cursor;  /* Result from fopen */
+    char far *cursor2;  /* Local copy of ConfigFile */
+    char buf[512];  /* Passed to fread */
 
     if (CmdlineFlag2 != 0) {
         cursor2 = ConfigFile;

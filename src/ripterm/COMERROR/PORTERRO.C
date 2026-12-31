@@ -1,17 +1,17 @@
 /* Check a communications error or modem status flag. */
 
 typedef struct {
-    unsigned bit0 : 1;
-    unsigned bit1 : 1;
-    unsigned bit2 : 1;
-    unsigned bit3 : 1;
-    unsigned bit4 : 1;
-    unsigned bit5 : 1;
-    unsigned bit6 : 1;
-    unsigned bit7 : 1;
+    unsigned bit0 : 1;  /* Packed 1-bit field */
+    unsigned bit1 : 1;  /* Packed 1-bit field */
+    unsigned bit2 : 1;  /* Packed 1-bit field */
+    unsigned bit3 : 1;  /* Packed 1-bit field */
+    unsigned bit4 : 1;  /* Packed 1-bit field */
+    unsigned bit5 : 1;  /* Packed 1-bit field */
+    unsigned bit6 : 1;  /* Packed 1-bit field */
+    unsigned bit7 : 1;  /* Packed 1-bit field */
 } Flags;
 
-extern int ComError;
+extern int ComError;  /* Shared by PortError and PortInfo */
 extern char far *PortInfo();
 
 #define FLAG(n) (((Flags far *)(info + 58))->bit##n)
@@ -20,9 +20,10 @@ extern char far *PortInfo();
 #define EVENT(n) (((Flags far *)(info + 61))->bit##n)
 #define STATUS (*(unsigned far *)(info + 20))
 
+/* Check a communications error or modem status flag. Calls PortInfo. */
 int far PortError(int port, int error)
 {
-    char far *info;
+    char far *info;  /* Result from PortInfo */
 
     if (!(info = PortInfo(port)))
         return ComError;

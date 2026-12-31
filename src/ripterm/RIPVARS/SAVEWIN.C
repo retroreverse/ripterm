@@ -1,12 +1,12 @@
 /* Save the covered screen in four strips. */
 
-extern char GraphLeft[];
-extern char GraphTop[];
-extern char GraphRight[];
-extern char GraphBottom[];
-extern char VarTxtErrorWritingTempFi[];
-extern char SaveWindowData[];
-extern int WorkBuf, WorkSeg;
+extern char GraphLeft[];  /* Graph left shared across routines */
+extern char GraphTop[];  /* Graph top shared across routines */
+extern char GraphRight[];  /* Graph right shared across routines */
+extern char GraphBottom[];  /* Graph bottom shared across routines */
+extern char VarTxtErrorWritingTempFi[];  /* Display text for SaveWindow */
+extern char SaveWindowData[];  /* Referenced by SaveWindow */
+extern int WorkBuf, WorkSeg;  /* Used together in ClearLink */
 extern int far close();
 extern int far open();
 extern int far unlink();
@@ -15,11 +15,12 @@ extern int far HideMouse();
 extern int far write();
 extern int far Message();
 
+/* Save the covered screen in four strips. Uses Message and HideMouse. */
 int far SaveWindow(char far *window)
 {
-    int strip, handle;
-    int left;
-    int right;
+    int strip, handle;  /* Strip, Result from open */
+    int left;  /* Passed to GetImage */
+    int right;  /* Right */
 
     left = (*(int far *)window);
     right = ((*(int far *)window) + (*(int far *)(window + 4))) - 1;

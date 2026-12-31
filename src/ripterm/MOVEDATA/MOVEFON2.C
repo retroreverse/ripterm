@@ -1,23 +1,25 @@
 /* Move fonts. */
 
-extern char MovedataTxtText[];
-extern char MovedataTxtPressAnyKeyContin[];
-extern char MovedataTxtChr[];
-extern long MovedataValue4;
-extern int MovedataValue;
+extern char MovedataTxtText[];  /* Display text for MoveFonts */
+extern char MovedataTxtPressAnyKeyContin[];  /* Display text for MoveFonts */
+extern char MovedataTxtChr[];  /* Display text for MoveFonts */
+extern long MovedataValue4;  /* Shared by MoveFonts and MoveFont */
+extern int MovedataValue;  /* Movedata value shared across routines */
 extern int far bioskey();
 extern int far cprintf();
 extern int far findfirst();
 extern int far findnext();
 extern int far textcolor();
 
+/* Local call target for BCC. The object joiner resolves MoveFont in its own module. */
 int far MoveFont() { }
 
+/* Move fonts. Calls MoveFont. */
 void far MoveFonts(void)
 {
-    int value;
-    char buf[14];
-    char buf2[30];
+    int value;  /* Result from findfirst */
+    char buf[14];  /* Passed to MoveFont */
+    char buf2[30];  /* Passed to findnext */
 
     MovedataValue = 0;
     MovedataValue4 = 0L;

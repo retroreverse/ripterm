@@ -1,36 +1,37 @@
 /* Retry a partial port write for up to one minute. */
 
 typedef struct Port {
-    char driver[10];
-    int flags;
-    char queue[4];
-    int sent;
-    char input[8];
-    int (*put)(struct Port *, int);
-    char output[48];
-    int (*write)(struct Port *, char *, int);
+    char driver[10];  /* Driver */
+    int flags;  /* Option bits */
+    char queue[4];  /* Queue */
+    int sent;  /* Sent */
+    char input[8];  /* Input buffer */
+    int (*put)(struct Port *, int);  /* Put callback */
+    char output[48];  /* Output buffer */
+    int (*write)(struct Port *, char *, int);  /* Write callback */
 } Port;
 
 typedef struct {
-    char files[40];
-    Port *port;
-    int escape, count, error;
+    char files[40];  /* Files */
+    Port *port;  /* Port reference */
+    int escape, count, error;  /* Escape, Element count, Error code */
 } Transfer;
 
 extern long Millis(void);
 extern int AbortXfer(Transfer *);
-extern int (*IdleHook)(Port *);
+extern int (*IdleHook)(Port *);  /* Idle hook shared across routines */
 extern void XferLog(Transfer *, char *, ...);
-extern char TxwaitTxtTimeoutErrorSendin[], TxwaitFmtErrorDSendingBuffe[];
-extern char TxwaitFmtDSecCompleteWriteb[];
+extern char TxwaitTxtTimeoutErrorSendin[], TxwaitFmtErrorDSendingBuffe[];  /* Used together in PutTimed */
+extern char TxwaitFmtDSecCompleteWriteb[];  /* Format template for WriteTimed */
 
+/* Retry a partial port write for up to one minute. Uses Millis and IdleHook. */
 int WriteTimed(Transfer *xfer, char *data, int count)
 {
-    int sent;
-    long left, deadline;
-    Port *port = xfer->port;
-    int flags, warning = 55;
-    int status;
+    int sent;  /* Sent */
+    long left, deadline;  /* Left, Result from Millis */
+    Port *port = xfer->port;  /* Passed to write */
+    int flags, warning = 55;  /* Option bits, Warning */
+    int status;  /* Result from IdleHook */
 
     deadline = Millis() + 60000L;
     sent = 0;

@@ -2,17 +2,19 @@
 
 extern int far toupper();
 typedef struct {
-    int info[2], line, control, status;
-    unsigned low, high;
+    int info[2], line, control, status;  /* Info, Current line, Control, Operation status */
+    unsigned low, high;  /* Low, High */
 } Settings;
 
 extern Settings far * far PortInfo();
 
+/* Apply the requested line settings to the port registers. Called by ResetPortMode and
+   SetPortMode. */
 int far ParseLine(int port, long baud, char parity, int bits, int stops,
                   int dtr, int rts, int trigger)
 {
-    Settings far *settings;
-    unsigned divisor;
+    Settings far *settings;  /* Result from PortInfo */
+    unsigned divisor;  /* Divisor */
 
     settings = PortInfo(port);
     if (!settings)

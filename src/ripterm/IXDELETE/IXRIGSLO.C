@@ -3,9 +3,10 @@
 extern int far IxChild();
 extern int far IxLink();
 
+/* Handle right slot in the index tree. Calls IxChild and IxLink. */
 int far IxRightSlot(long index, char far *page, int key, char far *slot)
 {
-    long offset;
+    long offset;  /* Displacement */
 
     if (key == (-1)) {
         if (!(*(int far *)(page + 12))) {

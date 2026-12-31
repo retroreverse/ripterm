@@ -1,11 +1,12 @@
 /* Search the macro list for a translated keystroke. */
 
-extern long MacroHead;
+extern long MacroHead;  /* Macro head shared across routines */
 
+/* Search the macro list for a translated keystroke. */
 long far FindMacro(long key)
 {
     char far *ptr;
-    char far *ptr2;
+    char far *ptr2;  /* Value returned to the caller */
 
     if (MacroHead) {
         ptr = (*(char far * *)&MacroHead);

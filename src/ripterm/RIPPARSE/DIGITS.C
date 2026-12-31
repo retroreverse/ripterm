@@ -2,6 +2,7 @@
 
 #include <ctype.h>
 
+/* Read a fixed-width, repeating or text field. Calls isdigit. */
 int far ScanDigits(char far **syntax, int far *width)
 {
     char far *p = *syntax;

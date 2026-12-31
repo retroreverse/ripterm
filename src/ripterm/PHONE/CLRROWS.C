@@ -1,9 +1,11 @@
 /* Clear rows. */
 
-extern char PhoneFlag[];
+extern char PhoneFlag[];  /* Shared by ClearRows and EraseEntries */
 
+/* Local call target for BCC. The object joiner resolves SetPhoneRow in its own module. */
 int far SetPhoneRow() { }
 
+/* Clear rows. Calls SetPhoneRow. */
 void far ClearRows(void)
 {
     int i;

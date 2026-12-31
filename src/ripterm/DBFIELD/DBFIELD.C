@@ -2,6 +2,7 @@
 
 extern int far stricmp();
 
+/* Handle field in the record database. Calls stricmp. */
 long far DbField(long name, char far *fields)
 {
     while (fields && (*(long far *)fields)) {

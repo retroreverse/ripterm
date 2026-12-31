@@ -6,30 +6,30 @@
 #pragma option -a-
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
 typedef struct {
-    int x, y, flags;
-    void far *normal, *pressed;
-    int face, size;
-    char far *label;
-    int limit;
-    char far *text;
-    char down;
-    unsigned char latch;
-    char color, active;
-    void (far *action)();
-    unsigned char scan;
-    int enter, edit, help;
-    char spare[5];
-    int height, width;
-    int (far *check)();
+    int x, y, flags;  /* Horizontal and vertical position */
+    void far *normal, *pressed;  /* Normal, Pressed */
+    int face, size;  /* Face, Storage size */
+    char far *label;  /* Label */
+    int limit;  /* Upper bound */
+    char far *text;  /* Text buffer */
+    char down;  /* Down */
+    unsigned char latch;  /* Latch */
+    char color, active;  /* Display color, Active */
+    void (far *action)();  /* Action callback */
+    unsigned char scan;  /* Scan code */
+    int enter, edit, help;  /* Enter, Edit, Help */
+    char spare[5];  /* Spare */
+    int height, width;  /* Vertical extent, Horizontal extent */
+    int (far *check)();  /* Check callback */
 } DlgButton;
 
 #pragma option -a.
 
-extern int MouseEnabled;
+extern int MouseEnabled;  /* Mouse enabled shared across routines */
 extern void far RaiseEdge();
 extern void far LowerEdge();
 extern void far RaisedRim();
@@ -44,14 +44,17 @@ extern int far NextButton();
 extern int far PrevButton();
 extern int far EditLine();
 
+/* Local call target for BCC. The object joiner resolves ButtonKey in its own module. */
 int far ButtonKey() {}
+/* Local call target for BCC. The object joiner resolves DefaultButton in its own module. */
 int far DefaultButton() {}
 
+/* Process mouse clicks and key presses for a dialog's controls. */
 int far DoDialog(Window far *win, int mx, int my, int count,
                  DlgButton far *buttons)
 {
-    int ret, byKey, byMouse, bx, by, rx, ry, scan;
-    int ex1, ey1, ex2, ey2;
+    int ret, byKey, byMouse, bx, by, rx, ry, scan;  /* Result from EditLine, By key, By mouse, Bx, By, Receive, Ry, Result from bioskey */
+    int ex1, ey1, ex2, ey2;  /* Passed to LowerEdge, Ey 1, Ex 2, Ey 2 */
     char saved[128];
     int i;
 

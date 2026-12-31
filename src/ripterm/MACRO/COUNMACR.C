@@ -1,7 +1,8 @@
 /* Count macros. */
 
-extern char MacroMarks[];
+extern char MacroMarks[];  /* Macro marks shared across routines */
 
+/* Count macros. Called by DeleteMacros and EditMarked. */
 int far CountMacros(void)
 {
     int i, j;

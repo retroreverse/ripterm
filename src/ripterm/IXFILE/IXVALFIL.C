@@ -1,12 +1,13 @@
 /* Index valid file. */
 
-extern long IxFiles;
-extern int IxError;
-extern int IxErrorSite;
+extern long IxFiles;  /* Index files shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 
+/* Handle valid file in the index tree. */
 int far IxValidFile(long index)
 {
-    char far *file;
+    char far *file;  /* File reference */
 
     file = (*(char far * *)&IxFiles);
     while (file) {

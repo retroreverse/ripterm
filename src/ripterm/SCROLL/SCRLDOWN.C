@@ -1,15 +1,15 @@
 /* Move the text down and blank the exposed row. */
 
-extern char TextLeft;
-extern char TextCols;
-extern char ScrollTop;
-extern char ScrollBottom;
-extern char FontNumber;
-extern char FontSteps[];
-extern int StatusVisible;
-extern int ScrollStep;
-extern int MaxY;
-extern int MaxX;
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char ScrollTop;  /* Scroll top shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern char FontNumber;  /* Font number shared across routines */
+extern char FontSteps[];  /* Font steps shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern int ScrollStep;  /* Scroll step shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far setfillstyle();
 extern int far ColPixels();
@@ -21,14 +21,17 @@ extern int far ScreenY();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Local call target for BCC. The object joiner resolves FillPlanes in its own module. */
 int far FillPlanes() { }
+/* Local call target for BCC. The object joiner resolves MoveRowsDown in its own module. */
 int far MoveRowsDown() { }
 
+/* Move the text down and blank the exposed row. Uses ColPixels and ShowMouse. */
 void far ScrollDown(int paper)
 {
-    int left, right, remainder;
-    int top;
-    int bottom;
+    int left, right, remainder;  /* Result from ColPixels, Local copy of MaxX, Remainder */
+    int top;  /* Result from RowPixels */
+    int bottom;  /* Local copy of MaxY */
 
     ScrollStep = (*(int *)&FontSteps[FontNumber << 1]);
     left = ColPixels(TextLeft);

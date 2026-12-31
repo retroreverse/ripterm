@@ -1,9 +1,10 @@
 /* See if an item belongs to the chain. */
 
 typedef struct link {
-    struct link far *next;
+    struct link far *next;  /* Link to the next entry */
 } Link;
 
+/* See if an item belongs to the chain. */
 int far ChainFind(Link far **head, Link far *item)
 {
     Link far *p;

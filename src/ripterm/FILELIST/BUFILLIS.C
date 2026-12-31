@@ -11,17 +11,17 @@
 
 #pragma option -a-
 typedef struct {
-    struct ffblk entry[10];
-    char far *spec;
-    char dir[128], mask[13];
-    int state, depth, recurse;
+    struct ffblk entry[10];  /* Entry */
+    char far *spec;  /* Spec */
+    char dir[128], mask[13];  /* Directory, Bit selection mask */
+    int state, depth, recurse;  /* State, Depth, Recurse */
 } Search;
 
 typedef struct {
-    int (far *next)();
-    void (far *close)();
-    Search far *scan;
-    char name[128];
+    int (far *next)();  /* Next callback */
+    void (far *close)();  /* Close callback */
+    Search far *scan;  /* Scan code */
+    char name[128];  /* Name string */
 } FileList;
 #pragma option -a.
 
@@ -33,15 +33,17 @@ extern int far FileStamp();
 extern char far * far AllocPort();
 extern int far FreePort();
 
+/* Local call target for BCC. The object joiner resolves NextFileSpec in its own module. */
 int far NextFileSpec() { }
 
+/* Find the next file, descending into subdirectories on request. */
 int far BuildFileList(FileList far *file)
 {
-    Search far *scan;
-    char far *path;
-    char far *end;
-    struct stat status;
-    int found;
+    Search far *scan;  /* Passed to NextFileSpec */
+    char far *path;  /* Result from AllocPort */
+    char far *end;  /* Result from strrchr */
+    struct stat status;  /* Operation status */
+    int found;  /* Found */
 
     path = 0;
     scan = file->scan;

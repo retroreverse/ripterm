@@ -1,12 +1,13 @@
 /* Append a list node. */
 
-extern long AllocHook;
+extern long AllocHook;  /* Allocate hook shared across routines */
 extern int far setmem(char far *, int, char);
 
+/* List append. Calls setmem. */
 long far ListAppend(char far *list, long item, long target)
 {
-    char far *node;
-    char far *tail;
+    char far *node;  /* Passed to setmem */
+    char far *tail;  /* Queue tail */
 
     if (!(node = (char far *)((long (far *)())AllocHook)(12))) {
         return 0L;

@@ -1,10 +1,11 @@
 /* Look up the port address and interrupt line. */
 
-extern int PortBases[], AltPortBases[];
-extern int PortVectors[], AltVectors[];
-extern int PortCount;
+extern int PortBases[], AltPortBases[];  /* Used together in BindUart */
+extern int PortVectors[], AltVectors[];  /* Used together in BindUart */
+extern int PortCount;  /* Port count shared across routines */
 extern int far DosEnvironment();
 
+/* Look up the port address and interrupt line. Calls DosEnvironment. */
 int far GetHardware(int port, int far *irq, int far *base)
 {
     if (port >= 8 || port < PortCount)

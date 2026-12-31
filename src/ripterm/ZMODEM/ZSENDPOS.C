@@ -3,12 +3,13 @@
 extern int far AbortXfer();
 extern int far ZPutHex(char far *, char, char far *);
 
+/* Handle the ZMODEM send position step. Calls AbortXfer and ZPutHex. */
 void far ZSendPosition(char far *transfer, char position)
 {
-    char low;
-    char midLow;
-    char midHigh;
-    char high;
+    char low;  /* Low */
+    char midLow;  /* Mid low */
+    char midHigh;  /* Mid high */
+    char high;  /* High */
 
     if (!(AbortXfer(transfer))) {
         (*(unsigned char *)&low) = ((char)((int)((*(long far *)(transfer +

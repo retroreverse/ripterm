@@ -1,13 +1,13 @@
 /* List variables. */
 
-extern long VariableList;
-extern long VarFile;
-extern long VarRecord;
-extern char VarListEnd;
-extern char VardbFmt12S5050S[];
-extern char VardbFmtErrorReadingDataba[];
-extern char VardbTxtText[];
-extern char VardbTxtNoVariablesDefined[];
+extern long VariableList;  /* Shared by LookupVar and ListVariables */
+extern long VarFile;  /* Variable file shared across routines */
+extern long VarRecord;  /* Variable record shared across routines */
+extern char VarListEnd;  /* Shared by ListVariables and ShowVariables */
+extern char VardbFmt12S5050S[];  /* Format template for ListVariables */
+extern char VardbFmtErrorReadingDataba[];  /* Format template for ListVariables */
+extern char VardbTxtText[];  /* Display text for ListVariables */
+extern char VardbTxtNoVariablesDefined[];  /* Display text for ListVariables */
 extern int far sprintf();
 extern int far SendString();
 extern int far TrimRight();
@@ -16,14 +16,15 @@ extern int far DbNext();
 extern int far DbFirst();
 extern int far DbRead();
 
+/* List variables. Uses SendString and DbNext. */
 void far ListVariables(void)
 {
-    char far *cursor;
-    char far *cursor2;
-    long offset;
-    char buf[256];
-    char buf2[16];
-    char buf3[256];
+    char far *cursor;  /* Current position */
+    char far *cursor2;  /* Cursor 2 */
+    long offset;  /* Displacement */
+    char buf[256];  /* Working buffer */
+    char buf2[16];  /* Buffer 2 */
+    char buf3[256];  /* Passed to sprintf */
 
     offset = 0L;
     cursor = (*(char far * *)&VariableList);

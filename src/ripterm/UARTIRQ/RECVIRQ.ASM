@@ -8,6 +8,7 @@ _DATA ends
 UARTIRQ_TEXT segment byte public 'CODE'
     assume   cs:UARTIRQ_TEXT, ds:DGROUP
     public   _ReceiveIrq
+; Service incoming serial data at interrupt time.
 _ReceiveIrq label far
     push     bp
     mov      bp, sp

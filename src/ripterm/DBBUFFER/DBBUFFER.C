@@ -1,17 +1,18 @@
 /* Database buffer allocation. */
 
-extern int DbBufferValue;
-extern char far *DbBufferBuf;
-extern char DbList[];
-extern int DbError;
+extern int DbBufferValue;  /* Referenced by DbBuffer */
+extern char far *DbBufferBuf;  /* Working buffer used by DbBuffer */
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern long far malloc();
 extern int far ChainFind();
 
+/* Database operation for buffer. Return DbBufferBuf. */
 long far DbBuffer(char far *db)
 {
     int i;
-    char far *cursor;
+    char far *cursor;  /* Current position */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

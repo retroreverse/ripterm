@@ -1,19 +1,22 @@
 /* Index compare slot. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxParent();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Local call target for BCC. The object joiner resolves IxCompareRecord in its own
+   module. */
 int far IxCompareRecord() { }
 
+/* Compare index slot. Uses IxParent and CacheRelease. */
 int far IxCompareSlot(char far *index, char far *page, char far *key, char
     far *slot)
 {
-    long offset;
-    char far *pagePtr;
-    long offset2;
+    long offset;  /* Displacement */
+    char far *pagePtr;  /* Result from CacheRead */
+    long offset2;  /* Passed to CacheRead */
 
     offset2 = (*(long far *)((*(char far * far *)(index + 4)) + 32));
     if ((*(int far *)(key + 12)) == (-1)) {

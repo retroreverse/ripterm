@@ -1,9 +1,10 @@
 /* Scan right for a tab stop within the text window. */
 
-extern char CursorCol;
-extern char TextCols;
-extern char TabStops[];
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char TabStops[];  /* Tab stops shared across routines */
 
+/* Scan right for a tab stop within the text window. Called by TermChar. */
 int far NextTab(void)
 {
     int i;

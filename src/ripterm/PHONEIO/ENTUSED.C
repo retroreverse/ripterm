@@ -3,6 +3,7 @@
 extern int far strlen();
 extern int far TrimRight();
 
+/* Check the phone record for a name, number or directory. Calls TrimRight. */
 int far EntryUsed(char far *entry)
 {
     TrimRight(entry);

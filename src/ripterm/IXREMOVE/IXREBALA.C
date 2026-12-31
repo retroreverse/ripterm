@@ -5,10 +5,11 @@ extern int far IxMerge();
 extern int far IxChild();
 extern int far IxNeighbor();
 
+/* Handle rebalance in the index tree. Uses IxChild and IxJoin. */
 int far IxRebalance(char far *index, long page, long key)
 {
     int temp;
-    long offset;
+    long offset;  /* Displacement */
     int temp2;
 
     if ((IxChild(index, page, (char far *)&offset)) == (-1)) {

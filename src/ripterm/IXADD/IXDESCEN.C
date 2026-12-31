@@ -1,42 +1,43 @@
 /* Follow a key down to its leaf and handle splits. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
-    int branch;
-    long child;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int branch;  /* Branch */
+    long child;  /* Child page reference */
 } Key;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern int IxChild(Index *, long, long *);
 extern int IxInsertPage(Index *, Key *, long, long, int);
 extern long IxFollow(Index *, Key *, long, int *);
 extern int IxInsertChild(Index *, long, int, long, int);
 
+/* Handle descend in the index tree. Uses IxFollow and IxInsertChild. */
 int IxDescend(Index *index, Key *key, long page, long parent, int slot)
 {
-    int pos;
-    long next, child;
-    int status;
+    int pos;  /* Current position */
+    long next, child;  /* Result from IxFollow, Child page reference */
+    int status;  /* Result from IxInsertPage */
 
     if ((next = IxFollow(index, key, page, &pos)) == -1)
         return -1;

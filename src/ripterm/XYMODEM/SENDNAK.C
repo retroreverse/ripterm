@@ -2,6 +2,7 @@
 
 extern int far PutTimed();
 
+/* Send negative acknowledgment. Calls PutTimed. */
 int far SendNak(char far *transfer)
 {
     int temp, n;

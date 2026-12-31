@@ -1,12 +1,13 @@
 /* Database open file. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern long far malloc();
 extern int far open();
 extern int far strcpy();
 extern int far strlen();
 extern int far DbReadHeader();
 
+/* Open database file. Calls DbReadHeader. */
 int far DbOpenFile(char far *db, long record)
 {
     if (!((*(long far *)(db + 4)) = malloc((strlen(record)) + 1))) {

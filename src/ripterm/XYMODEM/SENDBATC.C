@@ -3,40 +3,40 @@
 #pragma option -a-
 
 typedef struct {
-    int (far *nextFile)(void far *ctx);
-    char pad1[8];
-    char fileName[128];
-    long fileSize;
-    long fileTime;
+    int (far *nextFile)(void far *ctx);  /* Next file callback */
+    char pad1[8];  /* Layout padding */
+    char fileName[128];  /* File name */
+    long fileSize;  /* File size */
+    long fileTime;  /* File time */
 } BatchContext;
 
 typedef struct {
-    BatchContext far *ctx;
-    char far *name;
-    long sent;
-    char pad1[4];
-    long total;
-    char pad2[12];
-    char far *buf;
-    void far *handle;
-    char pad3[8];
-    int status;
-    int blockSize;
-    int lastErr;
-    int blockNum;
-    char pad4[4];
-    int totalErrs;
-    int blockErrs;
-    int pad4b;
-    char stripPath;
-    char pad5[22];
+    BatchContext far *ctx;  /* Ctx */
+    char far *name;  /* Name string */
+    long sent;  /* Sent */
+    char pad1[4];  /* Layout padding */
+    long total;  /* Running total */
+    char pad2[12];  /* Layout padding */
+    char far *buf;  /* Working buffer */
+    void far *handle;  /* Resource handle */
+    char pad3[8];  /* Layout padding */
+    int status;  /* Operation status */
+    int blockSize;  /* Block size */
+    int lastErr;  /* Last error */
+    int blockNum;  /* Block number */
+    char pad4[4];  /* Layout padding */
+    int totalErrs;  /* Total errs */
+    int blockErrs;  /* Block errs */
+    int pad4b;  /* Pad4b */
+    char stripPath;  /* Strip path */
+    char pad5[22];  /* Layout padding */
 } XferState;
 
 #pragma option -a.
 
-extern char XyTxtNone[];
-extern char XyFmtStrippedNameS[];
-extern char XyFmtSCLdLo0[];
+extern char XyTxtNone[];  /* Display text for SendBatch */
+extern char XyFmtStrippedNameS[];  /* Format template for ReceiveBatch */
+extern char XyFmtSCLdLo0[];  /* Format template for SendBatch */
 
 int far StartXfer(XferState far *state);
 void far XferLog(XferState far *state, char far *fmt, ...);
@@ -47,13 +47,15 @@ int far AwaitStart(XferState far *state);
 int far AwaitAck(XferState far *state);
 int far sprintf(char far *dst, const char far *fmt, ...);
 
+/* Local call target for BCC. The object joiner resolves SendBlocks in its own module. */
 void far SendBlocks(XferState far *state) {}
 
+/* Send a YMODEM batch of files. Uses StartXfer and EndXfer. */
 void far SendBatch(XferState far *state)
 {
-    XferState local;
-    char far *name;
-    int done;
+    XferState local;  /* Passed to StartXfer */
+    char far *name;  /* Result from BaseName */
+    int done;  /* Done */
     int i;
 
     local = *state;

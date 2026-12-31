@@ -2,10 +2,11 @@
 
 extern int far PortIn();
 
+/* Determine the transmit space. Calls PortIn. */
 long far TxSpace(char far *port)
 {
-    int status;
-    char far *uart;
+    int status;  /* Result from PortIn */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     status = PortIn((*(int far *)(uart + 10)) + 5);

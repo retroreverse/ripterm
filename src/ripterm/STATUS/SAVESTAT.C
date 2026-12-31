@@ -1,14 +1,15 @@
 /* Keep the covered strip for use when the bar closes. */
 
-extern int StatusCovered;
-extern long StatusImage;
-extern int SaveStatusValue;
-extern int MaxY;
-extern int MaxX;
+extern int StatusCovered;  /* Status covered shared across routines */
+extern long StatusImage;  /* Shared by RestoreStatus and SaveStatus */
+extern int SaveStatusValue;  /* Referenced by SaveStatus */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far imagesize();
 extern long far GetMemory();
 extern int far GetImage();
 
+/* Keep the covered strip for use when the bar closes. Calls GetMemory and GetImage. */
 void far SaveStatus(int height)
 {
     if (!StatusImage) {

@@ -1,10 +1,11 @@
 /* Term bell. */
 
-extern char QuietBell;
+extern char QuietBell;  /* Quiet bell shared across routines */
 extern int far delay();
 extern int far nosound();
 extern int far sound();
 
+/* Handle term bell. Uses sound and nosound. */
 void far TermBell(void)
 {
     if (!QuietBell) {

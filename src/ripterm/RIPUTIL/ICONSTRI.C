@@ -1,8 +1,9 @@
 /* Allow for four color planes and the icon header. */
 
+/* Allow for four color planes and the icon header. Called by ReadIcon. */
 int far IconStride(int rows, int far *image)
 {
-    int width, groups;
+    int width, groups;  /* Horizontal extent, Groups */
 
     width = *image + 1;
     if (!(width % 8))

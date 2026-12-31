@@ -1,11 +1,12 @@
 /* Check block no. */
 
-extern char XyFmtDuplicateBlockLd[];
-extern char XyFmtBadBlockNumberWait[];
+extern char XyFmtDuplicateBlockLd[];  /* Format template for CheckBlockNo */
+extern char XyFmtBadBlockNumberWait[];  /* Format template for CheckBlockNo */
 extern int far XferLog();
 extern int far SendNak();
 extern int far SendAck();
 
+/* Check block no. Uses SendAck and SendNak. */
 int far CheckBlockNo(char far *transfer)
 {
     if ((*(int far *)(transfer + 54)) == (((*(int far *)(transfer + 8)) - 1)

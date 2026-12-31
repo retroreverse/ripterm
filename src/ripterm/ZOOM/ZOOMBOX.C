@@ -1,11 +1,12 @@
 /* Window border animation. */
 
-extern int ZoomEnabled;
+extern int ZoomEnabled;  /* Zoom enabled shared across routines */
 extern int far rectangle();
 extern int far setcolor();
 extern int far setlinestyle();
 extern int far setwritemode();
 
+/* Handle zoom box. Uses setwritemode and rectangle. */
 void far ZoomBox(int x, long y, int corner, int width, int height, int ink,
     int option, int state)
 {

@@ -1,7 +1,9 @@
 /* Check digits. */
 
+/* Local call target for BCC. The object joiner resolves IsDigit36 in its own module. */
 int far IsDigit36(char ch) { }
 
+/* Check digits. Calls IsDigit36. */
 long far CheckDigits(char far *text)
 {
     int i;

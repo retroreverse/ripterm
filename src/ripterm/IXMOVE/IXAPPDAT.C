@@ -3,12 +3,13 @@
 extern int far memmove();
 extern int far IxKeyOffset();
 
+/* Append index data. Calls IxKeyOffset. */
 void far IxAppendData(long index, char far *page, char far *key, int slot)
 {
     int i;
     int temp;
-    long offset;
-    long offset2;
+    long offset;  /* Displacement */
+    long offset2;  /* Passed to memmove */
 
     temp = (*(int far *)(page + 12)) - 1;
     if ((*(long far *)key) == (-1L)) {

@@ -1,19 +1,21 @@
 /* Alloc macro rows. */
 
-extern long MacroBuf;
-extern long MacroBuf2;
-extern long MacroBuf3;
-extern long MacroBuf4;
-extern long MacroBuf5;
-extern long AllocMacroRowsBuf;
-extern long AllocMacroRowsCtrl;
-extern long AllocMacroRowsCtrl2;
-extern long AllocMacroRowsCtrl3;
-extern long AllocMacroRowsBuf2;
+extern long MacroBuf;  /* Working buffer used by AllocMacroRows */
+extern long MacroBuf2;  /* Working buffer used by AllocMacroRows */
+extern long MacroBuf3;  /* Working buffer used by AllocMacroRows */
+extern long MacroBuf4;  /* Working buffer used by AllocMacroRows */
+extern long MacroBuf5;  /* Working buffer used by AllocMacroRows */
+extern long AllocMacroRowsBuf;  /* Working buffer used by AllocMacroRows */
+extern long AllocMacroRowsCtrl;  /* Referenced by AllocMacroRows */
+extern long AllocMacroRowsCtrl2;  /* Referenced by AllocMacroRows */
+extern long AllocMacroRowsCtrl3;  /* Referenced by AllocMacroRows */
+extern long AllocMacroRowsBuf2;  /* Working buffer used by AllocMacroRows */
 extern long far GetMemory();
 
+/* Local call target for BCC. The object joiner resolves FreeMacroRows in its own module. */
 int far FreeMacroRows() { }
 
+/* Allocate macro rows. Calls GetMemory and FreeMacroRows. */
 int far AllocMacroRows(void)
 {
     AllocMacroRowsBuf = (MacroBuf = GetMemory(45));

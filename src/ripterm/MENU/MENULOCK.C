@@ -1,8 +1,9 @@
 /* Menu locks. */
 
-extern char far *Setup;
+extern char far *Setup;  /* Setup shared across routines */
 extern int far bioskey();
 
+/* Handle menu locks. Calls bioskey. */
 void far MenuLocks(void)
 {
     if ((bioskey(2)) & 16) {

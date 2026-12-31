@@ -4,14 +4,15 @@
 #include <string.h>
 #include <ctype.h>
 
-extern char CommandsFmtLd[], CommaNumberBuf[][26];
-extern int CommaNumberValue;
+extern char CommandsFmtLd[], CommaNumberBuf[][26];  /* Used together in CommaNumber */
+extern int CommaNumberValue;  /* Referenced by CommaNumber */
 
+/* Format a long with commas in one of four work buffers. Uses sprintf and isdigit. */
 char *far CommaNumber(long value)
 {
-    char *result, *out, *p;
+    char *result, *out, *p;  /* Passed to strrev, Output */
     char temp[20];
-    int digits = 0;
+    int digits = 0;  /* Digits */
 
     sprintf(temp, CommandsFmtLd, value);
     result = out = CommaNumberBuf[CommaNumberValue];

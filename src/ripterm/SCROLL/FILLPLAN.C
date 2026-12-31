@@ -3,11 +3,12 @@
 #include <dos.h>
 #include <mem.h>
 
+/* Fill a rectangle in all four EGA planes. Calls outportb. */
 void far FillPlanes(int page, int left, int top, int right, int bottom,
                     int color)
 {
-    unsigned width, height, row;
-    char far *dest;
+    unsigned width, height, row;  /* Horizontal extent, Vertical extent */
+    char far *dest;  /* Result from MK_FP */
 
     outportb(0x3ce, 5);
     outportb(0x3cf, 2);

@@ -3,15 +3,16 @@
 #include <mem.h>
 
 typedef struct {
-    long child, previous, next;
-    int count, freeSpace;
-    char slots[1];
+    long child, previous, next;  /* Child page reference, Previous, Link to the next entry */
+    int count, freeSpace;  /* Element count, Free space */
+    char slots[1];  /* Slots */
 } Page;
 
+/* Move the last slots to the start of the adjoining page. Calls memmove. */
 void far IxMoveSlots(Page far *left, Page far *right, int count)
 {
-    int first;
-    char far *from, far *to;
+    int first;  /* First */
+    char far *from, far *to;  /* From, Passed to memmove */
 
     if (left->child == -1L) {
         first = left->count - count;

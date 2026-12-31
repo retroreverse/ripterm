@@ -1,18 +1,18 @@
 /* Load directory. */
 
-extern int FirstEntry;
-extern char Marked[];
-extern char TermTxt250[];
-extern char PhoneMark[];
-extern char TermTxtRiptermPho[];
-extern char PhoneioData[];
-extern char PhoneioTxtText[];
-extern char PhoneioTxtPho[];
-extern char PhoneioTxtLoadWhichDirectory[];
-extern char PhoneioTxtRb[];
-extern char PhoneioFmtSDoesNotExist[];
-extern char PhoneioFmtFileSIsntDirectory[];
-extern char PhoneioTxtRiptermPho[];
+extern int FirstEntry;  /* First entry shared across routines */
+extern char Marked[];  /* Marked shared across routines */
+extern char TermTxt250[];  /* Display text for EditEntries */
+extern char PhoneMark[];  /* Phone mark shared across routines */
+extern char TermTxtRiptermPho[];  /* Display text for ParseArgs */
+extern char PhoneioData[];  /* Phoneio data shared across routines */
+extern char PhoneioTxtText[];  /* Display text for CopyEntries */
+extern char PhoneioTxtPho[];  /* Display text for CopyEntries */
+extern char PhoneioTxtLoadWhichDirectory[];  /* Display text for LoadDirectory */
+extern char PhoneioTxtRb[];  /* Display text for LoadDirectory */
+extern char PhoneioFmtSDoesNotExist[];  /* Format template for LoadDirectory */
+extern char PhoneioFmtFileSIsntDirectory[];  /* Format template for LoadDirectory */
+extern char PhoneioTxtRiptermPho[];  /* Display text for LoadDirectory */
 extern int far bar();
 extern int far fclose();
 extern long far filelength();
@@ -33,11 +33,12 @@ extern int far LoadPage();
 extern int far OpenDirectory();
 extern int far CloseDirectory();
 
+/* Load directory. Uses Prompt and ShowRows. */
 void far LoadDirectory(char far *window)
 {
     int i;
-    char far *cursor;
-    char buf[66];
+    char far *cursor;  /* Result from fopen */
+    char buf[66];  /* Passed to strupr */
 
     (*(char *)buf) = 0;
     for (;;) {

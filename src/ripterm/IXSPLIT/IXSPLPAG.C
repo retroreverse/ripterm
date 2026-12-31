@@ -6,11 +6,12 @@ extern int far IxInitBranch();
 extern int far IxInitLeaf();
 extern int far CacheWrite();
 
+/* Split index page. Uses IxAllocPage and IxFreePage. */
 int far IxSplitPage(char far *index, long page, char far *key)
 {
-    long offset;
-    long offset2;
-    char far *pagePtr;
+    long offset;  /* Result from IxAllocPage */
+    long offset2;  /* Offset 2 */
+    char far *pagePtr;  /* Address of the index page */
 
     pagePtr = (*(char far * far *)(index + 4));
     if (!(offset = IxAllocPage(index, (char far *)&offset2))) {

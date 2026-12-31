@@ -8,15 +8,16 @@ extern int far CurrentDir();
 extern int far PathDir();
 extern int far PathFile();
 
+/* Determine the full path. Uses PathDrive and PathFile. */
 long far FullPath(long path, long output, int size)
 {
-    int value;
-    char far *cursor;
-    char buf[4];
-    char buf2[10];
-    char buf3[6];
-    char buf4[80];
-    char buf5[66];
+    int value;  /* Result from CurrentDrive */
+    char far *cursor;  /* Passed to strcpy */
+    char buf[4];  /* Passed to CurrentDir */
+    char buf2[10];  /* Buffer 2 */
+    char buf3[6];  /* Buffer 3 */
+    char buf4[80];  /* Passed to CurrentDrive */
+    char buf5[66];  /* Buffer 5 */
 
     cursor = (*(char far * *)&path);
     for (; (*(char far *)cursor) != 0; (*(int *)(char *)&cursor)++) {

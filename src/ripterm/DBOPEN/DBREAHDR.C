@@ -1,16 +1,17 @@
 /* Database read header. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern long far lseek();
 extern long far malloc();
 extern int far strlen();
 extern int far read();
 
+/* Read database header. Uses lseek and strlen. */
 int far DbReadHeader(char far *db)
 {
     int i;
     int temp;
-    long offset;
+    long offset;  /* Displacement */
 
     if ((lseek((*(int far *)(db + 8)), 0L, 0)) == (-1L) || (read((*(int far
         *)(db + 8)), (char far *)&temp, 2)) != 2 || (read((*(int far *)(db +

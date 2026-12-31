@@ -1,16 +1,17 @@
 /* Save choice. */
 
-extern long ChooseValue;
-extern int ChooseValue3;
-extern long AllocHook;
+extern long ChooseValue;  /* Shared by Choose and SaveChoice */
+extern int ChooseValue3;  /* Shared by Choose and SaveChoice */
+extern long AllocHook;  /* Allocate hook shared across routines */
 extern int far farfree();
 extern int far imagesize();
 extern int far putimage();
 extern int far GetImage();
 
+/* Save choice. Calls GetImage. */
 void far SaveChoice(int value, char far *dest)
 {
-    int value2;
+    int value2;  /* Result from imagesize */
 
     if (value >= 0) {
         value2 = imagesize((*(long far *)(dest + (value << 3))), (*(long far

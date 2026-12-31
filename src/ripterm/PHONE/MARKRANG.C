@@ -5,19 +5,20 @@
 #include <string.h>
 #include <mem.h>
 
-extern char ButtonImagePart5[], Marked[], PhoneRowState[][56];
-extern char PhoneTxtSelectWhichEntries[], PhoneTxtYouCannotMarkEntri[];
-extern char PhoneTxtEnterNumbersFrom11[];
+extern char ButtonImagePart5[], Marked[], PhoneRowState[][56];  /* Used together in MarkRange */
+extern char PhoneTxtSelectWhichEntries[], PhoneTxtYouCannotMarkEntri[];  /* Used together in MarkRange */
+extern char PhoneTxtEnterNumbersFrom11[];  /* Display text for MarkRange */
 extern int far Prompt();
 extern void far TrimRight(), far TrimLeft(), far SwapInt();
 extern void far Message(), far PositionEntry();
 
+/* Mark a list of phone book entries or ranges. Uses Prompt and PositionEntry. */
 void far MarkRange(void *book)
 {
     char *p;
-    int first, last, invert = 0;
-    char input[62], marks[100];
-    register int i, dashes;
+    int first, last, invert = 0;  /* Result from atol, Invert */
+    char input[62], marks[100];  /* Passed to strupr, Passed to setmem */
+    register int i, dashes;  /* Dashes */
 
     input[0] = 0;
 prompt:

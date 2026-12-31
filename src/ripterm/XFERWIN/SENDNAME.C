@@ -1,24 +1,28 @@
 /* Send name. */
 
-extern long HostBuffer;
-extern long FilePos;
-extern long FileSize;
-extern int XferwinValue5;
-extern int Protocol;
-extern char far *XferWindow;
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern long FilePos;  /* File position shared across routines */
+extern long FileSize;  /* File size shared across routines */
+extern int XferwinValue5;  /* Xferwin value 5 shared across routines */
+extern int Protocol;  /* Shared by ReceiveName and SendName */
+extern char far *XferWindow;  /* Transfer window shared across routines */
 extern int far setmem(char far *, int, char);
 extern int far strcpy();
 extern int far stricmp();
 extern int far strncpy();
 extern int far StripDir();
 
+/* Local call target for BCC. The object joiner resolves ProgressBar in its own module. */
 int far ProgressBar() { }
+/* Local call target for BCC. The object joiner resolves ClearField in its own module. */
 int far ClearField() { }
+/* Local call target for BCC. The object joiner resolves Working in its own module. */
 int far Working() { }
 
+/* Send name. Uses ClearField and ProgressBar. */
 void far SendName(char far *transfer)
 {
-    char buf[256];
+    char buf[256];  /* Passed to strcpy */
 
     FileSize = (*(long far *)(transfer + 16));
     FilePos = (*(long far *)(transfer + 12));

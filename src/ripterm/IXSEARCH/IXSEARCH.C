@@ -1,19 +1,20 @@
 /* Follow the index down to the leaf containing the requested key. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxScanPage();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle search in the index tree. Uses CacheRead and CacheRelease. */
 int far IxSearch(char far *index, long key, long record, int mode)
 {
-    int result;
-    long number;
-    char far *page;
-    char far *file;
-    int slot;
-    long cache;
+    int result;  /* Result from IxScanPage */
+    long number;  /* Entry number */
+    char far *page;  /* Result from CacheRead */
+    char far *file;  /* File reference */
+    int slot;  /* Slot number */
+    long cache;  /* Passed to CacheRead */
 
     file = (*(char far **)(index + 4));
     cache = (*(long far *)(file + 32));

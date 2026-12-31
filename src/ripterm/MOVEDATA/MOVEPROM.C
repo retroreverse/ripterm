@@ -1,19 +1,20 @@
 /* Move prompt. */
 
-extern char MovedataTxtFilename[];
-extern char MovedataFmtS[];
-extern char MovePromptData[];
-extern char MovedataTxtEnter[];
-extern char MovedataTxtMoveFile[];
-extern char MovedataTxtText2[];
-extern char MovedataTxtMoveAllFiles[];
-extern char MovedataTxtN[];
-extern char MovedataTxtSkipFileOr[];
-extern char MovedataTxtEsc[];
-extern char MovePromptData2[];
+extern char MovedataTxtFilename[];  /* Display text for MovePrompt */
+extern char MovedataFmtS[];  /* Format template for MoveFont */
+extern char MovePromptData[];  /* Referenced by MovePrompt */
+extern char MovedataTxtEnter[];  /* Display text for MovePrompt */
+extern char MovedataTxtMoveFile[];  /* Display text for MovePrompt */
+extern char MovedataTxtText2[];  /* Display text for MovePrompt */
+extern char MovedataTxtMoveAllFiles[];  /* Display text for MovePrompt */
+extern char MovedataTxtN[];  /* Display text for MovePrompt */
+extern char MovedataTxtSkipFileOr[];  /* Display text for MovePrompt */
+extern char MovedataTxtEsc[];  /* Display text for MovePrompt */
+extern char MovePromptData2[];  /* Referenced by MovePrompt */
 extern int far cprintf();
 extern int far textcolor();
 
+/* Move prompt. Calls textcolor and cprintf. */
 void far MovePrompt(long data)
 {
     textcolor(15);

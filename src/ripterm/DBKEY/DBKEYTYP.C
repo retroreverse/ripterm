@@ -1,8 +1,9 @@
 /* Database key type. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far IxReadKey();
 
+/* Handle key type in the record database. Calls IxReadKey. */
 int far DbKeyType(long db, int record)
 {
     int temp;

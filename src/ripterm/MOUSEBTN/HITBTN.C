@@ -1,8 +1,9 @@
 /* Hit button. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
 
+/* Determine the hit button. Called by MouseAction. */
 int far HitButton(int x, int y)
 {
     int i;

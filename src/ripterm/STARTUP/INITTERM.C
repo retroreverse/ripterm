@@ -3,81 +3,81 @@
 #include <stdio.h>
 
 typedef struct {
-    char ext[4];
-    int mode;
+    char ext[4];  /* Ext */
+    int mode;  /* Operating mode */
 } AppEntry;
 
 typedef struct {
-    int pad1[4];
-    int status;
-    int pad2[5];
-    int hotKeys;
+    int pad1[4];  /* Layout padding */
+    int status;  /* Operation status */
+    int pad2[5];  /* Layout padding */
+    int hotKeys;  /* Hot keys */
 } SetupRec;
 
-extern int Com1Base;
-extern int Com2Base;
-extern int Com3Base;
-extern int Com4Base;
-extern char LastCarrier;
-extern char StatusFlag;
-extern char far *EscapeBuf;
-extern char far *EscapeText;
-extern char far *EscapeState;
-extern char far *RipArgs;
-extern char far *RipText;
-extern void far *Buttons;
-extern char far *CaptureBuf;
-extern char far *TransferBuf;
-extern char far *InitBuf;
-extern char OnlineStart;
-extern SetupRec far *Setup;
-extern char TerminalFlag;
-extern int DefaultStatus;
-extern int Keyboard101;
-extern int Com1Addr;
-extern int Com2Addr;
-extern int Com3Addr;
-extern int Com4Addr;
-extern char HotKeysOff;
-extern char far *MessageBuf;
-extern char far *RipBuffer;
-extern int GraphicsMode;
-extern char CmdlineFlag;
-extern char StatusFlag2;
-extern char UseModem;
-extern char ShellFlag;
-extern unsigned char FontNumber;
-extern void far *FontreadValue;
-extern int StartupValue;
-extern char TermTxtRiptermPho[];
-extern AppEntry AppExtension[];
-extern char StartupTxtInsufficientMemory[];
-extern char StartupTxtRiptermHlp[];
-extern char StartupTxtFonts[];
-extern char StartupTxtCr[];
-extern char StartupTxtRiptermFnt[];
-extern char StartupTxtFileMissingRipterm[];
-extern char StartupTxtFileMissingRipterm2[];
-extern char StartupTxtRiptermRes[];
-extern char StartupTxtFileMissingRipterm3[];
-extern char StartupTxtIcons[];
-extern char StartupTxtIcons2[];
-extern char StartupTxtFonts2[];
-extern char StartupTxtRipterm[];
-extern char StartupTxtCannotBeLoadedDire[];
-extern char StartupTxtCantOpenExternalAp[];
-extern char StartupFmtCantReadApplicatio[];
-extern char StartupTxtUnableOpenFontRipt[];
-extern char StartupTxtInsufficientMemory2[];
-extern char StartupTxtRiptermKey[];
-extern int MouseEnabled;
-extern char AppData[];
-extern int AppMode;
-extern char SavedLocks;
-extern int MenuHeight;
-extern char far *ButtonText[];
-extern int MaxY;
-extern int MaxX;
+extern int Com1Base;  /* Referenced by InitTerminal */
+extern int Com2Base;  /* Referenced by InitTerminal */
+extern int Com3Base;  /* Referenced by InitTerminal */
+extern int Com4Base;  /* Referenced by InitTerminal */
+extern char LastCarrier;  /* Last carrier shared across routines */
+extern char StatusFlag;  /* Status flag shared across routines */
+extern char far *EscapeBuf;  /* Working buffer used by DoEscape */
+extern char far *EscapeText;  /* Escape text shared across routines */
+extern char far *EscapeState;  /* Shared by ReadEscape and InitTerminal */
+extern char far *RipArgs;  /* RIP arguments shared across routines */
+extern char far *RipText;  /* RIP text shared across routines */
+extern void far *Buttons;  /* Buttons shared across routines */
+extern char far *CaptureBuf;  /* Working buffer used by Capture */
+extern char far *TransferBuf;  /* Working buffer used by DrawButton */
+extern char far *InitBuf;  /* Working buffer used by InitTerminal */
+extern char OnlineStart;  /* Online start shared across routines */
+extern SetupRec far *Setup;  /* Setup shared across routines */
+extern char TerminalFlag;  /* Terminal flag shared across routines */
+extern int DefaultStatus;  /* Default status shared across routines */
+extern int Keyboard101;  /* Keyboard 101 shared across routines */
+extern int Com1Addr;  /* Referenced by InitTerminal */
+extern int Com2Addr;  /* Referenced by InitTerminal */
+extern int Com3Addr;  /* Shared by LoadConfig and InitTerminal */
+extern int Com4Addr;  /* Shared by LoadConfig and InitTerminal */
+extern char HotKeysOff;  /* Hot keys off shared across routines */
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char far *RipBuffer;  /* RIP buffer shared across routines */
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern char CmdlineFlag;  /* Shared by ParseArgs and InitTerminal */
+extern char StatusFlag2;  /* Shared by InitTerminal and DrawStatus */
+extern char UseModem;  /* Use modem shared across routines */
+extern char ShellFlag;  /* Shell flag shared across routines */
+extern unsigned char FontNumber;  /* Font number shared across routines */
+extern void far *FontreadValue;  /* Fontread value shared across routines */
+extern int StartupValue;  /* Shared by FindFont and InitTerminal */
+extern char TermTxtRiptermPho[];  /* Display text for ParseArgs */
+extern AppEntry AppExtension[];  /* App extension shared across routines */
+extern char StartupTxtInsufficientMemory[];  /* Display text for InitBuffers */
+extern char StartupTxtRiptermHlp[];  /* Display text for InitBuffers */
+extern char StartupTxtFonts[];  /* Display text for InitTerminal */
+extern char StartupTxtCr[];  /* Display text for InitTerminal */
+extern char StartupTxtRiptermFnt[];  /* Display text for InitTerminal */
+extern char StartupTxtFileMissingRipterm[];  /* Display text for InitTerminal */
+extern char StartupTxtFileMissingRipterm2[];  /* Display text for InitTerminal */
+extern char StartupTxtRiptermRes[];  /* Display text for InitTerminal */
+extern char StartupTxtFileMissingRipterm3[];  /* Display text for InitTerminal */
+extern char StartupTxtIcons[];  /* Display text for InitTerminal */
+extern char StartupTxtIcons2[];  /* Display text for InitTerminal */
+extern char StartupTxtFonts2[];  /* Display text for InitTerminal */
+extern char StartupTxtRipterm[];  /* Display text for InitTerminal */
+extern char StartupTxtCannotBeLoadedDire[];  /* Display text for InitTerminal */
+extern char StartupTxtCantOpenExternalAp[];  /* Display text for InitTerminal */
+extern char StartupFmtCantReadApplicatio[];  /* Format template for InitTerminal */
+extern char StartupTxtUnableOpenFontRipt[];  /* Display text for InitTerminal */
+extern char StartupTxtInsufficientMemory2[];  /* Display text for InitTerminal */
+extern char StartupTxtRiptermKey[];  /* Display text for InitTerminal */
+extern int MouseEnabled;  /* Mouse enabled shared across routines */
+extern char AppData[];  /* Shared by EditApps and InitTerminal */
+extern int AppMode;  /* App mode shared across routines */
+extern char SavedLocks;  /* Shared by Quit and InitTerminal */
+extern int MenuHeight;  /* Menu height shared across routines */
+extern char far *ButtonText[];  /* Button text shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 
 void far EGAVGA_driver_far(void);
 void far _setcursortype(int type);
@@ -139,15 +139,20 @@ void far setviewport(int l, int t, int r, int b, int clip);
 char far * far strcpy(char far *dst, const char far *src);
 void far textcolor(int color);
 
+/* Local call target for BCC. The object joiner resolves InitBuffers in its own module. */
 int far InitBuffers(void) {}
+/* Local call target for BCC. The object joiner resolves CountLines in its own module. */
 void far CountLines(void) {}
+/* Local call target for BCC. The object joiner resolves StartGraphics in its own module. */
 int far StartGraphics(int mode) {}
+/* Local call target for BCC. The object joiner resolves ClearAlloc in its own module. */
 void far * far ClearAlloc(unsigned size) {}
 
+/* Initialize terminal. Uses FindCrt and ShowCaret. */
 void far InitTerminal(int argc, char far * far *argv)
 {
     int idx;
-    int fd;
+    int fd;  /* Result from OpenApps */
 
     FindCrt();
     if (bioskey(2) & 0x10)

@@ -1,8 +1,9 @@
 /* Mouse buttons and position. */
 
-extern int MouseInstalled;
+extern int MouseInstalled;  /* Mouse installed shared across routines */
 extern int far ReadMouse();
 
+/* Get mouse. Calls ReadMouse. */
 int far GetMouse(char far *x, char far *y)
 {
     if (MouseInstalled) {

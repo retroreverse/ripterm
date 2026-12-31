@@ -1,12 +1,12 @@
 /* Write icon. */
 
-extern char far *ComPort;
-extern long ClipImage;
-extern int ClipReady;
-extern char WriteIconFlag[];
-extern char ClipbrdTxtIcn[];
-extern char ClipbrdFmtCannotCreateFileS[];
-extern char ClipbrdTxtErrorWritingFile[];
+extern char far *ComPort;  /* Com port shared across routines */
+extern long ClipImage;  /* Clip image shared across routines */
+extern int ClipReady;  /* Clip ready shared across routines */
+extern char WriteIconFlag[];  /* Referenced by WriteIcon */
+extern char ClipbrdTxtIcn[];  /* Display text for WriteIcon */
+extern char ClipbrdFmtCannotCreateFileS[];  /* Format template for WriteIcon */
+extern char ClipbrdTxtErrorWritingFile[];  /* Display text for WriteIcon */
 extern int far close();
 extern int far open();
 extern int far unlink();
@@ -19,11 +19,12 @@ extern int far DefaultExt();
 extern int far write();
 extern int far Message();
 
+/* Write icon. Uses DefaultExt and Message. */
 int far WriteIcon(char far *path)
 {
-    int value, pos;
-    int result;
-    char buf[128];
+    int value, pos;  /* Local copy of ClipReady, Result from open */
+    int result;  /* Value returned to the caller */
+    char buf[128];  /* Passed to strcpy */
 
     result = 0;
     if (!path || !(*(signed char far *)path) || !ClipReady) {

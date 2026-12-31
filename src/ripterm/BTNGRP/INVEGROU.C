@@ -1,15 +1,18 @@
 /* Invert group. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
 extern int far setcolor();
 extern int far setlinestyle();
 extern int far setwritemode();
 extern int far ApplyPen();
 
+/* Local call target for BCC. The object joiner resolves GroupButton in its own module. */
 int far GroupButton() { }
+/* Local call target for BCC. The object joiner resolves MarkButton in its own module. */
 int far MarkButton() { }
 
+/* Invert group. Uses GroupButton and ApplyPen. */
 void far InvertGroup(int group)
 {
     int i;

@@ -1,13 +1,14 @@
 /* Menu help. */
 
-extern char MenuItems[];
-extern char KeyHandlers[];
-extern char KeyUpFlags[];
-extern char MenuHelpTable[];
-extern char MenuTxtNoHelpMessageAvail[];
+extern char MenuItems[];  /* Menu items shared across routines */
+extern char KeyHandlers[];  /* Shared by MenuHelp and Terminal */
+extern char KeyUpFlags[];  /* Referenced by MenuHelp */
+extern char MenuHelpTable[];  /* Referenced by MenuHelp */
+extern char MenuTxtNoHelpMessageAvail[];  /* Display text for MenuHelp */
 extern int far Message();
 extern int far ShowHelp();
 
+/* Handle menu help. Calls ShowHelp and Message. */
 void far MenuHelp(int menu, int item, int flags)
 {
     int i;

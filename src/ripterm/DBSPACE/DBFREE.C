@@ -1,6 +1,6 @@
 /* Combine adjacent holes before updating both indexes. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far DbWriteSize();
 extern int far DbGetBlock();
 extern int far DbCombine();
@@ -10,15 +10,16 @@ extern int far DbPosKey();
 extern int far IxFind();
 extern int far IxPrev();
 
+/* Handle free in the record database. Uses DbPosKey and DbAddPos. */
 int far DbFree(char far *db, long record, int field)
 {
-    char buf[6];
-    long offset;
+    char buf[6];  /* Working buffer */
+    long offset;  /* Displacement */
     int temp;
-    long offset2;
+    long offset2;  /* Offset 2 */
     int temp2;
-    char buf2[4];
-    long offset3;
+    char buf2[4];  /* Buffer 2 */
+    long offset3;  /* Passed to IxFind */
     int temp3;
 
     offset3 = (*(long far *)(db + 32));

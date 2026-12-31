@@ -4,6 +4,7 @@ extern int far line();
 extern int far putpixel();
 extern int far setcolor();
 
+/* Handle shade box. Uses setcolor and putpixel. */
 void far ShadeBox(int x, int y, long corner, int light, int dark, int face)
 {
     setcolor(dark);

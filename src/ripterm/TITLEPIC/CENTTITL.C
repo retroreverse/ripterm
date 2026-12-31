@@ -5,10 +5,11 @@ extern int far setcolor();
 extern int far textwidth();
 extern int far ColorText();
 
+/* Center the title over its shadow. Calls ColorText. */
 void far CenterTitle(int color, int left, int right, int y,
                      char far *title)
 {
-    int width;
+    int width;  /* Result from textwidth */
 
     if (!title)
         return;

@@ -1,32 +1,35 @@
 /* Binary search a B-tree page for a key and record number. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, next, prev;
-    int count, used;
+    long child, next, prev;  /* Child page reference, Link to the next entry, Link to the preceding entry */
+    int count, used;  /* Element count, Used */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slot;
 } Page;
 
+/* Local call target for BCC. The object joiner resolves IxCompareRecord in its own
+   module. */
 int far IxCompareRecord() {}
 
+/* Handle scan page in the index tree. Calls IxCompareRecord. */
 int far IxScanPage(char far *index, char far *key, int length, long record,
                    Page far *page, int far *pos)
 {
-    int mid, low, high, cmp;
-    LeafEntry far *leaf;
-    Branch far *branch;
+    int mid, low, high, cmp;  /* Mid, Low, High, Result from IxCompareRecord */
+    LeafEntry far *leaf;  /* Base address for indexed access */
+    Branch far *branch;  /* Base address for indexed access */
 
     *pos = 0;
     if (page->count <= 0)

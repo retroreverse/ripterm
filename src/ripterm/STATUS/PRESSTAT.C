@@ -1,12 +1,13 @@
 /* Press status. */
 
-extern long WorkBuf;
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far putimage();
 extern int far GetImage();
 extern int far ShowMouse();
 extern int far HideMouse();
 extern int far LeftButton();
 
+/* Handle press status. Uses HideMouse and LeftButton. */
 void far PressStatus(int x, int y, long image)
 {
     HideMouse();

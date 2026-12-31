@@ -1,10 +1,11 @@
 /* Close variables. */
 
-extern long VarFile;
-extern long VarRecord;
+extern long VarFile;  /* Variable file shared across routines */
+extern long VarRecord;  /* Variable record shared across routines */
 extern int far DbDone();
 extern int far DbClose();
 
+/* Close variables. Calls DbClose and DbDone. */
 void far CloseVariables(void)
 {
     if (VarFile) {

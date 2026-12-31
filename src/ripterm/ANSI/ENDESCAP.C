@@ -1,8 +1,9 @@
 /* End escape. */
 
-extern char far *EscapeText;
-extern int EscapeLen;
+extern char far *EscapeText;  /* Escape text shared across routines */
+extern int EscapeLen;  /* Escape length shared across routines */
 
+/* End escape. Called by DoEscape. */
 void far EndEscape(int cancel)
 {
     if (cancel) ;

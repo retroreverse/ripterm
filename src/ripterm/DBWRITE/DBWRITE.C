@@ -1,20 +1,21 @@
 /* Database write. */
 
-extern char DbList[];
-extern long DbKeyBuf;
-extern int DbKeyLimit;
-extern int DbKeyLen;
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern long DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit;  /* Database key limit shared across routines */
+extern int DbKeyLen;  /* Database key length shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbStore();
 extern int far DbAddKeys();
 extern int far DbPackKey();
 extern int far IxLocate();
 extern int far ChainFind();
 
+/* Write database. Uses ChainFind and IxLocate. */
 int far DbWrite(long db, char far *record, long field)
 {
-    int result;
-    long offset;
+    int result;  /* Result from DbStore */
+    long offset;  /* Displacement */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

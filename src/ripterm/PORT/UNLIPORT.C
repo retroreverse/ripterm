@@ -1,12 +1,13 @@
 /* Unlink port. */
 
-extern char PortList[];
+extern char PortList[];  /* Port list shared across routines */
 extern int far FreePort();
 
+/* Handle unlink port. Calls FreePort. */
 void far UnlinkPort(long port)
 {
-    char far *node;
-    char far *prev;
+    char far *node;  /* Local copy of PortList */
+    char far *prev;  /* Link to the preceding entry */
 
     node = PortList;
     prev = (*(char far * *)PortList);

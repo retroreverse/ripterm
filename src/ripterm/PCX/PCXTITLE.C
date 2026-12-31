@@ -1,12 +1,12 @@
 /* PCX title. */
 
-extern long Version;
-extern char PcxTxtRiptermPcx[];
-extern char PcxFmtRiptermVS[];
-extern char PcxTxtCopyrightC199293Te[];
-extern char PcxTxtAllRightsReserved[];
-extern int MaxY;
-extern int MaxX;
+extern long Version;  /* Version shared across routines */
+extern char PcxTxtRiptermPcx[];  /* Display text for PcxTitle */
+extern char PcxFmtRiptermVS[];  /* Format template for PcxTitle */
+extern char PcxTxtCopyrightC199293Te[];  /* Display text for PcxTitle */
+extern char PcxTxtAllRightsReserved[];  /* Display text for PcxTitle */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far line();
 extern int far setcolor();
@@ -17,14 +17,16 @@ extern int far JustifyLeft();
 extern int far RaiseEdge();
 extern int far CenterTitle();
 
+/* Local call target for BCC. The object joiner resolves ReadPcx in its own module. */
 int far ReadPcx() { }
 
+/* Determine the pcx title. Uses ReadPcx and CenterTitle. */
 int far PcxTitle(void)
 {
-    int value, pos;
+    int value, pos;  /* Passed to bar, Current position */
     int temp;
     int temp2;
-    char buf[80];
+    char buf[80];  /* Passed to sprintf */
 
     if (!(ReadPcx(PcxTxtRiptermPcx))) {
         return 0;

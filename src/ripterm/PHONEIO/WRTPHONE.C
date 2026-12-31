@@ -1,13 +1,14 @@
 /* Write phone. */
 
-extern char PhoneioFmtInvalidDirectoryD2[];
-extern char PhoneioFmtCannotSeekDirector[];
-extern char PhoneioFmtErrorWritingDirect[];
+extern char PhoneioFmtInvalidDirectoryD2[];  /* Format template for WritePhone */
+extern char PhoneioFmtCannotSeekDirector[];  /* Format template for WritePhone */
+extern char PhoneioFmtErrorWritingDirect[];  /* Format template for WritePhone */
 extern long far lseek();
 extern int far write();
 extern int far Message();
 extern int far NoDirectory();
 
+/* Write phone. Calls NoDirectory and Message. */
 int far WritePhone(int handle, int slot, long entry)
 {
     if (handle == (-1)) {

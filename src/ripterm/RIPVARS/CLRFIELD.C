@@ -1,8 +1,9 @@
 /* Clear fields. */
 
-extern char FieldList[];
+extern char FieldList[];  /* Field list shared across routines */
 extern int far setmem(char far *, int, char);
 
+/* Process field events for the clear dialog. Calls setmem. */
 void far ClearFields(void)
 {
     int i;

@@ -2,9 +2,10 @@
 
 extern unsigned far fread();
 
+/* Load block. Calls fread. */
 int far LoadBlock(char far *transfer)
 {
-    int value, j;
+    int value, j;  /* Result from fread */
 
     (*(int far *)(transfer + 50)) = 128;
     if (((*(long far *)(transfer + 16)) - (*(long far *)(transfer + 12))) >

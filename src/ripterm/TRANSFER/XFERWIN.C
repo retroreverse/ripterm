@@ -5,19 +5,19 @@
 #include <string.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern char far *HostBuffer;
-extern int TransferCount, TransferCountHi;
-extern int FilePos, FilePosHi;
-extern int FileSize, FileSizeHi;
-extern int StartTime, StartTimeHi;
-extern int LastTime, LastTimeHi;
-extern int XferwinValue3, XferwinValue4, XferFrame;
-extern char TransferFmtSS[], TransferTxtColon[];
-extern char TransferTxtPressEscAbortTran[];
-extern Window far *XferWindow;
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern int TransferCount, TransferCountHi;  /* Used together in TransferWindow */
+extern int FilePos, FilePosHi;  /* Used together in ProgressBar */
+extern int FileSize, FileSizeHi;  /* Used together in ProgressBar */
+extern int StartTime, StartTimeHi;  /* Used together in ShowRate */
+extern int LastTime, LastTimeHi;  /* Used together in ShowRate */
+extern int XferwinValue3, XferwinValue4, XferFrame;  /* Used together in TransferWindow */
+extern char TransferFmtSS[], TransferTxtColon[];  /* Used together in TransferWindow */
+extern char TransferTxtPressEscAbortTran[];  /* Display text for TransferWindow */
+extern Window far *XferWindow;  /* Transfer window shared across routines */
 extern void far JustifyLeft();
 extern void far SystemFace();
 extern void far ColorText();
@@ -31,14 +31,16 @@ extern void far outtextxy();
 extern void far setcolor();
 extern int far textwidth();
 
+/* Local call target for BCC. The object joiner resolves TransferLabels in its own module. */
 void far TransferLabels() {}
 
+/* Open and paint the file transfer status window. Uses OpenWindow and ShowMouse. */
 Window far *far TransferWindow(char far *proto, char far *mode,
                                int sending, int framed)
 {
-    Window far *win;
-    int tw, left, width, top, height;
-    char title[128];
+    Window far *win;  /* Result from OpenWindow */
+    int tw, left, width, top, height;  /* Result from textwidth, Passed to OpenWindow, Horizontal extent, Top, Vertical extent */
+    char title[128];  /* Passed to sprintf */
 
     left = 96;
     top = 70;

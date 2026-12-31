@@ -2,11 +2,12 @@
 
 extern long far PortInfo();
 
+/* Determine the port parameter. Calls PortInfo. */
 int far PortParam(int number, char far *baud, char far *parity, char far
     *bits, char far *stops, char far *flags, char far *mask, char far *irq)
 {
     int value;
-    char far *info;
+    char far *info;  /* Result from PortInfo */
 
     info = (char far *)PortInfo(number);
     if (!info) {

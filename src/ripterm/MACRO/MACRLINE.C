@@ -1,18 +1,19 @@
 /* Macro line. */
 
-extern char MacroTxtNoNode[];
-extern char MacroTxtNoData[];
-extern char MacroFmtS[];
-extern char MacroTxtNoOutput[];
-extern char MacroLineBuf[];
+extern char MacroTxtNoNode[];  /* Display text for MacroLine */
+extern char MacroTxtNoData[];  /* Display text for MacroLine */
+extern char MacroFmtS[];  /* Format template for MacroLine */
+extern char MacroTxtNoOutput[];  /* Display text for MacroLine */
+extern char MacroLineBuf[];  /* Working buffer used by MacroLine */
 extern int far strcat();
 extern int far strcpy();
 extern long far Format();
 extern long far MacroKeyName();
 
+/* Macro line. Return MacroLineBuf. */
 long far MacroLine(char far *macro, int slot)
 {
-    char far *cursor;
+    char far *cursor;  /* Current position */
 
     (*(char *)MacroLineBuf) = 0;
     if (!macro) {

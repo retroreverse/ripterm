@@ -3,13 +3,15 @@
 extern long far atol();
 extern int far strncpy();
 
+/* Local call target for BCC. The object joiner resolves KParseDate in its own module. */
 int far KParseDate() { }
 
+/* Handle the Kermit attributes step. Calls KParseDate. */
 void far KAttributes(char far *transfer)
 {
-    int value, pos;
-    char far *cursor;
-    char buf[90];
+    int value, pos;  /* Current position */
+    char far *cursor;  /* Current position */
+    char buf[90];  /* Passed to strncpy */
 
     cursor = (*(char far * far *)(transfer + 32)) + 4;
     value = (*(int far *)(transfer + 50));

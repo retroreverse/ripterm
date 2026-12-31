@@ -2,11 +2,12 @@
 
 #include <string.h>
 
-extern char PositionTag, SizeTag;
+extern char PositionTag, SizeTag;  /* Used together in DbCompare */
 
+/* Compare text keys and binary free space keys. Calls memcmp and memicmp. */
 int far DbCompare(char *left, int len, char *right, int size)
 {
-    int order;
+    int order;  /* Result from memcmp */
 
     if (!len)
         return !size ? 0 : -1;

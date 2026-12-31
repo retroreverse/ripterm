@@ -2,9 +2,10 @@
 
 extern int far PortIn();
 
+/* Clear errors. Calls PortIn. */
 int far ClearErrors(char far *port)
 {
-    char far *uart;
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     (*(int far *)(uart + 18)) = 0;

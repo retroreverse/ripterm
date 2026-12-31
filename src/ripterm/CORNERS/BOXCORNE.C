@@ -4,6 +4,7 @@ extern int far putpixel();
 extern int far rectangle();
 extern int far setcolor();
 
+/* Handle box corners. Uses setcolor and putpixel. */
 void far BoxCorners(int x, int y, long corner, int light, int dark)
 {
     setcolor(dark);

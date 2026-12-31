@@ -1,15 +1,16 @@
 /* Advance index cursor. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxHead();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle step in the index tree. Uses IxHead and CacheRelease. */
 int far IxStep(char far *index)
 {
-    char far *page;
-    long cache;
+    char far *page;  /* Result from CacheRead */
+    long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far * far *)(index + 4)) + 32));
     if ((*(int far *)(index + 12)) == (-3)) {

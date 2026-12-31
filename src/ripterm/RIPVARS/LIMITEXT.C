@@ -3,9 +3,10 @@
 extern long far strchr();
 extern int far strlen();
 
+/* Determine the limit text. Calls strlen and strchr. */
 long far LimitText(char far *text, int limit)
 {
-    char far *ptr;
+    char far *ptr;  /* Result from strchr */
 
     if (!text) {
         return 0L;

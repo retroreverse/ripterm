@@ -1,8 +1,9 @@
 /* Link up. */
 
-extern int LinkCount;
-extern char far *HelpLinks;
+extern int LinkCount;  /* Link count shared across routines */
+extern char far *HelpLinks;  /* Help links shared across routines */
 
+/* Link up. Called by ShowHelp. */
 int far LinkUp(int link)
 {
     int i;

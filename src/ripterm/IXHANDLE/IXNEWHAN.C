@@ -1,13 +1,14 @@
 /* Index new handle. */
 
-extern long IxHandles;
-extern int IxError;
-extern int IxErrorSite;
+extern long IxHandles;  /* Index handles shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern long far malloc();
 
+/* Handle new handle in the index tree. Calls malloc. */
 long far IxNewHandle(long index, long page)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Result from malloc */
 
     if (!(pagePtr = (char far *)malloc(28))) {
         IxError = 5;

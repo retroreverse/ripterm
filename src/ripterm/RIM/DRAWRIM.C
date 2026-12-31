@@ -4,6 +4,7 @@ extern int far line();
 extern int far rectangle();
 extern int far setcolor();
 
+/* Draw rim. Uses setcolor and line. */
 void far DrawRim(int x, int y, long corner, int light, int dark)
 {
     setcolor(0);

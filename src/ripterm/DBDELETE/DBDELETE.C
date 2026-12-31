@@ -1,7 +1,7 @@
 /* Database delete. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbRelease();
 extern int far DbDeleteKeys();
 extern long far DbLoad();
@@ -9,11 +9,12 @@ extern int far DbFreeRecord();
 extern int far IxCurrent();
 extern int far ChainFind();
 
+/* Delete database. Uses ChainFind and DbFreeRecord. */
 int far DbDelete(char far *db, char far *record)
 {
-    int result;
-    char far *cursor;
-    long offset;
+    int result;  /* Result from IxCurrent */
+    char far *cursor;  /* Result from DbLoad */
+    long offset;  /* Displacement */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

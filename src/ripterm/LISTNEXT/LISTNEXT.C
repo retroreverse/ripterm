@@ -1,5 +1,6 @@
 /* Forward list traversal. */
 
+/* List next. */
 int far ListNext(char far *node, int count)
 {
     int i;

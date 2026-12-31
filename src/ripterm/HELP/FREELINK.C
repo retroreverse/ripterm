@@ -1,9 +1,10 @@
 /* Free links. */
 
-extern int LinkCount;
-extern char far *HelpLinks;
+extern int LinkCount;  /* Link count shared across routines */
+extern char far *HelpLinks;  /* Help links shared across routines */
 extern int far farfree();
 
+/* Free links. Calls farfree. */
 void far FreeLinks(void)
 {
     int i;

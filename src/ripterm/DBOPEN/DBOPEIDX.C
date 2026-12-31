@@ -1,19 +1,19 @@
 /* Database open index. */
 
 typedef struct {
-    char pad[24];
-    char far *path;
+    char pad[24];  /* Layout padding */
+    char far *path;  /* File path */
 } DbFile;
 
 typedef struct {
-    char head[4];
-    int hasIndex;
-    char far *name;
-    void far *ixHandle;
-    DbFile far *db;
+    char head[4];  /* Queue head */
+    int hasIndex;  /* Has index */
+    char far *name;  /* Name string */
+    void far *ixHandle;  /* Index handle */
+    DbFile far *db;  /* Database */
 } DbIndex;
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 
 void far * far malloc(unsigned size);
 DbIndex far * far DbNewIndex(void);
@@ -24,11 +24,12 @@ void far * far IxOpen(char far *path, int (far *cmp)(void));
 char far * far strcpy(char far *dst, const char far *src);
 unsigned int far strlen(const char far *s);
 
+/* Open database index. Uses DbNewIndex and DbParseSpec. */
 DbIndex far * far DbOpenIndex(DbFile far *db, char far *spec, int mode,
                               int hasIndex)
 {
-    DbIndex far *index;
-    char far *name;
+    DbIndex far *index;  /* Result from DbNewIndex */
+    char far *name;  /* Result from malloc */
 
     if ((index = DbNewIndex()) == 0)
         return 0;

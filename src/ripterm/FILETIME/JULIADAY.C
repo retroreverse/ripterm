@@ -1,5 +1,6 @@
 /* Julian day. */
 
+/* Determine the julian day. Called by PackDate. */
 long far JulianDay(int year, int month, int day)
 {
     return ((((((long)(day - 32076)) + ((1461L * ((((long)year) +

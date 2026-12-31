@@ -1,17 +1,18 @@
 /* Database new key. */
 
-extern long DbinitPhysicalIndexPtr;
-extern int DbError;
+extern long DbinitPhysicalIndexPtr;  /* Dbinit physical index pointer shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern long far malloc();
 extern int far strcpy();
 extern int far strlen();
 extern long far DbNewIndex();
 extern int far ChainAdd();
 
+/* Handle new key in the record database. Calls DbNewIndex and ChainAdd. */
 int far DbNewKey(char far *db)
 {
     int i;
-    char far *cursor;
+    char far *cursor;  /* Result from DbNewIndex */
 
     if (!(cursor = (char far *)DbNewIndex())) {
         return -1;

@@ -1,14 +1,15 @@
 /* Position entry. */
 
-extern int FirstEntry;
-extern char Marked[];
-extern char PhoneRowState[];
+extern int FirstEntry;  /* First entry shared across routines */
+extern char Marked[];  /* Marked shared across routines */
+extern char PhoneRowState[];  /* Phone row state shared across routines */
 extern int far LimitPage();
 extern int far CountMarked();
 extern int far MarkedEntry();
 extern int far ShowRows();
 extern int far LoadPage();
 
+/* Position entry. Uses CountMarked and ShowRows. */
 void far PositionEntry(long entry)
 {
     int i;

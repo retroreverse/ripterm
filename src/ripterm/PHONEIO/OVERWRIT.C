@@ -1,6 +1,6 @@
 /* Overwrite. */
 
-extern char PhoneioFmtOverwriteFile8S[];
+extern char PhoneioFmtOverwriteFile8S[];  /* Format template for Overwrite */
 extern int far strcpy();
 extern int far strupr();
 extern int far StripDir();
@@ -8,10 +8,11 @@ extern int far FileExists();
 extern int far YesNo();
 extern long far Format();
 
+/* Determine the overwrite. Uses FileExists and Format. */
 int far Overwrite(long path)
 {
-    int result;
-    char buf[128];
+    int result;  /* Result from YesNo */
+    char buf[128];  /* Passed to strcpy */
 
     if (!(FileExists(path))) {
         return 1;

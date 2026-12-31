@@ -1,6 +1,6 @@
 /* Database store. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern long far malloc();
 extern int far DbWriteData();
@@ -8,12 +8,13 @@ extern int far DbLengths();
 extern int far DbTotal();
 extern long far DbAlloc();
 
+/* Store database. Uses DbLengths and DbWriteData. */
 int far DbStore(char far *db, long record, char far *field)
 {
-    int result;
+    int result;  /* Value returned to the caller */
     int temp;
-    long offset;
-    long offset2;
+    long offset;  /* Result from DbAlloc */
+    long offset2;  /* Result from malloc */
 
     if (!(offset2 = malloc((*(int far *)(db + 10)) << 2))) {
         DbError = 5;

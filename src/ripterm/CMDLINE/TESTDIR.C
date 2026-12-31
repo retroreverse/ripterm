@@ -1,17 +1,18 @@
 /* Test dir. */
 
-extern char CmdlineFmtSS[];
-extern char CmdlineTxtTemp[];
-extern char CmdlineTxtW[];
+extern char CmdlineFmtSS[];  /* Format template for TestDir */
+extern char CmdlineTxtTemp[];  /* Display text for TestDir */
+extern char CmdlineTxtW[];  /* Display text for TestDir */
 extern int far fclose();
 extern long far fopen();
 extern int far unlink();
 extern int far sprintf();
 
+/* Test directory. Uses sprintf and unlink. */
 int far TestDir(long path)
 {
-    long offset;
-    char buf[128];
+    long offset;  /* Result from fopen */
+    char buf[128];  /* Passed to sprintf */
 
     sprintf(buf, CmdlineFmtSS, path, CmdlineTxtTemp);
     if (!(offset = fopen(buf, CmdlineTxtW))) {

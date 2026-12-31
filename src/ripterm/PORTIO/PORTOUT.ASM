@@ -9,6 +9,7 @@ _DATA ends
 PORTIO_TEXT segment byte public 'CODE'
     assume   cs:PORTIO_TEXT, ds:DGROUP
     public   _PortOut
+; Write a byte to the selected I/O port.
 _PortOut label far
     push     bp
     mov      bp, sp

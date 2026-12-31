@@ -1,19 +1,19 @@
 /* Pause, resume or close the session log. */
 
-extern int CaptureBuf, CaptureSeg;
-extern char far *MenuItems;
-extern int GraphicsMode;
-extern int LogFile, LogFileSeg;
-extern int TermoutValue, PauseLogValue;
-extern char LogPaused;
-extern char CaptureTxtResumeSessionLoggi[];
-extern char PauseLogData[];
-extern char CaptureTxtClose[];
-extern char CaptureTxtPauseSessionLoggin[];
-extern char CaptureTxtPause[];
-extern char CaptureTxtClose2[];
-extern char CaptureFmtLogClosedLdBytesWr[];
-extern char CaptureTxtOpenLogFileAltL[];
+extern int CaptureBuf, CaptureSeg;  /* Used together in PauseLog */
+extern char far *MenuItems;  /* Menu items shared across routines */
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern int LogFile, LogFileSeg;  /* Used together in PauseLog */
+extern int TermoutValue, PauseLogValue;  /* Used together in PauseLog */
+extern char LogPaused;  /* Log paused shared across routines */
+extern char CaptureTxtResumeSessionLoggi[];  /* Display text for PauseLog */
+extern char PauseLogData[];  /* Referenced by PauseLog */
+extern char CaptureTxtClose[];  /* Display text for PauseLog */
+extern char CaptureTxtPauseSessionLoggin[];  /* Display text for PauseLog */
+extern char CaptureTxtPause[];  /* Display text for PauseLog */
+extern char CaptureTxtClose2[];  /* Display text for PauseLog */
+extern char CaptureFmtLogClosedLdBytesWr[];  /* Format template for PauseLog */
+extern char CaptureTxtOpenLogFileAltL[];  /* Display text for PauseLog */
 extern int far fclose();
 extern int far sleep();
 extern int far DrawStatus();
@@ -22,10 +22,11 @@ extern int far Question();
 extern long far Notice();
 extern int far CloseWindow();
 
+/* Pause, resume or close the session log. Uses Question and DrawStatus. */
 void far PauseLog(int closing)
 {
-    int choice;
-    long window;
+    int choice;  /* Result from Question */
+    long window;  /* Result from Notice */
 
     window = 0L;
     if (LogFile | LogFileSeg) {

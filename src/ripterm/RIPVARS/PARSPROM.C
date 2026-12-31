@@ -1,20 +1,23 @@
 /* Parse prompt. */
 
-extern char _ctype[];
+extern char _ctype[];  /* Ctype shared across routines */
 extern int far atol();
 extern long far strchr();
 extern int far strcpy();
 extern int far strupr();
 
+/* Local call target for BCC. The object joiner resolves ValidName in its own module. */
 int far ValidName() { }
+/* Local call target for BCC. The object joiner resolves AskValue in its own module. */
 int far AskValue() { }
 
+/* Parse prompt. Calls ValidName and AskValue. */
 int far ParsePrompt(long prompt, long result)
 {
     int i;
-    char far *ptr;
-    char far *ptr2;
-    char buf[20];
+    char far *ptr;  /* Result from strchr */
+    char far *ptr2;  /* Result from strchr */
+    char buf[20];  /* Passed to strcpy */
 
     i = 0;
     if ((ptr = (char far *)strchr(result, 58))) {

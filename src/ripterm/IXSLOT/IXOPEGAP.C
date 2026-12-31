@@ -1,23 +1,24 @@
 /* Open a slot and enter the new key information. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 typedef struct {
-    LeafEntry key;
-    long child;
+    LeafEntry key;  /* Key code */
+    long child;  /* Child page reference */
 } Branch;
 extern void far *memmove();
 #define LEAF(i) (((LeafEntry far *)(page + 16))[i])
 #define BRANCH(i) (((Branch far *)(page + 16))[i])
 
+/* Open a slot and enter the new key information. Calls memmove. */
 void far IxOpenGap(char far *key, char far *page, int slot, int offset)
 {
-    int width;
-    char far *start;
-    char far *dest;
-    register int length;
+    int width;  /* Horizontal extent */
+    char far *start;  /* Starting position */
+    char far *dest;  /* Destination address */
+    register int length;  /* Data length */
 
     if ((*(long far *)page) == -1L) {
         width = sizeof(LeafEntry);

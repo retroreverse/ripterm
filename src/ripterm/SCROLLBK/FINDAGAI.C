@@ -2,25 +2,30 @@
 
 #include <dos.h>
 
-extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;
-extern unsigned HistoryPosSeg, WorkSeg;
-extern int HistoryRows;
-extern char ScrollbkTxtTextNotFound[];
-extern char ScrollbkTxtNoMoreOccurences[];
-extern char far *WorkBuf;
+extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;  /* Used together in FindAgain */
+extern unsigned HistoryPosSeg, WorkSeg;  /* Used together in FindAgain */
+extern int HistoryRows;  /* History rows shared across routines */
+extern char ScrollbkTxtTextNotFound[];  /* Display text for FindAgain */
+extern char ScrollbkTxtNoMoreOccurences[];  /* Display text for FindAgain */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
 typedef struct Line {
-    struct Line far *next;
+    struct Line far *next;  /* Link to the next entry */
 } Line;
-extern Line far *HistoryPos;
+extern Line far *HistoryPos;  /* History position shared across routines */
 extern int far Message();
 
+/* Local call target for BCC. The object joiner resolves DrawHistory in its own module. */
 int far DrawHistory() { }
+/* Local call target for BCC. The object joiner resolves SearchHistory in its own module. */
 long far SearchHistory() { }
+/* Local call target for BCC. The object joiner resolves PositionHistory in its own
+   module. */
 int far PositionHistory() { }
 
+/* Repeat the last search from the next history line. Uses Message and DrawHistory. */
 int far FindAgain(void)
 {
-    long found;
+    long found;  /* Result from SearchHistory */
     Line far *saved;
 
     if (!WorkBuf[30000]) {

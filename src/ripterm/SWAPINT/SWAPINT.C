@@ -1,5 +1,6 @@
 /* Exchange integers. */
 
+/* Swap int. */
 void far SwapInt(char far *left, char far *right)
 {
     int temp;

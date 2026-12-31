@@ -1,19 +1,24 @@
 /* Draw history. */
 
-extern int HistoryRows;
-extern int HistoryCols;
-extern long HistoryPos;
-extern char far *DrawHistoryPtr2;
-extern int DrawHistoryValue2;
-extern int DrawHistoryValue;
-extern long DrawHistoryPtr;
+extern int HistoryRows;  /* History rows shared across routines */
+extern int HistoryCols;  /* History cols shared across routines */
+extern long HistoryPos;  /* History position shared across routines */
+extern char far *DrawHistoryPtr2;  /* Referenced by DrawHistory */
+extern int DrawHistoryValue2;  /* Referenced by DrawHistory */
+extern int DrawHistoryValue;  /* Referenced by DrawHistory */
+extern long DrawHistoryPtr;  /* Referenced by DrawHistory */
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Local call target for BCC. The object joiner resolves ClearHistoryView in its own
+   module. */
 int far ClearHistoryView() { }
+/* Local call target for BCC. The object joiner resolves HistoryInk in its own module. */
 int far HistoryInk() { }
+/* Local call target for BCC. The object joiner resolves HistoryText in its own module. */
 int far HistoryText() { }
 
+/* Draw history. Uses HideMouse and ShowMouse. */
 void far DrawHistory(void)
 {
     HideMouse();

@@ -3,26 +3,26 @@
 #include <string.h>
 
 typedef struct {
-    int pad[3];
-    int bg;
+    int pad[3];  /* Layout padding */
+    int bg;  /* Bg */
 } AnsiRec;
 
-extern char far *EscapeText;
-extern char Vt102;
-extern char CursorCol;
-extern char CursorRow;
-extern char TextTop;
-extern char TextCols;
-extern char TextRows;
-extern char ScrollBottom;
-extern char AddCrLf;
-extern char CaretEnabled;
-extern char ActiveCharset;
-extern int AnsiDisabled;
-extern int ExtendedCode;
-extern int StatusVisible;
-extern AnsiRec far *AnsiState;
-extern int MaxY;
+extern char far *EscapeText;  /* Escape text shared across routines */
+extern char Vt102;  /* VT 102 shared across routines */
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char TextRows;  /* Text rows shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern char AddCrLf;  /* Add cr lf shared across routines */
+extern char CaretEnabled;  /* Caret enabled shared across routines */
+extern char ActiveCharset;  /* Active charset shared across routines */
+extern int AnsiDisabled;  /* Shared by ToggleAnsi and TermChar */
+extern int ExtendedCode;  /* Shared by Terminal and TermChar */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern AnsiRec far *AnsiState;  /* ANSI state shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
 
 int far NextTab(void);
 int far RowPixels(int row);
@@ -38,13 +38,16 @@ void far SuspendMouse(void);
 void far ShowCaret(void);
 void far HideCaret(void);
 
+/* Local call target for BCC. The object joiner resolves CaptureChar in its own module. */
 void far CaptureChar(int ch) {}
+/* Local call target for BCC. The object joiner resolves DrawChar in its own module. */
 void far DrawChar(unsigned char ch) {}
 
+/* Handle display controls and printable characters. Uses SuspendMouse and TextWindow. */
 void far TermChar(unsigned char ch)
 {
     char tmp[2];
-    int bottom;
+    int bottom;  /* Result from NextTab */
     int col;
 
     SuspendMouse();

@@ -2,10 +2,11 @@
 
 extern int far PortIn();
 
+/* Wait for an empty transmitter holding register. Calls PortIn. */
 int far WaitTx(char far *port)
 {
-    int status;
-    char far *uart;
+    int status;  /* Result from PortIn */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     do {

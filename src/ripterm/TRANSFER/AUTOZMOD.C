@@ -2,17 +2,17 @@
 
 #include <stddef.h>
 
-extern char far *TransferBuf;
-extern void far *ComPort;
-extern char RecoveryOff, TransferPending;
-extern char UploadList[];
-extern void far *UploadTail;
-extern int XferMode, XferwinValue5;
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom;
-extern char TransferTxtZModem[], TransferTxtDownload[];
-extern char TransferTxtDownloadWindow[], TransferTxtTransferBuffers[];
-extern void far *XferWindow;
-extern int MaxY, MaxX;
+extern char far *TransferBuf;  /* Working buffer used by DrawButton */
+extern void far *ComPort;  /* Com port shared across routines */
+extern char RecoveryOff, TransferPending;  /* Used together in AutoZmodem */
+extern char UploadList[];  /* Upload list shared across routines */
+extern void far *UploadTail;  /* Upload tail shared across routines */
+extern int XferMode, XferwinValue5;  /* Used together in AutoZmodem */
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom;  /* Used together in AutoZmodem */
+extern char TransferTxtZModem[], TransferTxtDownload[];  /* Used together in AutoZmodem */
+extern char TransferTxtDownloadWindow[], TransferTxtTransferBuffers[];  /* Used together in AutoZmodem */
+extern void far *XferWindow;  /* Transfer window shared across routines */
+extern int MaxY, MaxX;  /* Used together in AsciiStatus */
 extern char far *far GetMemory();
 extern void far XferStatus();
 extern void far StartClock();
@@ -33,14 +33,18 @@ extern void far TransferError();
 extern int far ZmodemReceive();
 extern void far setviewport();
 
+/* Local call target for BCC. The object joiner resolves RunExtension in its own module. */
 void far RunExtension() {}
+/* Local call target for BCC. The object joiner resolves TransferWindow in its own module. */
 void far *far TransferWindow() {}
+/* Local call target for BCC. The object joiner resolves Rubout in its own module. */
 void far Rubout() {}
 
+/* Handle an automatic ZMODEM download request from the host. Called by Terminal. */
 void far AutoZmodem(void)
 {
-    char far *probe;
-    int status;
+    char far *probe;  /* Result from GetMemory */
+    int status;  /* Result from ZmodemReceive */
 
     *TransferBuf = 0;
     XferMode = 1;

@@ -1,13 +1,13 @@
 /* Load resource. */
 
-extern char ResourceStatUpPtr[];
-extern char LoadResourceValue[];
-extern char LoadResourceBuf[];
-extern char ResourceFmtResourceSNotFound[];
-extern char ResourceTxtInsufficientMemor[];
-extern char ResourceFmtErrorSeekingSReso[];
-extern char ResourceTxtInvalidFileFormat[];
-extern char ResourceFmtErrorReadingResou[];
+extern char ResourceStatUpPtr[];  /* Referenced by LoadResource */
+extern char LoadResourceValue[];  /* Referenced by LoadResource */
+extern char LoadResourceBuf[];  /* Working buffer used by LoadResource */
+extern char ResourceFmtResourceSNotFound[];  /* Format template for LoadResource */
+extern char ResourceTxtInsufficientMemor[];  /* Display text for LoadResource */
+extern char ResourceFmtErrorSeekingSReso[];  /* Format template for LoadResource */
+extern char ResourceTxtInvalidFileFormat[];  /* Display text for LoadResource */
+extern char ResourceFmtErrorReadingResou[];  /* Format template for LoadResource */
 extern int far farfree();
 extern long far lseek();
 extern int far stricmp();
@@ -16,6 +16,7 @@ extern int far read();
 extern int far ErrorBox();
 extern int far Quit();
 
+/* Load resource. Uses ErrorBox and GetMemory. */
 long far LoadResource(int value, long value2, char far *src)
 {
     int i;

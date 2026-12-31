@@ -2,19 +2,19 @@
 
 #include <string.h>
 
-extern char far *TransferBuf;
-extern void far *ComPort;
-extern char RecoveryOff, TransferPending;
-extern char ReceiveProtocols[];
-extern char far *SendProtocols[];
-extern char UploadList[];
-extern void far *UploadTail;
-extern int XferMode, XferwinValue5, TransferValue;
-extern char TransferTxtDownload[], TransferTxtDownloadWindow[];
-extern char TransferTxtTransferBuffers[], TransferTxtDownloadProtocols[];
-extern char TransferTxtEnterFilenameRece[], TransferTxtBlank[];
-extern char TransferTxtSpecifyOnlyOneFil[];
-extern void far *XferWindow;
+extern char far *TransferBuf;  /* Working buffer used by DrawButton */
+extern void far *ComPort;  /* Com port shared across routines */
+extern char RecoveryOff, TransferPending;  /* Used together in AutoZmodem */
+extern char ReceiveProtocols[];  /* Shared by Download and Upload */
+extern char far *SendProtocols[];  /* Shared by Download and Upload */
+extern char UploadList[];  /* Upload list shared across routines */
+extern void far *UploadTail;  /* Upload tail shared across routines */
+extern int XferMode, XferwinValue5, TransferValue;  /* Used together in Download */
+extern char TransferTxtDownload[], TransferTxtDownloadWindow[];  /* Used together in AutoZmodem */
+extern char TransferTxtTransferBuffers[], TransferTxtDownloadProtocols[];  /* Used together in Download */
+extern char TransferTxtEnterFilenameRece[], TransferTxtBlank[];  /* Used together in Download */
+extern char TransferTxtSpecifyOnlyOneFil[];  /* Display text for Download */
+extern void far *XferWindow;  /* Transfer window shared across routines */
 extern void far FullMouse();
 extern char far *far GetMemory();
 extern void far XferStatus();
@@ -45,15 +45,18 @@ extern void far TransferError();
 extern void far Capture();
 extern int far ZmodemReceive();
 
+/* Local call target for BCC. The object joiner resolves RunExtension in its own module. */
 void far RunExtension() {}
+/* Local call target for BCC. The object joiner resolves TransferWindow in its own module. */
 void far *far TransferWindow() {}
 
+/* Prompt for a download protocol and receive files from the host. Called by KeyDownload. */
 void far Download(void)
 {
-    char far *probe;
-    int framed;
-    char name[128];
-    int status, proto;
+    char far *probe;  /* Result from GetMemory */
+    int framed;  /* Framed */
+    char name[128];  /* Passed to TrimLeft */
+    int status, proto;  /* Result from XReceive, Result from Choose */
 
     framed = 1;
     XferMode = 0;

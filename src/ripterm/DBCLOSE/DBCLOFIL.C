@@ -1,14 +1,15 @@
 /* Database close file. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far close();
 extern int far farfree();
 extern int far ChainRemove();
 
+/* Close database file. Calls ChainRemove. */
 int far DbCloseFile(char far *db)
 {
-    int result;
+    int result;  /* Value returned to the caller */
 
     result = 1;
     if (db) {

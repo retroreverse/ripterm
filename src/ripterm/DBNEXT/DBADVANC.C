@@ -1,36 +1,37 @@
 /* Skip deleted records when reading the data file in order. */
 
 typedef struct {
-    void *next, *file;
-    int handle, count;
-    char **fields;
-    char info[8];
-    void *indexFile;
-    char spare[10];
-    void *indexes;
+    void *next, *file;  /* Link to the next entry, File reference */
+    int handle, count;  /* Resource handle, Element count */
+    char **fields;  /* Fields */
+    char info[8];  /* Info */
+    void *indexFile;  /* Index file */
+    char spare[10];  /* Spare */
+    void *indexes;  /* Indexes */
 } Database;
 
 typedef struct {
-    void *next;
-    int type;
-    char *name;
-    void *handle;
-    Database *db;
-    int count, *fields;
-    int state;
-    long pos;
+    void *next;  /* Link to the next entry */
+    int type;  /* Type code */
+    char *name;  /* Name string */
+    void *handle;  /* Resource handle */
+    Database *db;  /* Database */
+    int count, *fields;  /* Element count, Fields */
+    int state;  /* State */
+    long pos;  /* Current position */
 } Index;
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 
 #include <stdlib.h>
 
 extern int far DbFirst(Database *, Index *);
 extern int far DbReadSize(int, long, int *);
 
+/* Handle advance in the record database. Calls DbFirst and DbReadSize. */
 int far DbAdvance(Database *db, Index *index)
 {
-    int size;
+    int size;  /* Passed to abs */
 
     if (index->state == -2)
         return DbFirst(db, index);

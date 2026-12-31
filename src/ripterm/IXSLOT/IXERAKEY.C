@@ -3,12 +3,13 @@
 extern int far memmove();
 extern int far memset();
 
+/* Erase index key. Calls memmove and memset. */
 void far IxEraseKey(char far *index, int page, char far *key, char far *slot)
 {
     int value;
-    long offset;
-    char far *pagePtr;
-    long offset2;
+    long offset;  /* Displacement */
+    char far *pagePtr;  /* Passed to memmove */
+    long offset2;  /* Passed to memset */
 
     if ((*(long far *)index) == (-1L)) {
         (*(int far *)key) = (*(int far *)(index + (page << 3) + 16));

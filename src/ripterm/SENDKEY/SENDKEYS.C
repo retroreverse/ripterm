@@ -3,6 +3,7 @@
 extern unsigned far strlen();
 extern unsigned far SendChar(char);
 
+/* Send keys. Calls SendChar. */
 void far SendKeys(char far *text)
 {
     int i;

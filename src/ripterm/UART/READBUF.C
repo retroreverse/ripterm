@@ -1,20 +1,21 @@
 /* Take a character from the input ring. */
 
 typedef struct {
-    int control[5], base;
-    int head, tail, status[2], mask, flags, paused;
-    int state[3];
-    char input[4096];
+    int control[5], base;  /* Control, Base address */
+    int head, tail, status[2], mask, flags, paused;  /* Queue cursors and flow control state */
+    int state[3];  /* State */
+    char input[4096];  /* Input buffer */
 } Uart;
 
 extern int far PortIn();
 extern void far PortOut();
 
+/* Take a byte from the circular receive queue, returning -8 when empty. */
 int far ReadBuffer(Uart far * far *port)
 {
-    int count;
-    Uart far *uart = *port;
-    int ch;
+    int count;  /* Result from PortIn */
+    Uart far *uart = *port;  /* Serial controller state */
+    int ch;  /* Value returned to the caller */
 
     count = uart->head - uart->tail;
     if (count < 0)

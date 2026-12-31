@@ -1,8 +1,9 @@
 /* Paint rows. */
 
-extern char TermTxt250[];
+extern char TermTxt250[];  /* Display text for EditEntries */
 extern int far ShowButton();
 
+/* Paint rows. Calls ShowButton. */
 void far PaintRows(long entry)
 {
     int i;

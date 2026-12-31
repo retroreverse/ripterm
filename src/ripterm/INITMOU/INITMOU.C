@@ -1,11 +1,12 @@
 /* Mouse detection. */
 
-extern int MouseInstalled;
+extern int MouseInstalled;  /* Mouse installed shared across routines */
 extern int far int86();
 
+/* Initialize mouse. Calls int86. */
 int far InitMouse(void)
 {
-    char regs[16];
+    char regs[16];  /* Regs */
 
     if (MouseInstalled) {
         (*(int *)regs) = 0;

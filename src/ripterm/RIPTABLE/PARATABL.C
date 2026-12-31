@@ -1,17 +1,18 @@
 /* Param table. */
 
-extern char ParamTableData[];
-extern char ParamTableData2[];
-extern char ParamTableData3[];
-extern char ParamTableData4[];
-extern char ParamTableData5[];
-extern char ParamTableData6[];
-extern char ParamTableData7[];
-extern char ParamTableData8[];
-extern char ParamTableData9[];
-extern char ParamTableData10[];
-extern char ParamTableData11[];
+extern char ParamTableData[];  /* Referenced by ParamTable */
+extern char ParamTableData2[];  /* Referenced by ParamTable */
+extern char ParamTableData3[];  /* Referenced by ParamTable */
+extern char ParamTableData4[];  /* Referenced by ParamTable */
+extern char ParamTableData5[];  /* Referenced by ParamTable */
+extern char ParamTableData6[];  /* Referenced by ParamTable */
+extern char ParamTableData7[];  /* Referenced by ParamTable */
+extern char ParamTableData8[];  /* Referenced by ParamTable */
+extern char ParamTableData9[];  /* Referenced by ParamTable */
+extern char ParamTableData10[];  /* Referenced by ParamTable */
+extern char ParamTableData11[];  /* Referenced by ParamTable */
 
+/* Determine the parameter table. Called by ParamSize. */
 long far ParamTable(int value, int count)
 {
     switch (value) {

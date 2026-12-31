@@ -1,16 +1,17 @@
 /* ZMODEM close link. */
 
-extern char ZHeader[];
-extern char ZTxtErrorSendingZfinFr[];
-extern char ZFmtCloselinkGotDInste[];
+extern char ZHeader[];  /* Z header shared across routines */
+extern char ZTxtErrorSendingZfinFr[];  /* Display text for ZCloseLink */
+extern char ZFmtCloselinkGotDInste[];  /* Format template for ZCloseLink */
 extern int far XferLog();
 extern int far PutTimed();
 extern int far ZReadHeader();
 extern int far ZPutHex(char far *, char, char far *);
 
+/* Handle the ZMODEM close link step. Uses ZPutHex and PutTimed. */
 int far ZCloseLink(char far *transfer)
 {
-    int value;
+    int value;  /* Result from ZReadHeader */
 
     for (;;) {
         ZPutHex(transfer, (char)8, ZHeader);

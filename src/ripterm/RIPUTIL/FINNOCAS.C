@@ -2,9 +2,10 @@
 
 extern int far toupper(int);
 
+/* Find a string without regard to case. Calls toupper. */
 char *far FindNoCase(char *text, char *key)
 {
-    int different;
+    int different;  /* Different */
     char *p, *q;
 
     if (text && key) {

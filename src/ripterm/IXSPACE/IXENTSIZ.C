@@ -1,27 +1,28 @@
 /* Count space used by keys and their directory entries. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, next, prev;
-    int count, used;
+    long child, next, prev;  /* Child page reference, Link to the next entry, Link to the preceding entry */
+    int count, used;  /* Element count, Used */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slot;
 } Page;
 
+/* Count space used by keys and their directory entries. */
 int far IxEntrySize(Page *page, int first, int last)
 {
-    int entries, count, text;
+    int entries, count, text;  /* Entries, Element count, Text buffer */
 
     if (first < 0)
         first = 0;

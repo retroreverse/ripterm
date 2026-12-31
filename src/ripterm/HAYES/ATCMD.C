@@ -3,19 +3,20 @@
 #include <string.h>
 #include <dos.h>
 
-extern unsigned ReplyTime;
-extern int AtCommandValue;
+extern unsigned ReplyTime;  /* Shared by SetModemTime and SetReplyTime */
+extern int AtCommandValue;  /* At command value */
 #define ReplyDelay ((long)MK_FP(AtCommandValue, ReplyTime))
-extern char far *ReplyLimit;
+extern char far *ReplyLimit;  /* Shared by AtCommand and SetReplyTime */
 extern void far WaitMillis();
 extern int far WriteCommand();
 extern long far ReadReply();
 
+/* Send a modem command and wait for the selected reply. Uses WriteCommand and ReadReply. */
 int far AtCommand(void far *port, char far *command)
 {
-    int result;
-    long timeout;
-    char reply[40];
+    int result;  /* Result from WriteCommand */
+    long timeout;  /* Result from ReadReply */
+    char reply[40];  /* Reply */
 
     result = WriteCommand(port, command, 13);
     if (result < 0) {

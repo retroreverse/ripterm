@@ -8,6 +8,7 @@ _DATA ends
 EGASCAN_TEXT segment byte public 'CODE'
     assume   cs:EGASCAN_TEXT, ds:DGROUP
     public   _MapPalette
+; Translate the color palette for display.
 _MapPalette label far
     push     bp
     mov      bp, sp

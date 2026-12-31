@@ -2,8 +2,10 @@
 
 extern int far putimage();
 
+/* Local call target for BCC. The object joiner resolves ReadPanes in its own module. */
 int far ReadPanes() { }
 
+/* Restore panes. Calls ReadPanes. */
 void far RestorePanes(char far *window)
 {
     int i;

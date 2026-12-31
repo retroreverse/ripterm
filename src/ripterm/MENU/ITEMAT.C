@@ -1,13 +1,14 @@
 /* Item at. */
 
-extern char MenuCount[];
-extern char MenuItems[];
-extern char DropLeft[];
-extern char DropTop[];
-extern char DropRight[];
-extern char DropBottom[];
-extern int MenuHeight;
+extern char MenuCount[];  /* Menu count shared across routines */
+extern char MenuItems[];  /* Menu items shared across routines */
+extern char DropLeft[];  /* Drop left shared across routines */
+extern char DropTop[];  /* Drop top shared across routines */
+extern char DropRight[];  /* Drop right shared across routines */
+extern char DropBottom[];  /* Drop bottom shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
 
+/* Determine the item at. Called by MouseMenu. */
 int far ItemAt(int menu, int x, int y)
 {
     if ((*(int *)&DropLeft[menu * 34]) > x || (*(int *)&DropRight[menu * 34])

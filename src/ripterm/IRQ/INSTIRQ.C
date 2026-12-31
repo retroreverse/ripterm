@@ -6,26 +6,26 @@
 #pragma option -a-
 
 typedef struct {
-    void (far *oldVec)(void);
-    long unused1;
-    void (far *handler)(void);
-    long unused2;
-    void far *arg;
-    long unused3;
-    void (far *cleanup)(void);
-    int vector;
-    int savedMask;
-    int pic1;
-    int pic2;
-    int mask;
-    int active;
-    int count;
+    void (far *oldVec)(void);  /* Old vec callback */
+    long unused1;  /* Unused 1 */
+    void (far *handler)(void);  /* Handler callback */
+    long unused2;  /* Unused 2 */
+    void far *arg;  /* Argument */
+    long unused3;  /* Unused 3 */
+    void (far *cleanup)(void);  /* Cleanup callback */
+    int vector;  /* Vector */
+    int savedMask;  /* Saved mask */
+    int pic1;  /* Pic 1 */
+    int pic2;  /* Pic 2 */
+    int mask;  /* Bit selection mask */
+    int active;  /* Active */
+    int count;  /* Element count */
 } IrqSlot;
 
 #pragma option -a.
 
-extern IrqSlot far IrqTable[];
-extern int InstallIrqValue;
+extern IrqSlot far IrqTable[];  /* IRQ table shared across routines */
+extern int InstallIrqValue;  /* Referenced by InstallIrq */
 extern void (far *IrqVector0[])(void);
 
 int far atexit(void (far *func)(void));
@@ -34,14 +34,15 @@ void far ResetKeys(int mode);
 int far PortIn(int port);
 void far PortOut(int port, int val);
 
+/* Install IRQ. Uses ResetKeys and PortOut. */
 int far InstallIrq(int vector, void (far *handler)(void), long unused,
                    void far *arg, void (far *cleanup)(void),
                    int pic1, int pic2, int mask)
 {
-    union REGS regs;
-    struct SREGS sregs;
+    union REGS regs;  /* Regs */
+    struct SREGS sregs;  /* Passed to memset */
     int idx;
-    int cur;
+    int cur;  /* Result from PortIn */
 
     (void)unused;
     if (InstallIrqValue) {

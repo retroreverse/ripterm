@@ -3,10 +3,11 @@
 #include <string.h>
 
 typedef struct {
-    unsigned long key;
-    char far *text;
+    unsigned long key;  /* Key code */
+    char far *text;  /* Text buffer */
 } Macro;
 
+/* Order macros by key and then by text. Calls strcmp. */
 int far SameMacro(Macro far *left, Macro far *right)
 {
     if (!left && !right)

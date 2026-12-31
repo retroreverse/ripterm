@@ -2,9 +2,10 @@
 
 extern int far intdos();
 
+/* Read the current date from DOS. */
 int far Today(void)
 {
-    char regs[16];
+    char regs[16];  /* Passed to intdos */
 
     (*(char *)(regs + 1)) = 42;
     intdos(regs, regs);

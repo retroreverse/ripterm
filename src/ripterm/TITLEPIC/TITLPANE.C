@@ -1,12 +1,12 @@
 /* Title panel. */
 
-extern long Version;
-extern char TitlepicFmtRiptermV77S[];
-extern char TitlepicTxtWrittenByJeffReed[];
-extern char TitlepicTxtCopyrightC199293T[];
-extern char TitlepicTxtAllRightsReserved[];
-extern int MaxY;
-extern int MaxX;
+extern long Version;  /* Version shared across routines */
+extern char TitlepicFmtRiptermV77S[];  /* Format template for TitlePanel */
+extern char TitlepicTxtWrittenByJeffReed[];  /* Display text for TitlePanel */
+extern char TitlepicTxtCopyrightC199293T[];  /* Display text for TitlePanel */
+extern char TitlepicTxtAllRightsReserved[];  /* Display text for TitlePanel */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far outtextxy();
 extern int far setcolor();
@@ -22,12 +22,13 @@ extern int far DrawFrame();
 extern int far RaisedCorners();
 extern int far HideMouse();
 
+/* Handle title panel. Uses HideMouse and ColorText. */
 void far TitlePanel(void)
 {
-    int value, pos;
+    int value, pos;  /* Passed to bar, Current position */
     int temp;
     int temp2;
-    char buf[256];
+    char buf[256];  /* Passed to sprintf */
 
     HideMouse();
     setcolor(0);

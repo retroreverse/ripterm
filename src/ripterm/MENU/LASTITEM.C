@@ -1,8 +1,9 @@
 /* Last item. */
 
-extern char MenuCount[];
-extern char MenuItems[];
+extern char MenuCount[];  /* Menu count shared across routines */
+extern char MenuItems[];  /* Menu items shared across routines */
 
+/* Determine the last item. Called by KeyMenuBar and PrevItem. */
 int far LastItem(int menu)
 {
     int i;

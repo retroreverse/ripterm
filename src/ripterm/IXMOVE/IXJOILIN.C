@@ -3,11 +3,12 @@
 extern int far memmove();
 extern int far IxJoinParent();
 
+/* Join index links. Calls IxJoinParent. */
 int far IxJoinLinks(long index, char far *page, char far *key, int slot)
 {
-    int value, pos;
-    long offset;
-    long offset2;
+    int value, pos;  /* Current position */
+    long offset;  /* Displacement */
+    long offset2;  /* Passed to memmove */
 
     if ((*(long far *)key) != (-1L)) {
         if ((IxJoinParent(index, page, key)) == (-1)) {

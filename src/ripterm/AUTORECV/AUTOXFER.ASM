@@ -64,6 +64,7 @@ AUTORECV_TEXT segment byte public 'CODE'
     assume   cs:AUTORECV_TEXT, ds:DGROUP
     extrn    _ReceivedFile:near
     public   _AutoTransfer
+; Handle a file transfer initiated by the remote system.
 _AutoTransfer label near
     push     bp
     mov      bp, sp
@@ -1360,7 +1361,7 @@ jumpTable label word                      ; dispatch table
     dw       again30
     dw       again31
     dw       again32
-jumpTable2 label word
+jumpTable2 label word  ; Branch targets for dispatch table 2
     dw       again17
     dw       again18
     dw       again19
@@ -1369,7 +1370,7 @@ jumpTable2 label word
     dw       again22
     dw       again23
     dw       again24
-jumpTable3 label word
+jumpTable3 label word  ; Branch targets for dispatch table 3
     dw       again9
     dw       again10
     dw       again11
@@ -1378,7 +1379,7 @@ jumpTable3 label word
     dw       again14
     dw       again15
     dw       again16
-jumpTable4 label word
+jumpTable4 label word  ; Branch targets for dispatch table 4
     dw       again
     dw       again2
     dw       again3

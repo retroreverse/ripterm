@@ -1,7 +1,7 @@
 /* Enter a character, shifting the rest of the line in insert mode. */
 
-extern int EditWidth, EditImage;
-extern char EditlineFmtS2[], EditlineFmtC[];
+extern int EditWidth, EditImage;  /* Used together in EditCaret */
+extern char EditlineFmtS2[], EditlineFmtC[];  /* Used together in EditChar */
 extern int far strlen();
 extern void far movmem();
 extern void far KeyClick();
@@ -9,11 +9,12 @@ extern void far EditCaret();
 extern void far EditPrintf();
 extern void far ShowEdit();
 
+/* Enter a character, shifting the rest of the line in insert mode. Called by EditLine. */
 int far EditChar(int mode, char ch, char far *line, int far *length,
                  int far *pos, int limit, int advance, int x, int y, int ink,
                  int paper, int text, int background)
 {
-    int atEnd;
+    int atEnd;  /* At end */
 
     if (*pos == *length)
         atEnd = 1;

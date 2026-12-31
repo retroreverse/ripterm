@@ -1,15 +1,16 @@
 /* Draw a frame or divider on a help page. */
 
-extern double HelpFrameValue;
+extern double HelpFrameValue;  /* Referenced by HelpFrame */
 extern void setcolor(int), setlinestyle(int, unsigned, int);
 extern void rectangle(int, int, int, int), line(int, int, int, int);
 extern void RaiseEdge(int, int, int, int, int, int);
 extern void DrawFrame(int, int, int, int, int, int);
 extern void RaisedCorners(int, int, int, int);
 
+/* Draw a frame or divider on a help page. Uses RaiseEdge and RaisedCorners. */
 void HelpFrame(int style, int width, int x, int y, int right, int bottom)
 {
-    int inset;
+    int inset;  /* Inset */
 
     setcolor(0);
     inset = width * HelpFrameValue;

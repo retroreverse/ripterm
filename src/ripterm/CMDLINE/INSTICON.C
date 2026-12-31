@@ -1,22 +1,22 @@
 /* Install icons. */
 
-extern char far *MessageBuf;
-extern char CmdlineTxtYourRiptermSoftwar[];
-extern char CmdlineTxtUseThisSoftwarePro[];
-extern char CmdlineTxtEntryDefinedUnderY[];
-extern char InstallIconsData[];
-extern char CmdlineTxtYouCannotExecuteRi[];
-extern char CmdlineTxtDoYouWishCreatePro[];
-extern char CmdlineTxtY[];
-extern char CmdlineTxtSlash[];
-extern char CmdlineTxtN[];
-extern char CmdlineTxtOr[];
-extern char CmdlineTxtX[];
-extern char CmdlineTxtExit[];
-extern char CmdlineTxtIcons2[];
-extern char CmdlineTxtYourRiptermConfigu[];
-extern char CmdlineTxtHitAnyKeyLoad[];
-extern char CmdlineTxtRipterm[];
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char CmdlineTxtYourRiptermSoftwar[];  /* Display text for InstallFonts */
+extern char CmdlineTxtUseThisSoftwarePro[];  /* Display text for InstallFonts */
+extern char CmdlineTxtEntryDefinedUnderY[];  /* Display text for InstallFonts */
+extern char InstallIconsData[];  /* Referenced by InstallIcons */
+extern char CmdlineTxtYouCannotExecuteRi[];  /* Display text for InstallFonts */
+extern char CmdlineTxtDoYouWishCreatePro[];  /* Display text for InstallFonts */
+extern char CmdlineTxtY[];  /* Display text for InstallFonts */
+extern char CmdlineTxtSlash[];  /* Display text for InstallFonts */
+extern char CmdlineTxtN[];  /* Display text for InstallFonts */
+extern char CmdlineTxtOr[];  /* Display text for InstallFonts */
+extern char CmdlineTxtX[];  /* Display text for InstallFonts */
+extern char CmdlineTxtExit[];  /* Display text for InstallFonts */
+extern char CmdlineTxtIcons2[];  /* Display text for InstallIcons */
+extern char CmdlineTxtYourRiptermConfigu[];  /* Display text for InstallFonts */
+extern char CmdlineTxtHitAnyKeyLoad[];  /* Display text for InstallFonts */
+extern char CmdlineTxtRipterm[];  /* Display text for InstallFonts */
 extern int far _setcursortype();
 extern int far bioskey();
 extern int far clrscr();
@@ -31,6 +31,7 @@ extern int far StripEol();
 extern int far TrimRight();
 extern int far TrimLeft();
 
+/* Install icons. Uses StripEol and WarningBell. */
 int far InstallIcons(void)
 {
     for (;;) {

@@ -1,11 +1,12 @@
 /* Mouse driver position. */
 
-extern int MouseInstalled;
+extern int MouseInstalled;  /* Mouse installed shared across routines */
 extern int far int86();
 
+/* Set mouse position. Calls int86. */
 void far SetMousePos(int x, int y)
 {
-    char regs[16];
+    char regs[16];  /* Regs */
 
     if (MouseInstalled) {
         (*(int *)regs) = 4;

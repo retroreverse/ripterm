@@ -1,12 +1,13 @@
 /* Toggle doorway. */
 
-extern char Doorway;
-extern char far *Setup;
-extern char ToggleDoorwayFlag[];
-extern char SwitchesFmtDoorwayModeNowSac[];
-extern char SwitchesTxtText[];
+extern char Doorway;  /* Doorway shared across routines */
+extern char far *Setup;  /* Setup shared across routines */
+extern char ToggleDoorwayFlag[];  /* Referenced by ToggleDoorway */
+extern char SwitchesFmtDoorwayModeNowSac[];  /* Format template for ToggleDoorway */
+extern char SwitchesTxtText[];  /* Display text for ToggleDoorway */
 extern int far Message();
 
+/* Toggle doorway. Calls Message. */
 void far ToggleDoorway(void)
 {
     (*(int far *)(Setup + 32)) = (char)(Doorway = (char)(!Doorway));

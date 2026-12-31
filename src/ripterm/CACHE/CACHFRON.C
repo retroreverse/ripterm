@@ -1,5 +1,6 @@
 /* Cache front. */
 
+/* Handle cache front. Called by CacheTouch. */
 void far CacheFront(char far *cache, char far *page)
 {
     if ((*(long far *)(cache + 8))) {

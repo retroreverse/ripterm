@@ -3,24 +3,24 @@
 #pragma option -a-
 
 typedef struct {
-    void *files;
-    char *name;
-    long packets, position;
-    long length;
-    long stamp;
-    void *notify, *context;
-    unsigned char *data;
-    void *file;
-    void *port;
-    int escape, count, error, used;
-    char status[4];
-    int resume, timeout, total, failures;
-    unsigned char flags, sending, stripPath;
-    int cans, garbage;
-    int capabilities, block, limit, type;
-    unsigned char header[4];
-    int format, recover, throttle;
-    char reserved[1];
+    void *files;  /* Files */
+    char *name;  /* Name string */
+    long packets, position;  /* Packets, Position */
+    long length;  /* Data length */
+    long stamp;  /* Stamp */
+    void *notify, *context;  /* Notify, Context */
+    unsigned char *data;  /* Payload */
+    void *file;  /* File reference */
+    void *port;  /* Port reference */
+    int escape, count, error, used;  /* Escape, Element count, Error code, Used */
+    char status[4];  /* Operation status */
+    int resume, timeout, total, failures;  /* Resume, Timeout limit, Running total, Failures */
+    unsigned char flags, sending, stripPath;  /* Option bits, Sending, Strip path */
+    int cans, garbage;  /* Cans, Garbage */
+    int capabilities, block, limit, type;  /* Capabilities, Block, Upper bound, Type code */
+    unsigned char header[4];  /* Header */
+    int format, recover, throttle;  /* Format string, Recover, Throttle */
+    char reserved[1];  /* Reserved */
 } Transfer;
 
 
@@ -31,15 +31,16 @@ extern unsigned long Crc32Block(int, unsigned long, void *);
 extern int PutTimed(Transfer *, int);
 extern int ZPutChar(Transfer *, char);
 extern void XferLog(Transfer *, char *, ...);
-extern char ZTxtErrorSendingEncode[], ZTxtErrorSendingZdle[];
-extern char ZTxtErrorSendingTermin[], ZTxtErrorSendingCrc32[];
-extern char ZTxtErrorSendingCrc16[];
+extern char ZTxtErrorSendingEncode[], ZTxtErrorSendingZdle[];  /* Used together in ZPutData */
+extern char ZTxtErrorSendingTermin[], ZTxtErrorSendingCrc32[];  /* Used together in ZPutData */
+extern char ZTxtErrorSendingCrc16[];  /* Display text for ZPutData */
 
+/* Send a data subpacket and its CRC. Uses Crc32Block and PutTimed. */
 int ZPutData(Transfer *xfer, int count, char end)
 {
-    unsigned crc;
-    unsigned long crc32;
-    int status, i;
+    unsigned crc;  /* Result from Crc16Block */
+    unsigned long crc32;  /* Result from Crc32Block */
+    int status, i;  /* Result from ZPutChar */
 
     if (xfer->capabilities & 32) {
         crc32 = Crc32Block(count, -1L, xfer->data);

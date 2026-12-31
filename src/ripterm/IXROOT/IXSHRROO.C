@@ -1,49 +1,50 @@
 /* Replace the root with its remaining child. */
 
 typedef struct {
-    int pageSize;
-    long root, last, links[2], freePage;
-    int levels;
-    char info[8];
-    long cache;
+    int pageSize;  /* Page size */
+    long root, last, links[2], freePage;  /* Root, Last, Links, Free page */
+    int levels;  /* Levels */
+    char info[8];  /* Info */
+    long cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    long id;
-    IndexFile far *file;
+    long id;  /* Identifier */
+    IndexFile far *file;  /* File reference */
 } Index;
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, previous, next;
-    int count, start;
+    long child, previous, next;  /* Child page reference, Previous, Link to the next entry */
+    int count, start;  /* Element count, Starting position */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slots;
 } Page;
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxReleasePage();
 extern Page far * far CacheRead();
 extern int far CacheWrite();
 
+/* Replace the root with its remaining child. Uses CacheRead and CacheWrite. */
 int far IxShrinkRoot(Index far *index)
 {
-    int result;
-    Page far *page;
-    IndexFile far *file = index->file;
-    long root = file->root;
+    int result;  /* Result from IxReleasePage */
+    Page far *page;  /* Result from CacheRead */
+    IndexFile far *file = index->file;  /* File reference */
+    long root = file->root;  /* Root */
 
     if (!(page = CacheRead(file->cache, root))) {
         IxError = 6;

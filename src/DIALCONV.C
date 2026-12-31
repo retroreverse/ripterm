@@ -15,67 +15,68 @@
 #define MAXENTRY 100
 
 typedef struct {                /* RIPterm directory record, 100 bytes */
-    char name[25];
-    char phone[25];
-    int  port;
-    long baud;
-    char databits;
-    char stopbits;
+    char name[25];  /* Name string */
+    char phone[25];  /* Phone */
+    int  port;  /* Port reference */
+    long baud;  /* Baud */
+    char databits;  /* Databits */
+    char stopbits;  /* Stopbits */
     char parity;                /* 0 none, 1 odd, 2 even */
-    char unused1[13];
-    long calls;
+    char unused1[13];  /* Unused 1 */
+    long calls;  /* Calls */
     int  lastcall;              /* DOS date */
-    int  unused2;
-    char inuse;
-    char unused3[19];
+    int  unused2;  /* Unused 2 */
+    char inuse;  /* Inuse */
+    char unused3[19];  /* Unused 3 */
 } RIPREC;
 
 typedef struct {                /* TeleMate directory record, 131 bytes of text */
-    char name[64];
-    char phone[21];
+    char name[64];  /* Name string */
+    char phone[21];  /* Phone */
     char params[9];             /* baud rate (6), parity, data bits, stop bits */
-    char port;
-    char unused1;
-    char calls[7];
-    char lastcall[10];
-    char type;
-    char unused2[17];
+    char port;  /* Port reference */
+    char unused1;  /* Unused 1 */
+    char calls[7];  /* Calls */
+    char lastcall[10];  /* Lastcall */
+    char type;  /* Type code */
+    char unused2[17];  /* Unused 2 */
 } TMREC;
 
 typedef struct {                /* Telix directory record, 86 bytes */
-    char name[25];
-    char phone[17];
-    char baud;
-    char parity;
-    char databits;
-    char stopbits;
-    char unused1[12];
-    char lastcall[6];
-    unsigned calls;
-    char unused2[20];
+    char name[25];  /* Name string */
+    char phone[17];  /* Phone */
+    char baud;  /* Baud */
+    char parity;  /* Parity */
+    char databits;  /* Databits */
+    char stopbits;  /* Stopbits */
+    char unused1[12];  /* Unused 1 */
+    char lastcall[6];  /* Lastcall */
+    unsigned calls;  /* Calls */
+    char unused2[20];  /* Unused 2 */
 } TELIXREC;
 
 typedef struct {                /* Telix directory header, 64 bytes */
-    long id;
-    int  version;
-    int  entries;
-    char unused[56];
+    long id;  /* Identifier */
+    int  version;  /* Version */
+    int  entries;  /* Entries */
+    char unused[56];  /* Unused */
 } TELIXHDR;
 
-int   ViewOnly  = 0;
-FILE *InFile    = NULL;
-FILE *OutFile   = NULL;
-char *InName    = NULL;
-char *OutName   = NULL;
-int   Processed = 0;
-int   Written   = 0;
+int   ViewOnly  = 0;  /* Used by TelixEntry and TmEntry */
+FILE *InFile    = NULL;  /* Used by CloseFiles and OpenFiles */
+FILE *OutFile   = NULL;  /* Used by CloseFiles and OpenFiles */
+char *InName    = NULL;  /* Used by OpenFiles and FileType */
+char *OutName   = NULL;  /* Shared by OpenFiles and main */
+int   Processed = 0;  /* Used by TelixEntry and ConvertTelix */
+int   Written   = 0;  /* Shared by WriteRecord and FillDirectory */
 
-long     FileSize;
-TELIXHDR TelixHdr;
-TELIXREC Telix;
-TMREC    Tm;
-RIPREC   Rip;
+long     FileSize;  /* Used by FileType and ConvertTelemate */
+TELIXHDR TelixHdr;  /* Shared by FileType and ConvertTelix */
+TELIXREC Telix;  /* Shared by TelixEntry and ConvertTelix */
+TMREC    Tm;  /* Shared by TmEntry and ConvertTelemate */
+RIPREC   Rip;  /* Used by ClearRecord and WriteRecord */
 
+/* Display the program banner. */
 void Banner(void)
 {
     textattr(0x1f);
@@ -93,6 +94,7 @@ void Banner(void)
     cprintf("\n\r");
 }
 
+/* Print the command-line syntax. */
 void Usage(int code)
 {
     textattr(15);
@@ -115,10 +117,11 @@ void Usage(int code)
     exit(code);
 }
 
+/* Report the error to the user. */
 void Error(char *fmt, ...)
 {
     va_list ap;
-    char buf[256];
+    char buf[256];  /* Passed to vsprintf */
 
     va_start(ap, fmt);
     vsprintf(buf, fmt, ap);
@@ -132,10 +135,11 @@ void Error(char *fmt, ...)
     textattr(7);
 }
 
+/* Report an operating system error. */
 void SysError(char *fmt, ...)
 {
     va_list ap;
-    char buf[256];
+    char buf[256];  /* Passed to vsprintf */
 
     va_start(ap, fmt);
     vsprintf(buf, fmt, ap);
@@ -155,6 +159,7 @@ void SysError(char *fmt, ...)
     textattr(7);
 }
 
+/* Close files. Calls fclose. */
 void CloseFiles(void)
 {
     if (InFile)
@@ -165,12 +170,14 @@ void CloseFiles(void)
     OutFile = NULL;
 }
 
+/* Close down the program and return to DOS. */
 void Quit(int code)
 {
     CloseFiles();
     exit(code);
 }
 
+/* Open files. Calls SysError and Quit. */
 void OpenFiles(void)
 {
     if ((InFile = fopen(InName, "rb")) == NULL) {
@@ -187,6 +194,7 @@ void OpenFiles(void)
     }
 }
 
+/* Distinguish Telix and TeleMate dialing directory formats. */
 int FileType(void)              /* 1 = Telix, 2 = TeleMate, 0 = neither */
 {
     FileSize = filelength(fileno(InFile));
@@ -211,6 +219,7 @@ int FileType(void)              /* 1 = Telix, 2 = TeleMate, 0 = neither */
     return 0;
 }
 
+/* Handle announce. Calls textattr and cprintf. */
 void Announce(char *type)
 {
     textattr(9);
@@ -224,6 +233,7 @@ void Announce(char *type)
     textattr(7);
 }
 
+/* Trim. Calls strlen. */
 char *Trim(char *s)
 {
     int i;
@@ -238,6 +248,7 @@ char *Trim(char *s)
     return s;
 }
 
+/* Read the current date from DOS. */
 int Today(void)
 {
     union REGS r;
@@ -247,9 +258,10 @@ int Today(void)
     return (r.h.dh << 5) + r.h.dl + ((r.x.cx - 1980) << 9);
 }
 
+/* Parse date. Calls Today. */
 int ParseDate(char *s)
 {
-    int month, day, year;
+    int month, day, year;  /* Month, Day, Year */
 
     if (sscanf(s, "%d/%d/%d", &month, &day, &year) == 3 ||
         (year = (((Today() >> 9) & 0x7f) + 1980) % 100,
@@ -259,6 +271,7 @@ int ParseDate(char *s)
         return -1;
 }
 
+/* Determine the DOS date. Calls ParseDate. */
 int DosDate(char *s)
 {
     if (strlen(s) != 8)
@@ -268,6 +281,7 @@ int DosDate(char *s)
     return ParseDate(s);
 }
 
+/* Clear record. Calls setmem. */
 void ClearRecord(void)
 {
     setmem(&Rip, sizeof(Rip), 0);
@@ -279,6 +293,7 @@ void ClearRecord(void)
     Rip.inuse = 1;
 }
 
+/* Write record. Calls SysError and Quit. */
 void WriteRecord(void)
 {
     Written++;
@@ -290,6 +305,7 @@ void WriteRecord(void)
     }
 }
 
+/* Fill directory. Calls ClearRecord and WriteRecord. */
 void FillDirectory(void)
 {
     int i, n;
@@ -302,6 +318,7 @@ void FillDirectory(void)
     }
 }
 
+/* Determine the Telix baud. Called by TelixEntry. */
 long TelixBaud(int code)
 {
     switch (code) {
@@ -318,6 +335,7 @@ long TelixBaud(int code)
     }
 }
 
+/* Determine the Telix parity name. Called by TelixEntry. */
 char *TelixParityName(char parity)
 {
     switch (parity) {
@@ -328,6 +346,7 @@ char *TelixParityName(char parity)
     }
 }
 
+/* Determine the Telix parity. Called by TelixEntry. */
 int TelixParity(char parity)
 {
     switch (parity) {
@@ -338,22 +357,25 @@ int TelixParity(char parity)
     }
 }
 
+/* Determine the Telix date. Calls sprintf. */
 char *TelixDate(char *s)
 {
-    static char buf[9];
+    static char buf[9];  /* Passed to sprintf */
 
     sprintf(buf, "%-.2s/%-.2s/%-.2s", s, s + 2, s + 4);
     return buf;
 }
 
+/* Return 1. */
 int TelixPort(void)
 {
     return 1;
 }
 
+/* Test for an unused Telix dialing directory entry. */
 int TelixEmpty(char *name)
 {
-    char buf[26];
+    char buf[26];  /* Passed to setmem */
 
     setmem(buf, sizeof(buf), 0);
     strncpy(buf, name, 25);
@@ -361,6 +383,7 @@ int TelixEmpty(char *name)
     return strlen(buf) == 0;
 }
 
+/* Convert one Telix dialing directory entry. */
 void TelixEntry(int i)
 {
     if (!TelixEmpty(Telix.name)) {
@@ -395,6 +418,7 @@ void TelixEntry(int i)
     }
 }
 
+/* Convert Telix. Uses Announce and FillDirectory. */
 void ConvertTelix(void)
 {
     int i, n;
@@ -422,6 +446,7 @@ void ConvertTelix(void)
     cprintf("%3d record(s) actually processed\n\r", Processed);
 }
 
+/* Determine the TeleMate parity name. Called by TmEntry. */
 char *TmParityName(char *params)
 {
     switch (params[6]) {
@@ -432,6 +457,7 @@ char *TmParityName(char *params)
     }
 }
 
+/* Determine the TeleMate parity. Called by TmEntry. */
 int TmParity(char *params)
 {
     switch (params[6]) {
@@ -442,11 +468,12 @@ int TmParity(char *params)
     }
 }
 
+/* Determine the TeleMate baud. Uses setmem and atol. */
 long TmBaud(char *params)
 {
-    char buf[7];
+    char buf[7];  /* Passed to setmem */
     char *p;
-    long baud;
+    long baud;  /* Result from atol */
 
     setmem(buf, sizeof(buf), 0);
     strncpy(buf, params, 6);
@@ -460,11 +487,13 @@ long TmBaud(char *params)
     return baud;
 }
 
+/* Determine the TeleMate calls. Calls atol. */
 long TmCalls(char *s)
 {
     return atol(s);
 }
 
+/* Stop TeleMate bits. Called by TmEntry. */
 int TmStopBits(char *params)
 {
     switch (params[8]) {
@@ -473,6 +502,7 @@ int TmStopBits(char *params)
     }
 }
 
+/* Determine the TeleMate data bits. Called by TmEntry. */
 int TmDataBits(char *params)
 {
     switch (params[7]) {
@@ -481,9 +511,10 @@ int TmDataBits(char *params)
     }
 }
 
+/* Determine the TeleMate date. Calls setmem and strncpy. */
 char *TmDate(char *s)
 {
-    static char buf[9];
+    static char buf[9];  /* Passed to setmem */
 
     setmem(buf, sizeof(buf), 0);
     strncpy(buf, s, 8);
@@ -498,6 +529,7 @@ char *TmDate(char *s)
     return buf;
 }
 
+/* Determine the TeleMate port. Called by TmEntry. */
 int TmPort(char c)
 {
     switch (c) {
@@ -514,9 +546,10 @@ int TmPort(char c)
     }
 }
 
+/* Test for an unused TeleMate dialing directory entry. */
 int TmEmpty(char *name)
 {
-    char buf[26];
+    char buf[26];  /* Passed to setmem */
 
     setmem(buf, sizeof(buf), 0);
     strncpy(buf, name, 25);
@@ -524,6 +557,7 @@ int TmEmpty(char *name)
     return strcmp(buf, "-") == 0;
 }
 
+/* Convert one TeleMate dialing directory entry. */
 void TmEntry(int i)
 {
     if (!TmEmpty(Tm.name)) {
@@ -558,6 +592,7 @@ void TmEntry(int i)
     }
 }
 
+/* Convert telemate. Uses Announce and FillDirectory. */
 void ConvertTelemate(void)
 {
     int i, n;
@@ -585,6 +620,7 @@ void ConvertTelemate(void)
     cprintf("%3d record(s) actually processed\n\r", Processed);
 }
 
+/* Convert. Uses OpenFiles and CloseFiles. */
 void Convert(void)
 {
     OpenFiles();
@@ -602,9 +638,10 @@ void Convert(void)
     CloseFiles();
 }
 
+/* Convert the selected dialing directory and close both files. */
 int main(int argc, char *argv[])
 {
-    int i, j, len;
+    int i, j, len;  /* Result from strlen */
 
     if (argc < 2)
         Usage(10);

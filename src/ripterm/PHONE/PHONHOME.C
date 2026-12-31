@@ -1,11 +1,14 @@
 /* Phone home. */
 
-extern int FirstEntry;
+extern int FirstEntry;  /* First entry shared across routines */
 extern int far KeyClick();
 
+/* Local call target for BCC. The object joiner resolves ShowRows in its own module. */
 int far ShowRows() { }
+/* Local call target for BCC. The object joiner resolves LoadPage in its own module. */
 int far LoadPage() { }
 
+/* Handle phone home. Uses LoadPage and KeyClick. */
 void far PhoneHome(long entry)
 {
     if (FirstEntry) {

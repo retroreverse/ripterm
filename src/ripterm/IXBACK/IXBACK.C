@@ -1,42 +1,43 @@
 /* Move to the preceding key. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
 typedef struct {
-    long child, prev, next;
-    int count, level;
+    long child, prev, next;  /* Child page reference, Link to the preceding entry, Link to the next entry */
+    int count, level;  /* Element count, Level */
     struct {
-        int offset, length;
-        long record;
+        int offset, length;  /* Displacement, Data length */
+        long record;  /* Record reference */
     } key[1];
 } Page;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *CacheRead(void *, long);
 extern int CacheRelease(void *, Page *);
 extern int IxTail(Index *);
 
+/* Move to the preceding key. Uses IxTail and CacheRelease. */
 int IxBack(Index *index)
 {
-    Page *page;
+    Page *page;  /* Result from CacheRead */
     long saved;
-    void *cache = index->file->cache;
+    void *cache = index->file->cache;  /* Passed to CacheRead */
 
     if (index->status == -2)
         return -2;

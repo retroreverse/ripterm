@@ -3,18 +3,19 @@
 #include <stdio.h>
 #include <alloc.h>
 
-extern char PcxTxtRb[], PcxBuffer[], PcxPlanes;
-extern unsigned ReadPcxValue, ReadPcxValue2, ReadPcxValue3;
-extern unsigned ReadPcxValue4, ReadPcxBuf, ReadPcxBuf2;
-extern unsigned PcxHeight, PcxStride;
+extern char PcxTxtRb[], PcxBuffer[], PcxPlanes;  /* Used together in ReadPcx */
+extern unsigned ReadPcxValue, ReadPcxValue2, ReadPcxValue3;  /* Used together in ReadPcx */
+extern unsigned ReadPcxValue4, ReadPcxBuf, ReadPcxBuf2;  /* Used together in ReadPcx */
+extern unsigned PcxHeight, PcxStride;  /* Used together in DecodePcx */
 extern int DecodePcx(void *, FILE *);
 extern void InitScanLines(void);
 extern void PaintPcx(void *);
 
+/* Read and display a PCX image. Uses DecodePcx and PaintPcx. */
 int ReadPcx(char *name)
 {
-    FILE *file;
-    void *image;
+    FILE *file;  /* Result from fopen */
+    void *image;  /* Result from farmalloc */
 
     if (!(file = fopen(name, PcxTxtRb)))
         return 0;

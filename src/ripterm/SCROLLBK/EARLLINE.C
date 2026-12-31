@@ -1,10 +1,11 @@
 /* Earlier line. */
 
-extern long HistoryList;
-extern long HistoryHead;
-extern int HistoryRows;
-extern char far *HistoryPos;
+extern long HistoryList;  /* History list shared across routines */
+extern long HistoryHead;  /* History head shared across routines */
+extern int HistoryRows;  /* History rows shared across routines */
+extern char far *HistoryPos;  /* History position shared across routines */
 
+/* Determine the earlier line. Called by HistoryPrev. */
 int far EarlierLine(void)
 {
     if (!HistoryHead || ((long)HistoryRows) >= HistoryList || !HistoryPos ||

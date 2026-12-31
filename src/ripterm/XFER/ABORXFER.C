@@ -1,11 +1,14 @@
 /* Abort transfer. */
 
-extern char XferTxtTransferAborted[];
-extern long XferKeyHook;
+extern char XferTxtTransferAborted[];  /* Display text for AbortXfer */
+extern long XferKeyHook;  /* Shared by AbortXfer and SetXferKey */
 
+/* Local call target for BCC. The object joiner resolves XferLog in its own module. */
 int far XferLog() { }
+/* Local call target for BCC. The object joiner resolves EndXfer in its own module. */
 int far EndXfer() { }
 
+/* Determine the abort transfer. Calls XferLog and EndXfer. */
 int far AbortXfer(char far *transfer)
 {
     int value;

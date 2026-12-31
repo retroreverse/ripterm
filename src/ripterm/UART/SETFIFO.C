@@ -1,7 +1,8 @@
 /* Set FIFO. */
 
-extern int FifoMode;
+extern int FifoMode;  /* Shared by BindUart and SetFifo */
 
+/* Set FIFO. */
 int far SetFifo(int mode)
 {
     switch (mode) {

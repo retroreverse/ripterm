@@ -4,6 +4,7 @@ extern unsigned far fread();
 extern unsigned far fseek();
 extern unsigned far EndXfer();
 
+/* Handle the ZMODEM read file step. Calls EndXfer. */
 int far ZReadFile(char far *transfer)
 {
     int value;

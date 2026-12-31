@@ -1,7 +1,7 @@
 /* Database index records. */
 
-extern long DbIndexRecordsBuf;
-extern long DbinitPhysicalIndexPtr;
+extern long DbIndexRecordsBuf;  /* Working buffer used by DbIndexRecords */
+extern long DbinitPhysicalIndexPtr;  /* Dbinit physical index pointer shared across routines */
 extern int far DbNext();
 extern int far DbFirst();
 extern long far DbLoad();
@@ -9,13 +9,14 @@ extern int far DbFreeRecord();
 extern long far DbSelect();
 extern int far DbAddKey();
 
+/* Handle index records in the record database. Uses DbSelect and DbFreeRecord. */
 int far DbIndexRecords(char far *db, long record)
 {
-    int result, pos;
+    int result, pos;  /* Value returned to the caller, Result from DbFirst */
     int temp;
-    char far *cursor;
-    char far *cursor2;
-    long offset;
+    char far *cursor;  /* Result from DbLoad */
+    char far *cursor2;  /* Result from DbSelect */
+    long offset;  /* Displacement */
 
     result = 1;
     if (!(cursor2 = (char far *)DbSelect(db, DbinitPhysicalIndexPtr))) {

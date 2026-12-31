@@ -1,9 +1,10 @@
 /* Store a record length followed by its fields. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far write();
 extern int far DbWriteSize();
 
+/* Store a record length followed by its fields. Calls DbWriteSize. */
 int far DbWriteData(int handle, long position, int size, int count, char far
     *fields, char far *lengths)
 {

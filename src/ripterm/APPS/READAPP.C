@@ -1,9 +1,10 @@
 /* Read app. */
 
-extern char AppRecord[];
+extern char AppRecord[];  /* App record shared across routines */
 extern int far lseek();
 extern int far read();
 
+/* Read app. Calls lseek and read. */
 int far ReadApp(int handle, int slot)
 {
     if (slot < 0 || slot >= 10) {

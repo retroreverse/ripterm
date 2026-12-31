@@ -5,12 +5,13 @@ extern int far stat();
 extern int far tolower();
 extern long far PackDate();
 
+/* Collect the file size and local modification time. Calls PackDate. */
 void far FileStamp(char far *file)
 {
-    char far *timePtr;
-    char far *pos;
-    char clockBuf[8];
-    char statBuf[22];
+    char far *timePtr;  /* Result from localtime */
+    char far *pos;  /* Current position */
+    char clockBuf[8];  /* Passed to localtime */
+    char statBuf[22];  /* Stat buffer */
 
     pos = file + 12;
     while ((*(char far *)pos) != 0) {

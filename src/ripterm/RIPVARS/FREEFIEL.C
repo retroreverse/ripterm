@@ -1,8 +1,9 @@
 /* Free fields. */
 
-extern char FieldList[];
+extern char FieldList[];  /* Field list shared across routines */
 extern int far farfree();
 
+/* Process field events for the free dialog. Calls farfree. */
 void far FreeFields(void)
 {
     int i;

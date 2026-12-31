@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _BackPlanes
+; Process the background video planes.
 _BackPlanes label near
     push     bp
     mov      bp, sp

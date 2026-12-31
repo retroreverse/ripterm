@@ -1,12 +1,13 @@
 /* ZMODEM header type. */
 
-extern char ZFmtGetheadertypeError[];
+extern char ZFmtGetheadertypeError[];  /* Format template for ZHeaderType */
 extern int far XferLog();
 extern int far ZGetChar();
 
+/* Handle the ZMODEM header type step. Calls ZGetChar and XferLog. */
 int far ZHeaderType(char far *transfer)
 {
-    int result;
+    int result;  /* Result from ZGetChar */
 
     do {
         result = ZGetChar(transfer);

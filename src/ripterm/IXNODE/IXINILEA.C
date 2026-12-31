@@ -1,5 +1,6 @@
 /* Index init leaf. */
 
+/* Initialize index leaf. Called by IxFirstKey and IxSplitPage. */
 void far IxInitLeaf(char far *page, long left, long right, int level)
 {
     (*(long far *)page) = -1L;

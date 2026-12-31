@@ -1,12 +1,13 @@
 /* Has windows. */
 
-extern int WindowsFlag;
+extern int WindowsFlag;  /* Referenced by HasWindows */
 extern int far int86();
 
+/* Test for windows. Return WindowsFlag. */
 int far HasWindows(void)
 {
     int value;
-    char regs[16];
+    char regs[16];  /* Regs */
 
     if (WindowsFlag < 0) {
         (*(int *)regs) = 5632;

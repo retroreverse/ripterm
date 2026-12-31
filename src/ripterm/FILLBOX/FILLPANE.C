@@ -4,6 +4,7 @@ extern int far fillpoly();
 extern int far setcolor();
 extern int far setfillstyle();
 
+/* Fill panel. Uses setcolor and fillpoly. */
 void far FillPanel(int x, int y, int width, int height, int color, int size,
     int option)
 {

@@ -1,11 +1,11 @@
 /* Load window. */
 
-extern char GraphLeft[];
-extern char GraphTop[];
-extern char GraphRight[];
-extern char GraphBottom[];
-extern char VarTxtErrorReadingWindow[];
-extern long WorkBuf;
+extern char GraphLeft[];  /* Graph left shared across routines */
+extern char GraphTop[];  /* Graph top shared across routines */
+extern char GraphRight[];  /* Graph right shared across routines */
+extern char GraphBottom[];  /* Graph bottom shared across routines */
+extern char VarTxtErrorReadingWindow[];  /* Display text for LoadWindow */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far close();
 extern int far open();
 extern int far putimage();
@@ -13,9 +13,10 @@ extern int far HideMouse();
 extern int far read();
 extern int far Message();
 
+/* Load window. Calls Message and HideMouse. */
 int far LoadWindow(char far *window)
 {
-    int value, j;
+    int value, j;  /* Result from open */
 
     if (!(*(signed char far *)(window + 62)) || (value = open(window + 62,
         -32767)) == (-1)) {

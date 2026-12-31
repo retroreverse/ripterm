@@ -1,20 +1,20 @@
 /* Prompt for the initial port and printing options. */
 
-extern unsigned char DefaultPort;
-extern long DefaultBaud;
-extern unsigned char FirstuseFlag;
-extern char FirstuseTxtText2[];
-extern char FirstuseTxtWelcomeRiptermOrd[];
-extern char FirstuseTxtPossibleWeNeedKno[];
-extern char FirstuseTxtCommunicationPort[];
-extern char FirstuseTxtIfYouWishAbortThi[];
-extern char FirstuseTxtEnterModemPortOr[];
-extern char FirstuseTxtPleaseEnterSpeedY[];
-extern char FirstuseTxt30012002400480096[];
-extern char FirstuseTxtEnterBaudRateOr[];
-extern char FirstuseTxtInvalidBaudRate[];
-extern char FirstuseTxtSetupSaved[];
-extern char FirstuseTxtHitAnyKeyContinue[];
+extern unsigned char DefaultPort;  /* Default port shared across routines */
+extern long DefaultBaud;  /* Default baud shared across routines */
+extern unsigned char FirstuseFlag;  /* Shared by FirstSetup and OpenDirectory */
+extern char FirstuseTxtText2[];  /* Display text for FirstSetup */
+extern char FirstuseTxtWelcomeRiptermOrd[];  /* Display text for FirstSetup */
+extern char FirstuseTxtPossibleWeNeedKno[];  /* Display text for FirstSetup */
+extern char FirstuseTxtCommunicationPort[];  /* Display text for FirstSetup */
+extern char FirstuseTxtIfYouWishAbortThi[];  /* Display text for FirstSetup */
+extern char FirstuseTxtEnterModemPortOr[];  /* Display text for FirstSetup */
+extern char FirstuseTxtPleaseEnterSpeedY[];  /* Display text for FirstSetup */
+extern char FirstuseTxt30012002400480096[];  /* Display text for FirstSetup */
+extern char FirstuseTxtEnterBaudRateOr[];  /* Display text for FirstSetup */
+extern char FirstuseTxtInvalidBaudRate[];  /* Display text for FirstSetup */
+extern char FirstuseTxtSetupSaved[];  /* Display text for FirstSetup */
+extern char FirstuseTxtHitAnyKeyContinue[];  /* Display text for FirstSetup */
 
 void far clrscr(void);
 int far cprintf(const char far *fmt, ...);
@@ -23,12 +23,14 @@ void far SetupPrinter(int mode);
 void far Quit(int code);
 void far textcolor(int color);
 
+/* Local call target for BCC. The object joiner resolves AskNumber in its own module. */
 long far AskNumber(char far *prompt, long minVal, long maxVal) {}
 
+/* Prompt for the initial port and printing options. Uses AskNumber and EditKey. */
 void far FirstSetup(void)
 {
-    long port;
-    int valid;
+    long port;  /* Result from AskNumber */
+    int valid;  /* Valid */
 
     valid = 0;
     FirstuseFlag = 1;

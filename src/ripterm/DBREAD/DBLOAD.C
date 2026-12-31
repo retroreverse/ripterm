@@ -1,18 +1,19 @@
 /* Database load. */
 
-extern int DbError;
-extern char DbLoadPtr2[];
-extern char DbLoadValue[];
-extern long DbLoadPtr;
+extern int DbError;  /* Database error shared across routines */
+extern char DbLoadPtr2[];  /* Referenced by DbLoad */
+extern char DbLoadValue[];  /* Referenced by DbLoad */
+extern long DbLoadPtr;  /* Referenced by DbLoad */
 extern long far malloc();
 extern int far DbFreeRecord();
 extern int far DbReadData();
 extern int far DbUnpack();
 extern int far DbReadSize();
 
+/* Load database. Return DbLoadPtr2. */
 long far DbLoad(int handle, long position, int count)
 {
-    int length;
+    int length;  /* Result from DbReadData */
 
     if ((DbReadSize(handle, position, DbLoadValue)) == (-1)) {
         return 0L;

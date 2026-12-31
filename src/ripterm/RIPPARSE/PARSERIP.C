@@ -2,23 +2,26 @@
 
 #include <ctype.h>
 
-extern int far *RipArgs;
-extern char far *RipText;
-extern int RipArgCount;
+extern int far *RipArgs;  /* RIP arguments shared across routines */
+extern char far *RipText;  /* RIP text shared across routines */
+extern int RipArgCount;  /* Shared by ParseRip and RipCommand */
 extern void far setmem(char far *, int, char);
 extern int far strncpy();
 extern long far strtol();
 
+/* Local call target for BCC. The object joiner resolves FindOpcode in its own module. */
 int far FindOpcode() {}
+/* Local call target for BCC. The object joiner resolves ScanDigits in its own module. */
 int far ScanDigits() {}
 
+/* Decode the numeric fields and optional text of a RIP command. Called by RipCommand. */
 int far ParseRip(char far *line)
 {
-    int kind, i, length;
-    int command, width, repeat = 0;
-    char far *syntax;
+    int kind, i, length;  /* Result from ScanDigits, Data length */
+    int command, width, repeat = 0;  /* Result from FindOpcode, Horizontal extent, Repeat */
+    char far *syntax;  /* Passed to ScanDigits */
     char far *p;
-    char field[12];
+    char field[12];  /* Passed to setmem */
 
     if ((command = FindOpcode(line, &p, &syntax)) == -1)
         return -1;

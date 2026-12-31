@@ -1,14 +1,15 @@
 /* Open listing. */
 
-extern char PhoneioData[];
-extern char PhoneioTxtW[];
-extern char PhoneioFmtCannotOpenSOutput[];
-extern long ListingFile;
+extern char PhoneioData[];  /* Phoneio data shared across routines */
+extern char PhoneioTxtW[];  /* Display text for OpenListing */
+extern char PhoneioFmtCannotOpenSOutput[];  /* Format template for OpenListing */
+extern long ListingFile;  /* Listing file shared across routines */
 extern long far fopen();
 extern int far CheckPath();
 extern int far Message();
 extern int far Overwrite();
 
+/* Open listing. Uses CheckPath and Overwrite. */
 int far OpenListing(long path)
 {
     if (CheckPath(path)) {

@@ -8,6 +8,7 @@ _DATA ends
 KEYTEST_TEXT segment byte public 'CODE'
     assume   cs:KEYTEST_TEXT, ds:DGROUP
     public   _BiosKeyReady
+; Check the BIOS keyboard queue without consuming a key.
 _BiosKeyReady label far
     push     bp
     mov      bp, sp

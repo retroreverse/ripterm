@@ -1,5 +1,6 @@
 /* Test for characters that require a ZDLE prefix. */
 
+/* Test for characters that require a ZDLE prefix. Called by ZPutBinary. */
 int far ZQuote(char far *transfer, unsigned char ch)
 {
     switch (ch) {

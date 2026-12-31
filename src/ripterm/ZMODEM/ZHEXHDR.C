@@ -1,6 +1,6 @@
 /* ZMODEM hex header. */
 
-extern char ZTxtReadhexframeheader[];
+extern char ZTxtReadhexframeheader[];  /* Display text for ZHexHeader */
 extern int far XferLog();
 extern int far RxEmpty();
 extern int far GetTimed();
@@ -8,10 +8,11 @@ extern int far Crc16Char(int, char);
 extern int far WaitMillis();
 extern int far ZReadHex();
 
+/* Handle the ZMODEM hex header step. Uses ZReadHex and GetTimed. */
 int far ZHexHeader(char far *transfer)
 {
-    int value, j, result2;
-    int result;
+    int value, j, result2;  /* Result from Crc16Char, Result from ZReadHex */
+    int result;  /* Result from ZReadHex */
 
     result = ZReadHex(transfer);
     if (result >= 0) {

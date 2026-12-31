@@ -4,9 +4,10 @@ int cdecl __abs__(int);
 extern int far SortCorners();
 extern int far BoxCorners();
 
+/* Draw border. Calls SortCorners and BoxCorners. */
 void far DrawBorder(int x, int y, int corner, int width, long height)
 {
-    int value, pos, count;
+    int value, pos, count;  /* Current position, Element count */
 
     value = (__abs__(width - y)) + 1;
     SortCorners((char far *)&x, (char far *)&y, (char far *)&corner, (char

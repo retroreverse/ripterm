@@ -2,13 +2,14 @@
 
 extern int far memmove();
 
+/* Make room in the data area and copy the new key. Calls memmove. */
 void far IxStoreKey(char far *index, char far *key, char far *page, int slot,
                     int offset)
 {
-    int length, i;
-    char far *start;
-    long dest;
-    int size;
+    int length, i;  /* Data length */
+    char far *start;  /* Starting position */
+    long dest;  /* Passed to memmove */
+    int size;  /* Storage size */
 
     size = (*(int far *)(key + 4));
     dest = (long)((start = page + (*(int far *)(page + 14))) - size);

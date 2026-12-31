@@ -1,19 +1,20 @@
 /* Current key length. */
 
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxValidFile();
 extern int far IxValid();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle key length in the index tree. Uses IxValid and CacheRelease. */
 int far IxKeyLength(char far *index, char far *length)
 {
     int value;
-    char far *pagePtr;
-    char far *pagePtr2;
-    long offset;
+    char far *pagePtr;  /* Result from CacheRead */
+    char far *pagePtr2;  /* Passed to IxValidFile */
+    long offset;  /* Passed to CacheRead */
 
     IxOperation = 13;
     pagePtr2 = (*(char far * far *)(index + 4));

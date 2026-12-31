@@ -1,5 +1,6 @@
 /* Cache unlink. */
 
+/* Handle cache unlink. Called by CacheShrink and CacheTouch. */
 void far CacheUnlink(char far *cache, char far *page)
 {
     if ((*(long far *)(page + 4))) {

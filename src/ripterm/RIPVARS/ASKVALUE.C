@@ -1,12 +1,12 @@
 /* Ask value. */
 
-extern char DataSecurity;
-extern char far *MessageBuf;
-extern char VarFlag5[];
-extern char VarTxtPleaseEnter[];
-extern char VarTxtQuery[];
-extern char VarTxtPleaseEnterValue[];
-extern char far *WorkBuf;
+extern char DataSecurity;  /* Data security shared across routines */
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char VarFlag5[];  /* Variable flag 5 shared across routines */
+extern char VarTxtPleaseEnter[];  /* Display text for AskValue */
+extern char VarTxtQuery[];  /* Display text for AskValue */
+extern char VarTxtPleaseEnterValue[];  /* Display text for AskValue */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far setmem(char far *, int, char);
 extern int far sprintf();
 extern int far strcat();
@@ -17,18 +17,24 @@ extern long far Format();
 extern int far Message();
 extern int far Prompt();
 
+/* Local call target for BCC. The object joiner resolves SplitField in its own module. */
 int far SplitField() { }
+/* Local call target for BCC. The object joiner resolves LimitText in its own module. */
 int far LimitText() { }
+/* Local call target for BCC. The object joiner resolves ExpandHost in its own module. */
 int far ExpandHost() { }
+/* Local call target for BCC. The object joiner resolves SetVar in its own module. */
 int far SetVar() { }
+/* Local call target for BCC. The object joiner resolves StoreVar in its own module. */
 int far StoreVar() { }
 
+/* Ask value. Uses Format and StoreVar. */
 int far AskValue(char far *field, char far *name, int width, char far *value)
 {
-    long offset;
-    char far *ptr;
-    char far *ptr2;
-    char buf[62];
+    long offset;  /* Result from Format */
+    char far *ptr;  /* Local copy of VarFlag5 */
+    char far *ptr2;  /* Passed to LimitText */
+    char buf[62];  /* Passed to setmem */
 
     if (!name || !(*(signed char far *)name)) {
         return 0;

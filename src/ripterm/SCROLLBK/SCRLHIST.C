@@ -6,10 +6,11 @@ extern void far SortCorners();
 extern void far FillPlanes();
 extern void far CopyPlanes();
 
+/* Scroll the display up one text row. Uses SortCorners and FillPlanes. */
 void far ScrollHistory(int page, int left, int top, int right, int bottom)
 {
-    unsigned base;
-    int dest;
+    unsigned base;  /* Base address */
+    int dest;  /* Destination address */
 
     SortCorners(&left, &top, &right, &bottom);
     base = !page ? 0 : 0x8000;

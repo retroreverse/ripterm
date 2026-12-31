@@ -7,9 +7,11 @@ extern char *(*PortHook)(int);
 /* driver messages in the data segment */
 #define PortMessage(n) ((char *)MK_FP(_DS, 0xba40 + (n)))
 
+/* Look up a serial driver result after consulting the port hook. Called by TransferError
+   and StartPort. */
 char *CallPortHook(int code)
 {
-    char *message;
+    char *message;  /* Result from PortHook */
 
     if ((message = PortHook(code)) != 0)
         return message;

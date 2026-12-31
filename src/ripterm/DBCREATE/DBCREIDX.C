@@ -1,16 +1,17 @@
 /* Database create index. */
 
-extern int DbError;
-extern int IxError;
+extern int DbError;  /* Database error shared across routines */
+extern int IxError;  /* Index error shared across routines */
 extern int far unlink();
 extern int far DbIndexHeader();
 extern int far DbCompare();
 extern long far IxCreate();
 extern int far IxClose();
 
+/* Create database index. Uses IxCreate and IxClose. */
 int far DbCreateIndex(long db, int record)
 {
-    long offset;
+    long offset;  /* Result from IxCreate */
 
     if (!(offset = IxCreate(db, DbCompare, record))) {
         if (IxError == 13) {

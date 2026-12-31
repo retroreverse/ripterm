@@ -1,9 +1,9 @@
 /* Index file creation. */
 
-extern long IxCache;
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern long IxCache;  /* Index cache shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far close();
 extern int far creat();
 extern int far write();
@@ -18,11 +18,12 @@ extern int far IxCompare();
 extern long far CacheOpen();
 extern int far CacheClose();
 
+/* Create an index file and initialize its page cache and header. */
 long far IxCreate(long index, long page, int key)
 {
-    int value;
-    long result;
-    char far *pagePtr;
+    int value;  /* Result from creat */
+    long result;  /* Result from IxNewHandle */
+    char far *pagePtr;  /* Result from IxFindFile */
 
     IxOperation = 4;
     IxErrorSite = 0;

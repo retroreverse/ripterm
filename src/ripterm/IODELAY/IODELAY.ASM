@@ -8,6 +8,7 @@ _DATA ends
 IODELAY_TEXT segment byte public 'CODE'
     assume   cs:IODELAY_TEXT, ds:DGROUP
     public   _IoDelay
+; Allow time for the hardware between port accesses.
 _IoDelay label far
     retf
 IODELAY_TEXT ends

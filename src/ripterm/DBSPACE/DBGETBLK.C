@@ -1,16 +1,17 @@
 /* Database get block. */
 
-extern char PositionTag;
-extern int DbError;
+extern char PositionTag;  /* Position tag shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbUnpackPos();
 extern int far IxCurrent();
 extern int far IxReadKey();
 
+/* Get database block. Uses IxReadKey and DbUnpackPos. */
 int far DbGetBlock(long db, char far *record, char far *field)
 {
-    int value;
-    char buf[6];
-    char buf2[4];
+    int value;  /* Result from IxReadKey */
+    char buf[6];  /* Passed to DbUnpackPos */
+    char buf2[4];  /* Buffer 2 */
 
     (*(long far *)record) = 0L;
     (*(int far *)field) = 0;

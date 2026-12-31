@@ -13,6 +13,7 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern int far SavePanes();
 
+/* Show window. Uses HideMouse and ShowMouse. */
 void far ShowWindow(char far *window)
 {
     int value;

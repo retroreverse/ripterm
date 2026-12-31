@@ -1,10 +1,11 @@
 /* Listing char. */
 
-extern char PhoneioTxtErrorWritingFile[];
-extern long ListingFile;
+extern char PhoneioTxtErrorWritingFile[];  /* Display text for ListingChar */
+extern long ListingFile;  /* Listing file shared across routines */
 extern int far fputc();
 extern int far Message();
 
+/* Determine the listing character. Calls Message. */
 int far ListingChar(int entry)
 {
     if (!ListingFile) {

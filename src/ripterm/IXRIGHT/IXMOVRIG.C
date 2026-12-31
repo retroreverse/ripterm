@@ -3,6 +3,7 @@
 extern int far IxLeafRight();
 extern int far IxBranchRight();
 
+/* Move index right. Calls IxLeafRight and IxBranchRight. */
 void far IxMoveRight(long index, long page, char far *key, int slot, long size)
 {
     if ((*(long far *)key) == (-1L)) {

@@ -1,11 +1,12 @@
 /* Set the default colors, pen and fill pattern. */
 
-extern int PenColor, FillColor, TextColor, FillStyle, TextFace, WriteMode;
-extern int LineStyle, LineWidth, LineMask, MaxColor;
-extern char FillPattern[];
+extern int PenColor, FillColor, TextColor, FillStyle, TextFace, WriteMode;  /* Used together in InitPen */
+extern int LineStyle, LineWidth, LineMask, MaxColor;  /* Used together in InitPen */
+extern char FillPattern[];  /* Fill pattern shared across routines */
 extern void far SetCharSize(int);
 extern void far setmem(void *, unsigned, char);
 
+/* Set the default colors, pen and fill pattern. Calls SetCharSize. */
 void far InitPen(void)
 {
     setmem(FillPattern, 8, -1);

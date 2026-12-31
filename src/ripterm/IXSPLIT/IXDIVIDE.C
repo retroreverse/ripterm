@@ -5,10 +5,11 @@ extern int far IxSplitRight();
 extern int far IxEntrySize();
 extern int far IxKeySize();
 
+/* Handle divide in the index tree. Uses IxEntrySize and IxSplitLeft. */
 void far IxDivide(char far *index, char far *page, long key, char far *slot,
     int size, long offset, int record)
 {
-    int value, pos;
+    int value, pos;  /* Result from IxEntrySize */
     int temp;
 
     value = IxEntrySize(slot, 0, size - 1);

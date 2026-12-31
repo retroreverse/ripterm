@@ -1,13 +1,14 @@
 /* Tone up. */
 
-extern char QuietKeys;
+extern char QuietKeys;  /* Quiet keys shared across routines */
 extern int far delay();
 extern int far nosound();
 extern int far sound();
 
+/* Handle tone up. Uses sound and nosound. */
 void far ToneUp(void)
 {
-    int value;
+    int value;  /* Passed to sound */
 
     if (!QuietKeys) {
         value = 50;

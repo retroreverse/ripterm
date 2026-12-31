@@ -1,18 +1,20 @@
 /* Save fields. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
-extern char SavfieldTxtRipfieldSav[];
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char SavfieldTxtRipfieldSav[];  /* Display text for LoadFields */
 extern int far close();
 extern int far open();
 extern int far unlink();
 extern int far write();
 
+/* Local call target for BCC. The object joiner resolves WriteField in its own module. */
 int far WriteField() { }
 
+/* Process field events for the save dialog. Calls WriteField. */
 int far SaveFields(void)
 {
-    int value, j;
+    int value, j;  /* Result from open */
     int temp;
 
     temp = ButtonCount;

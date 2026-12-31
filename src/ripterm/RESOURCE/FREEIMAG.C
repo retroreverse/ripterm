@@ -1,21 +1,22 @@
 /* Free images. */
 
-extern char ResourceBuf[];
-extern char ResourceBuf2[];
-extern char ResourceBuf3[];
-extern char ResourceBuf4[];
-extern char ResourceBuf5[];
-extern char ResourceBuf6[];
-extern char ResourceBuf7[];
-extern char ResourceBuf8[];
-extern char ResourceBuf9[];
-extern char ResourceBuf10[];
-extern char ResourceBuf11[];
-extern char ResourceBuf12[];
-extern char ResourceBuf13[];
-extern char ResourceBuf14[];
+extern char ResourceBuf[];  /* Working buffer used by BindImages */
+extern char ResourceBuf2[];  /* Working buffer used by BindImages */
+extern char ResourceBuf3[];  /* Working buffer used by BindImages */
+extern char ResourceBuf4[];  /* Working buffer used by BindImages */
+extern char ResourceBuf5[];  /* Working buffer used by BindImages */
+extern char ResourceBuf6[];  /* Working buffer used by BindImages */
+extern char ResourceBuf7[];  /* Working buffer used by BindImages */
+extern char ResourceBuf8[];  /* Working buffer used by BindImages */
+extern char ResourceBuf9[];  /* Working buffer used by BindImages */
+extern char ResourceBuf10[];  /* Working buffer used by BindImages */
+extern char ResourceBuf11[];  /* Working buffer used by BindImages */
+extern char ResourceBuf12[];  /* Working buffer used by BindImages */
+extern char ResourceBuf13[];  /* Working buffer used by BindImages */
+extern char ResourceBuf14[];  /* Working buffer used by BindImages */
 extern int far FreeBlock();
 
+/* Free images. Calls FreeBlock. */
 void far FreeImages(void)
 {
     FreeBlock(ResourceBuf);

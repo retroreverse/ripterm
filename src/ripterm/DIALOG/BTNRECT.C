@@ -1,5 +1,6 @@
 /* Button rect. */
 
+/* Determine the screen bounds of a dialog button. */
 void far ButtonRect(int value, int count, int limit, int mode, int flags,
     char far *endPtr, char far *endPtr2, char far *endPtr3)
 {

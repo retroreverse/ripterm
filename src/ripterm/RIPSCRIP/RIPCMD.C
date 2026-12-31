@@ -8,56 +8,56 @@
 #pragma option -a-
 
 typedef struct {
-    char pad[106];
-    void (far *pause)();
+    char pad[106];  /* Layout padding */
+    void (far *pause)();  /* Pause callback */
 } ComDevice;
 
 typedef struct {
-    int x1, y1, x2, y2;
-    int f08, f0a, f0c;
-    unsigned char f0e, f0f;
-    int f10;
-    unsigned char f12;
-    char far *cmd;
-    long f17;
-    int f1b, f1d, f1f, f21, f23;
-    int f25, f27, f29, f2b, f2d, f2f, f31;
-    long f33;
-    int f37, f39;
-    long f3b;
-    unsigned char f3f;
-    char rest[8];
+    int x1, y1, x2, y2;  /* Left coordinate, Top coordinate, Right coordinate, Bottom coordinate */
+    int f08, f0a, f0c;  /* F 08, F0a, F0c */
+    unsigned char f0e, f0f;  /* F0e, F0f */
+    int f10;  /* F 10 */
+    unsigned char f12;  /* F 12 */
+    char far *cmd;  /* Command */
+    long f17;  /* F 17 */
+    int f1b, f1d, f1f, f21, f23;  /* F1b, F1d, F1f, F 21, F 23 */
+    int f25, f27, f29, f2b, f2d, f2f, f31;  /* F 25, F 27, F 29, F2b, F2d, F2f, F 31 */
+    long f33;  /* F 33 */
+    int f37, f39;  /* F 37, F 39 */
+    long f3b;  /* F3b */
+    unsigned char f3f;  /* F3f */
+    char rest[8];  /* Rest */
 } RipButton;
 
 #pragma option -a.
 
-extern char ButtonFlag;
-extern char ButtonValue[];
-extern int far *RipArgs;
-extern char far *RipText;
-extern RipButton far *Buttons;
-extern ComDevice far *ComPort;
-extern int PenColor, FillColor, FillStyle;
-extern int TextFace, CharSize, TextDir, WriteMode;
-extern int LineStyle, LineWidth, LineMask;
-extern char FillPattern[];
-extern int RipArgCount, RipFile;
-extern char far *RipBuffer;
-extern char far *HostBuffer;
-extern unsigned char ButtonCount;
-extern char CursorCol, CursorRow;
-extern int GraphLeft, GraphTop, GraphRight, GraphBottom;
-extern char TextLeft, TextRight, TextTop, TextBottom;
-extern char TextCols, TextRows, ScrollTop, ScrollBottom;
-extern char AutoWrap, FontNumber;
-extern int RipCommandValue, RipCommandValue2;
-extern char GraphClick[], TextClick[];
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom;
-extern char RipscripFmtCannotLoadFontD[], RipscripTxtCannotLoadDefault[];
-extern int far *WorkBuf;
-extern int SavedPalette[];
-extern int far *AnsiState;
-extern int CrtStatus, MaxY, MaxX;
+extern char ButtonFlag;  /* Shared by DrawButton and RipCommand */
+extern char ButtonValue[];  /* Shared by DrawButton and RipCommand */
+extern int far *RipArgs;  /* RIP arguments shared across routines */
+extern char far *RipText;  /* RIP text shared across routines */
+extern RipButton far *Buttons;  /* Buttons shared across routines */
+extern ComDevice far *ComPort;  /* Com port shared across routines */
+extern int PenColor, FillColor, FillStyle;  /* Used together in ApplyPen */
+extern int TextFace, CharSize, TextDir, WriteMode;  /* Used together in ApplyPen */
+extern int LineStyle, LineWidth, LineMask;  /* Used together in ApplyPen */
+extern char FillPattern[];  /* Fill pattern shared across routines */
+extern int RipArgCount, RipFile;  /* Used together in RipCommand */
+extern char far *RipBuffer;  /* RIP buffer shared across routines */
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char CursorCol, CursorRow;  /* Used together in CaretRect */
+extern int GraphLeft, GraphTop, GraphRight, GraphBottom;  /* Used together in ClearTerminal */
+extern char TextLeft, TextRight, TextTop, TextBottom;  /* Used together in BlinkCaret */
+extern char TextCols, TextRows, ScrollTop, ScrollBottom;  /* Used together in DoEscape */
+extern char AutoWrap, FontNumber;  /* Used together in DrawChar */
+extern int RipCommandValue, RipCommandValue2;  /* Used together in RipCommand */
+extern char GraphClick[], TextClick[];  /* Used together in MouseAction */
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom;  /* Used together in AutoZmodem */
+extern char RipscripFmtCannotLoadFontD[], RipscripTxtCannotLoadDefault[];  /* Used together in RipCommand */
+extern int far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern int SavedPalette[];  /* Saved palette shared across routines */
+extern int far *AnsiState;  /* ANSI state shared across routines */
+extern int CrtStatus, MaxY, MaxX;  /* Used together in RipCommand */
 
 extern void far arc();
 extern void far bar();
@@ -129,6 +129,7 @@ extern void far setviewport();
 extern void far setwritemode();
 extern int far textwidth();
 
+/* Local call target for BCC. The object joiner resolves Polyline in its own module. */
 void far Polyline() {}
 
 #define HAS_VIEW (GraphRight || GraphBottom || GraphLeft || GraphTop)
@@ -138,12 +139,13 @@ void far Polyline() {}
         setviewport(ViewLeft = GraphLeft, ViewTop = GraphTop, \
                     ViewRight = GraphRight, ViewBottom = GraphBottom, 1)
 
+/* Parse and execute a RIPscrip graphics or terminal command. */
 void far RipCommand(void)
 {
-    int cmd;
-    char far *src;
-    char far *mem;
-    RipButton far *btn;
+    int cmd;  /* Result from ParseRip */
+    char far *src;  /* Local copy of RipBuffer */
+    char far *mem;  /* Result from GetMemory */
+    RipButton far *btn;  /* Btn */
     int i, n;
 
     if (*RipBuffer == '!' || *RipBuffer == 1 || *RipBuffer == 2)
@@ -156,7 +158,7 @@ void far RipCommand(void)
     SuspendMouse();
     HideCaret();
     if (*RipText != 0) {
-        int len = strlen(RipText);
+        int len = strlen(RipText);  /* Result from strlen */
         for (i = 0; i < len; i++) {
             if ((unsigned char)RipText[i] == 0xff)
                 RipText[i] = '|';
@@ -430,7 +432,7 @@ void far RipCommand(void)
                 FontNumber == RipArgs[5]) {
                 AutoWrap = RipArgs[4];
             } else {
-                int font;
+                int font;  /* Font */
                 HideCaret();
                 TextLeft = RipArgs[0];
                 ScrollTop = TextTop = RipArgs[1];

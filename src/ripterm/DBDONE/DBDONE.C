@@ -1,18 +1,19 @@
 /* Close the databases and release the key buffer. */
 
-extern int IxCache, IxCacheSeg;
-extern int DbList, DbDoneValue;
-extern int DbKeyBuf, DbDoneValue2;
-extern int DbError;
+extern int IxCache, IxCacheSeg;  /* Used together in DbDone */
+extern int DbList, DbDoneValue;  /* Used together in DbDone */
+extern int DbKeyBuf, DbDoneValue2;  /* Used together in DbDone */
+extern int DbError;  /* Database error shared across routines */
 extern void far farfree();
 extern void far DbBuffer();
 extern int far DbClose();
 extern void far DbScratch();
 extern int far IxDone();
 
+/* Close the databases and release the key buffer. Uses DbBuffer and IxDone. */
 int far DbDone(void)
 {
-    int error;
+    int error;  /* Local copy of DbError */
 
     DbError = error = 0;
     DbBuffer(0L);

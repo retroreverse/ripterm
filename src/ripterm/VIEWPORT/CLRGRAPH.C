@@ -1,13 +1,14 @@
 /* Clear graphics. */
 
-extern int MaxY;
-extern int MaxX;
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far clearviewport();
 extern int far setviewport();
 extern int far DrawStatus();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Clear graphics. Uses HideMouse and ShowMouse. */
 void far ClearGraphics(void)
 {
     HideMouse();

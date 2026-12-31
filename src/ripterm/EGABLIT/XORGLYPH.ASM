@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _XorGlyph
+; Combine glyph pixels with the destination using XOR.
 _XorGlyph label far
     push     bp
     mov      bp, sp

@@ -1,11 +1,11 @@
 /* Save history. */
 
-extern long HistoryList;
-extern long HistoryHead;
-extern char ScrollbkTxtSaveScrollbackWha[];
-extern char ScrollbkTxtSavingScrollbackB[];
-extern char ScrollbkTxtOneMomentPlease[];
-extern char ScrollbkFmtScrollbackAddedFi[];
+extern long HistoryList;  /* History list shared across routines */
+extern long HistoryHead;  /* History head shared across routines */
+extern char ScrollbkTxtSaveScrollbackWha[];  /* Display text for SaveHistory */
+extern char ScrollbkTxtSavingScrollbackB[];  /* Display text for SaveHistory */
+extern char ScrollbkTxtOneMomentPlease[];  /* Display text for PrintHistory */
+extern char ScrollbkFmtScrollbackAddedFi[];  /* Format template for SaveHistory */
 extern int far bioskey();
 extern int far strupr();
 extern int far TrimRight();
@@ -16,14 +16,20 @@ extern long far Notice();
 extern int far CloseWindow();
 extern int far WriteHistoryChar();
 
+/* Local call target for BCC. The object joiner resolves OpenHistoryFile in its own
+   module. */
 int far OpenHistoryFile() { }
+/* Local call target for BCC. The object joiner resolves CloseHistoryFile in its own
+   module. */
 int far CloseHistoryFile() { }
+/* Local call target for BCC. The object joiner resolves OutputHistory in its own module. */
 int far OutputHistory() { }
 
+/* Save history. Uses Prompt and CloseHistoryFile. */
 void far SaveHistory(void)
 {
-    long window;
-    char path[62];
+    long window;  /* Result from Notice */
+    char path[62];  /* Passed to TrimLeft */
 
     if (HistoryList) {
         (*(char *)path) = 0;

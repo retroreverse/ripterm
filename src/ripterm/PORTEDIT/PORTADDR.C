@@ -1,18 +1,18 @@
 /* Port address. */
 
-extern char far *ComPort;
-extern int PortNumber;
-extern char PhoneDetail[];
-extern char LeaveDtr;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern char PorteditFmtX[];
-extern char PorteditTxtEnterSerialPortIO[];
-extern char PorteditTxtIllegalAddressVal[];
-extern int MaxY;
-extern int MaxX;
+extern char far *ComPort;  /* Com port shared across routines */
+extern int PortNumber;  /* Port number shared across routines */
+extern char PhoneDetail[];  /* Phone detail shared across routines */
+extern char LeaveDtr;  /* Leave DTR shared across routines */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern char PorteditFmtX[];  /* Format template for PortAddress */
+extern char PorteditTxtEnterSerialPortIO[];  /* Display text for PortAddress */
+extern char PorteditTxtIllegalAddressVal[];  /* Display text for PortAddress */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far setviewport();
 extern int far sprintf();
 extern int far strtol();
@@ -26,10 +26,11 @@ extern int far SetPortMode();
 extern int far ResetPortMode();
 extern int far StartPort();
 
+/* Handle port address. Uses Prompt and StartPort. */
 void far PortAddress(void)
 {
-    int value;
-    char buf[6];
+    int value;  /* Result from strtol */
+    char buf[6];  /* Passed to sprintf */
     int temp;
 
     if (ViewBottom != MaxY || ViewTop || ViewLeft || ViewRight != MaxX) {

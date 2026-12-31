@@ -4,9 +4,10 @@ extern int far WaitInput();
 extern int far GetTimed();
 extern int far SendNak();
 
+/* Read block data. Uses GetTimed and WaitInput. */
 int far ReadBlockData(char far *transfer)
 {
-    int i, pos;
+    int i, pos;  /* Result from GetTimed */
 
     i = 0;
     while ((*(int far *)(transfer + 50)) > i) {

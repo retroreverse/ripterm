@@ -5,37 +5,37 @@
 #include <graphics.h>
 
 typedef struct {
-    char header[18];
-    int (far *read)();
-    int (far *check)();
-    int (far *write)();
-    char state[76];
-    int (far *pause)();
+    char header[18];  /* Header */
+    int (far *read)();  /* Read callback */
+    int (far *check)();  /* Check callback */
+    int (far *write)();  /* Write callback */
+    char state[76];  /* State */
+    int (far *pause)();  /* Pause callback */
 } Port;
 
 typedef struct {
-    void *next, *prev;
-    char *file;
+    void *next, *prev;  /* Link to the next entry, Link to the preceding entry */
+    char *file;  /* File reference */
 } Script;
 
 typedef struct {
-    char *name, *text;
+    char *name, *text;  /* Name string, Text buffer */
 } Macro;
 
-extern unsigned ScriptHead, ScriptHeadSeg, ComPort, ComPortSeg;
-extern unsigned WorkBuf, WorkSeg;
-extern int *Setup;
-extern char LastCarrier, Doorway, OnlineStart, TerminalFlag;
-extern char Vt102, HotKeysOff, AutoZOff, TitleEnabled, TransferPending;
-extern char SpecialKey, ButtonFocus, FocusShown, RipDisabled, VarFlag4;
-extern char VarFlag, ReplyFlag, ReplyCode, ReplyMode, ReplyEnd;
-extern unsigned char ReplyState, ButtonCount;
-extern char ScriptList[], PhoneEntry[], SystemPath[];
-extern int Keyboard101, LeaveTerminal, RipFile, StartupEntry, MouseDelay;
-extern int ShowAbout, PrintRemaining, ExtendedCode, SavePending;
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;
-extern int ShiftState, CurrentChoice, KeyScan, KeyCode;
-extern int KeyUpKey[][6], KeyTableState[][6];
+extern unsigned ScriptHead, ScriptHeadSeg, ComPort, ComPortSeg;  /* Group of 4 shared values */
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
+extern int *Setup;  /* Setup shared across routines */
+extern char LastCarrier, Doorway, OnlineStart, TerminalFlag;  /* Used together in Terminal */
+extern char Vt102, HotKeysOff, AutoZOff, TitleEnabled, TransferPending;  /* Used together in Terminal */
+extern char SpecialKey, ButtonFocus, FocusShown, RipDisabled, VarFlag4;  /* Used together in Terminal */
+extern char VarFlag, ReplyFlag, ReplyCode, ReplyMode, ReplyEnd;  /* Used together in Terminal */
+extern unsigned char ReplyState, ButtonCount;  /* Used together in Terminal */
+extern char ScriptList[], PhoneEntry[], SystemPath[];  /* Group of 3 text or byte entries */
+extern int Keyboard101, LeaveTerminal, RipFile, StartupEntry, MouseDelay;  /* Used together in Terminal */
+extern int ShowAbout, PrintRemaining, ExtendedCode, SavePending;  /* Used together in Terminal */
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;  /* Used together in AutoZmodem */
+extern int ShiftState, CurrentChoice, KeyScan, KeyCode;  /* Used together in Terminal */
+extern int KeyUpKey[][6], KeyTableState[][6];  /* Group of 2 shared values */
 extern void (far *KeyHandlers[][3])();
 
 extern int far Carrier(), far ReadEntry(), far EntryUsed(), far SystemDir();
@@ -70,12 +70,13 @@ extern Macro *far FindMacro();
 #define KEY_FOUND(i) (KeyUpKey[i][0] == KeyScan && \
     (ShiftState & KeyTableState[i][0]) == KeyTableState[i][0])
 
+/* Service the terminal, keyboard, mouse and queued RIP files. Called by main. */
 void far Terminal(void)
 {
-    int cycles = -1, ch, i, button;
-    char *name;
-    Macro *macro;
-    union REGS regs;
+    int cycles = -1, ch, i, button;  /* Cycles */
+    char *name;  /* Result from TranslateKey */
+    Macro *macro;  /* Result from FindMacro */
+    union REGS regs;  /* Regs */
 
     if (ShowAbout && TitleEnabled)
         AboutBox();

@@ -4,13 +4,14 @@ extern void far moveto(), moverel(), outtext();
 extern int far textwidth(), Indent(), CountWords();
 extern char far * far WordEnd(), far * far SkipSpaces();
 
+/* Distribute spare pixels between words on a justified line. Called by WrapText. */
 void far DrawWords(int x, int y, int width, int justify, char far *text)
 {
-    register int used;
-    int space, extra;
-    int words, step;
-    char far *end, far *word;
-    double gap;
+    register int used;  /* Used */
+    int space, extra;  /* Extra */
+    int words, step;  /* Result from CountWords, Passed to moverel */
+    char far *end, far *word;  /* Result from WordEnd, Passed to WordEnd */
+    double gap;  /* Gap */
 
     used = 0;
     moveto(x, y);

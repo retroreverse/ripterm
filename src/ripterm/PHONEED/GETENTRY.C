@@ -3,35 +3,36 @@
 #include <mem.h>
 #include <string.h>
 
-extern int PortNumber;
-extern char Parity, StopBits, DataBits;
-extern long BaudRate;
-extern char EntryPath[], EntryName[], EntryPhone[];
-extern char far *PhoneEdValue[];
-extern char far *MenuLabel274Ptr, *MenuLabel275Ptr, *MenuLabel276Ptr;
-extern char far *MenuLabel277Ptr, *MenuLabel278Ptr, *MenuLabel279Ptr;
-extern char far *MenuLabel280Ptr, *MenuLabel281Ptr, *MenuLabel282Ptr;
-extern char far *MenuLabel292Ptr, *MenuLabel293Ptr;
-extern char far *MenuLabel296Ptr[];
-extern char far *MenuLabel264Ptr2, *MenuLabel265Ptr2;
-extern char far *MenuLabel305Ptr[];
-extern char far *MenuLabel305Ptr2[];
-extern char GetEntryCtrl[];
-extern char far *PhoneEdLabel7Ptr, *PhoneEdLabel8Ptr, *PhoneEdLabel9Ptr;
-extern char far *PhoneEdLabel10Ptr, *PhoneEdLabel7Ptr2, *PhoneEdLabel7Ptr3;
-extern char far *PhoneEdLabel11Ptr;
-extern char PhoneEdModemState, PhoneEdFlag2, PhoneEdFlag;
-extern char EditParity, EditStops, EditBits;
-extern long EditBaud;
-extern int EditPort;
-extern char PhoneEdBuf3[], PhoneEdBuf2[];
-extern int PhoneEdValue3;
-extern long PhoneEdValue2;
-extern char PhoneEdFlag7, PhoneEdFlag6, PhoneEdFlag5;
-extern char PhoneEdBuf[];
-extern char PhoneEdFlag4, PhoneEdFlag3, PhoneEdCtrl;
+extern int PortNumber;  /* Port number shared across routines */
+extern char Parity, StopBits, DataBits;  /* Used together in ClearEntry */
+extern long BaudRate;  /* Baud rate shared across routines */
+extern char EntryPath[], EntryName[], EntryPhone[];  /* Used together in GetEntry */
+extern char far *PhoneEdValue[];  /* Phone ed value shared across routines */
+extern char far *MenuLabel274Ptr, *MenuLabel275Ptr, *MenuLabel276Ptr;  /* Used together in GetEntry */
+extern char far *MenuLabel277Ptr, *MenuLabel278Ptr, *MenuLabel279Ptr;  /* Used together in GetEntry */
+extern char far *MenuLabel280Ptr, *MenuLabel281Ptr, *MenuLabel282Ptr;  /* Used together in GetEntry */
+extern char far *MenuLabel292Ptr, *MenuLabel293Ptr;  /* Used together in GetEntry */
+extern char far *MenuLabel296Ptr[];  /* Menu label296 pointer shared across routines */
+extern char far *MenuLabel264Ptr2, *MenuLabel265Ptr2;  /* Used together in GetEntry */
+extern char far *MenuLabel305Ptr[];  /* Shared by EditEntry and GetEntry */
+extern char far *MenuLabel305Ptr2[];  /* Shared by EditEntry and GetEntry */
+extern char GetEntryCtrl[];  /* Referenced by GetEntry */
+extern char far *PhoneEdLabel7Ptr, *PhoneEdLabel8Ptr, *PhoneEdLabel9Ptr;  /* Used together in GetEntry */
+extern char far *PhoneEdLabel10Ptr, *PhoneEdLabel7Ptr2, *PhoneEdLabel7Ptr3;  /* Used together in GetEntry */
+extern char far *PhoneEdLabel11Ptr;  /* Referenced by GetEntry */
+extern char PhoneEdModemState, PhoneEdFlag2, PhoneEdFlag;  /* Used together in GetEntry */
+extern char EditParity, EditStops, EditBits;  /* Used together in ApplyModem */
+extern long EditBaud;  /* Edit baud shared across routines */
+extern int EditPort;  /* Edit port shared across routines */
+extern char PhoneEdBuf3[], PhoneEdBuf2[];  /* Used together in GetEntry */
+extern int PhoneEdValue3;  /* Shared by GetEntry and PutEntry */
+extern long PhoneEdValue2;  /* Shared by GetEntry and PutEntry */
+extern char PhoneEdFlag7, PhoneEdFlag6, PhoneEdFlag5;  /* Used together in GetEntry */
+extern char PhoneEdBuf[];  /* Working buffer used by GetEntry */
+extern char PhoneEdFlag4, PhoneEdFlag3, PhoneEdCtrl;  /* Used together in GetEntry */
 extern void far TrimRight();
 
+/* Load a phone directory record into the edit dialog fields. Called by EditEntry. */
 void far GetEntry(void far *entry)
 {
     int i;

@@ -1,8 +1,9 @@
 /* Scan left for a tab stop within the text window. */
 
-extern char CursorCol;
-extern char TabStops[];
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char TabStops[];  /* Tab stops shared across routines */
 
+/* Scan left for a tab stop within the text window. Called by DoEscape. */
 int far PrevTab(void)
 {
     int i;

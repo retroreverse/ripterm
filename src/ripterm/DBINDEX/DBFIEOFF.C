@@ -1,10 +1,11 @@
 /* Database field offset. */
 
+/* Handle field offset in the record database. Called by DbKeySpec. */
 int far DbFieldOffset(char far *db, char far *record, int field, char far
     *length)
 {
-    long offset;
-    char far *cursor;
+    long offset;  /* Displacement */
+    char far *cursor;  /* Current position */
 
     offset = (long)(db + field);
     cursor = (*(char far * far *)record);

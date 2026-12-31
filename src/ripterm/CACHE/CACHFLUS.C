@@ -1,16 +1,17 @@
 /* Cache flush. */
 
-extern char CacheList[];
-extern char CacheFiles[];
-extern int CacheError;
+extern char CacheList[];  /* Cache list shared across routines */
+extern char CacheFiles[];  /* Cache files shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far WritePage();
 extern int far ChainFind();
 
+/* Flush cache. Calls ChainFind and WritePage. */
 int far CacheFlush(char far *cache)
 {
-    int result;
-    char far *pagePtr;
-    char far *pagePtr2;
+    int result;  /* Value returned to the caller */
+    char far *pagePtr;  /* Address of the index page */
+    char far *pagePtr2;  /* Page pointer 2 */
 
     CacheError = 0;
     result = 1;

@@ -4,10 +4,11 @@ extern int far IxCloseGap();
 extern int far IxEraseKey();
 extern int far IxEraseData();
 
+/* Remove a slot and release any unshared key data. Uses IxCloseGap and IxEraseData. */
 void far IxEraseSlot(char far *page, int slot)
 {
-    int offset;
-    int length;
+    int offset;  /* Displacement */
+    int length;  /* Data length */
 
     if ((*(long far *)page) != -1L && slot == -1) {
         if (!(*(int far *)(page + 12))) {

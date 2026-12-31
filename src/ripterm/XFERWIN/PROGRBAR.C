@@ -1,25 +1,27 @@
 /* Redraw the transfer indicator when the percentage changes. */
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern int FilePos, FilePosHi, FileSize, FileSizeHi;
-extern int XferwinValue4, XferFrame;
-extern float ProgressBarTable;
+extern int FilePos, FilePosHi, FileSize, FileSizeHi;  /* Used together in ProgressBar */
+extern int XferwinValue4, XferFrame;  /* Used together in ProgressBar */
+extern float ProgressBarTable;  /* Referenced by ProgressBar */
 extern int far Percent();
 extern void far setfillstyle();
 extern void far line();
 extern void far bar();
 
+/* Local call target for BCC. The object joiner resolves ShadeBox in its own module. */
 void far ShadeBox() {}
 
+/* Redraw the transfer indicator when the percentage changes. */
 void far ProgressBar(Window far *window)
 {
-    int left, right;
-    long width;
-    double fraction;
-    int percent;
+    int left, right;  /* Passed to line, Right */
+    long width;  /* Horizontal extent */
+    double fraction;  /* Fraction */
+    int percent;  /* Result from Percent */
 
     if (!(FileSize | FileSizeHi) || !XferFrame)
         return;

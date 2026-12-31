@@ -2,13 +2,14 @@
 
 #include <string.h>
 
-extern char FullpathTxtText[], FullpathTxtDot[];
+extern char FullpathTxtText[], FullpathTxtDot[];  /* Used together in PathParts */
 
+/* Copy the directory portion of a DOS pathname. Uses strchr and strupr. */
 int PathParts(char *path, char *dir, int size)
 {
-    char *dest = dir;
-    char *colon, *end;
-    int len;
+    char *dest = dir;  /* Destination address */
+    char *colon, *end;  /* Result from strchr, Result from strrchr */
+    int len;  /* Data length */
 
     if ((colon = strchr(path, ':')) != 0)
         path = ++colon;

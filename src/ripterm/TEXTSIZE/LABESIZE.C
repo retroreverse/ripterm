@@ -2,9 +2,10 @@
 
 #include <graphics.h>
 
-extern char TextsizeTxtTilde[];
+extern char TextsizeTxtTilde[];  /* Display text for LabelSize */
 extern int far CountChar(char *, char);
 
+/* Measure a button label without the hot key marks. Calls CountChar. */
 void far LabelSize(char *label, int face, int size, int *height, int *width)
 {
     int w, h;

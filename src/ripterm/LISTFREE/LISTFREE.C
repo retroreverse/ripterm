@@ -2,11 +2,12 @@
 
 extern int far farfree();
 
+/* Release the nodes and optionally their contents. Calls farfree. */
 int far ListFree(char far *list, int dispose)
 {
     int i;
-    char far *node;
-    long next;
+    char far *node;  /* Node */
+    long next;  /* Link to the next entry */
 
     i = 0;
     if (!list || !(*(long far *)(list + 8))) {

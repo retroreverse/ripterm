@@ -3,17 +3,18 @@
 #include <dos.h>
 
 typedef struct {
-    unsigned word, spare;
-    char far *name;
+    unsigned word, spare;  /* Word, Spare */
+    char far *name;  /* Name string */
 } Key;
 
-extern int ScanTable;
-extern Key ShiftTable[], KeyLabels[];
+extern int ScanTable;  /* Referenced by KeyName */
+extern Key ShiftTable[], KeyLabels[];  /* Used together in KeyName */
 
+/* Look up a key with the required shift flags. Return ScanTable. */
 int far KeyName(unsigned long code)
 {
     int i;
-    unsigned long key, flags, required, value, scan;
+    unsigned long key, flags, required, value, scan;  /* Key code, Option bits, Required, Scan code */
 
     ScanTable = -1;
     for (i = 0; i < 240; i++) {

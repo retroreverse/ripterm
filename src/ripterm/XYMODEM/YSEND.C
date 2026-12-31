@@ -5,48 +5,49 @@
 
 #pragma option -a-
 typedef struct {
-    int (far *next)();
-    char info[8], name[128];
-    long size, date;
+    int (far *next)();  /* Next callback */
+    char info[8], name[128];  /* Info, Name string */
+    long size, date;  /* Storage size, Date */
 } FileList;
 
 typedef struct {
-    char info[10];
-    int error;
-    char state[50];
-    long (far *pending)();
-    long (far *read)();
-    long (far *available)();
+    char info[10];  /* Info */
+    int error;  /* Error code */
+    char state[50];  /* State */
+    long (far *pending)();  /* Pending callback */
+    long (far *read)();  /* Read callback */
+    long (far *available)();  /* Available callback */
 } Port;
 
 typedef struct {
-    FileList far *files;
-    char far *name;
-    long block, position, size, date;
-    void far *progress, far *notify;
-    char far *data;
-    FILE far *stream;
-    Port far *port;
-    int escape, result, error, length, check, number;
-    int flags, status, errors, retries;
-    char protocol, sending, strip;
-    long timeout;
-    int type;
-    char crc, spare[15];
+    FileList far *files;  /* Files */
+    char far *name;  /* Name string */
+    long block, position, size, date;  /* Block, Position, Storage size, Date */
+    void far *progress, far *notify;  /* Progress, Notify */
+    char far *data;  /* Payload */
+    FILE far *stream;  /* Stream */
+    Port far *port;  /* Port reference */
+    int escape, result, error, length, check, number;  /* Escape, Return value, Error code, Data length, Check, Entry number */
+    int flags, status, errors, retries;  /* Option bits, Operation status, Errors, Retries */
+    char protocol, sending, strip;  /* Protocol, Sending, Strip */
+    long timeout;  /* Timeout limit */
+    int type;  /* Type code */
+    char crc, spare[15];  /* CRC, Spare */
 } Transfer;
 #pragma option -a.
 
-extern int EscapeKeyCode;
+extern int EscapeKeyCode;  /* Escape key code shared across routines */
 extern void far * far NewFileList();
 extern int far SendBatch();
 
+/* Send y. Calls NewFileList and SendBatch. */
 int far YSend(void far *port, char far *name, void far *progress,
               void far *notify, ...)
 {
-    int listMode, done;
+    int listMode, done;  /* List mode, Done */
     va_list args;
-    int option;
-    int errorsOnly;
+    int option;  /* Result from va_arg */
+    int errorsOnly;  /* Errors only */
     Transfer x;
 
     errorsOnly = 0;

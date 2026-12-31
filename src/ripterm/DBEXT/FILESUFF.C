@@ -3,9 +3,10 @@
 extern int far strcpy();
 extern int far strlen();
 
+/* Determine the file suffix. Calls strlen and strcpy. */
 long far FileSuffix(char far *db, char far *record)
 {
-    char far *cursor;
+    char far *cursor;  /* Passed to strcpy */
 
     cursor = db + (strlen(db)) - 1;
     while ((*(unsigned int *)(char *)&cursor) > (*(unsigned int *)(char

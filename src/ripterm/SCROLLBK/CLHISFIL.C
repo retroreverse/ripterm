@@ -1,8 +1,9 @@
 /* Close history file. */
 
-extern long HistoryFile;
+extern long HistoryFile;  /* History file shared across routines */
 extern int far fclose();
 
+/* Close history file. Calls fclose. */
 int far CloseHistoryFile(void)
 {
     if (HistoryFile) {

@@ -3,9 +3,10 @@
 extern void far delay();
 extern void far SendControl();
 
+/* Pause for half a second at each tilde. Calls SendControl. */
 void far SendDial(char far *dial)
 {
-    char far *start = dial;
+    char far *start = dial;  /* Passed to SendControl */
 
     while (*dial) {
         if (*dial == '~') {

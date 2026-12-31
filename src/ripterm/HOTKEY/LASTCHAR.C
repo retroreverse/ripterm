@@ -1,8 +1,9 @@
 /* Last RIP char. */
 
-extern char far *RipBuffer;
-extern int RipLength;
+extern char far *RipBuffer;  /* RIP buffer shared across routines */
+extern int RipLength;  /* RIP length shared across routines */
 
+/* Check the final character in the RIP input buffer. */
 int far LastRipChar(void)
 {
     if (RipLength > 0) {

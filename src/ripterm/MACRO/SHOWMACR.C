@@ -1,15 +1,18 @@
 /* Show macros. */
 
-extern long MacroTop;
-extern char MacroFlag[];
+extern long MacroTop;  /* Macro top shared across routines */
+extern char MacroFlag[];  /* Macro flag shared across routines */
 
+/* Local call target for BCC. The object joiner resolves MacroLine in its own module. */
 long far MacroLine() { }
+/* Local call target for BCC. The object joiner resolves SetMacroRow in its own module. */
 int far SetMacroRow() { }
 
+/* Show macros. Calls SetMacroRow and MacroLine. */
 void far ShowMacros(void)
 {
     int i;
-    char far *cursor;
+    char far *cursor;  /* Passed to MacroLine */
 
     cursor = (*(char far * *)&MacroTop);
     i = 1;

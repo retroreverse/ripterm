@@ -2,12 +2,13 @@
 
 #include <string.h>
 
-extern char FullpathTxtText4[], FullpathTxtDot2[];
+extern char FullpathTxtText4[], FullpathTxtDot2[];  /* Used together in PathDir */
 
+/* Extract the filename without its extension. Uses strchr and strupr. */
 int PathDir(char *path, char *name, int size)
 {
     char *p;
-    int len;
+    int len;  /* Result from strlen */
 
     if (size < 1)
         return -1;

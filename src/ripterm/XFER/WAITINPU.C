@@ -3,6 +3,7 @@
 extern int far AbortXfer();
 extern int far GetTimed();
 
+/* Wait input. Calls AbortXfer and GetTimed. */
 int far WaitInput(char far *transfer)
 {
     do {

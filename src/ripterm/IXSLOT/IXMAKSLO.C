@@ -1,15 +1,15 @@
 /* Insert a key and make space for its data if needed. */
 
 typedef struct {
-    char far *data;
-    int size;
-    long record;
-    int flags;
-    long child;
+    char far *data;  /* Payload */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int flags;  /* Option bits */
+    long child;  /* Child page reference */
 } Key;
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxOpenGap();
 extern int far IxStoreKey();
 extern int far IxSlotSpace();
@@ -17,14 +17,15 @@ extern int far IxParent();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Insert a key and make space for its data if needed. Uses IxParent and CacheRelease. */
 int far IxMakeSlot(char far *index, Key far *key, char far *page, int slot)
 {
-    int offset;
-    long parentNo;
-    char far *parent;
-    long child;
-    long cache;
-    Key separator;
+    int offset;  /* Displacement */
+    long parentNo;  /* Parent no */
+    char far *parent;  /* Result from CacheRead */
+    long child;  /* Child page reference */
+    long cache;  /* Passed to CacheRead */
+    Key separator;  /* Separator */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     parent = (char far *)0L;

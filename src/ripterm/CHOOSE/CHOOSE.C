@@ -3,21 +3,21 @@
 #include <dos.h>
 
 typedef struct {
-    int left, top, width, height;
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
 } Window;
 
 typedef struct {
-    int left, top, right, bottom;
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
 } Rect;
 
-extern unsigned ChooseValue, ChooseValue2;
-extern int ChooseValue3;
+extern unsigned ChooseValue, ChooseValue2;  /* Used together in Choose */
+extern int ChooseValue3;  /* Shared by Choose and SaveChoice */
 extern void far *(far *AllocHook)();
-extern int MouseInstalled;
-extern int MaxY;
-extern int MaxX;
-extern int EditWidth;
-extern int EditHeight;
+extern int MouseInstalled;  /* Mouse installed shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far bioskey();
 extern int far farfree();
 extern int far line();
@@ -44,33 +44,38 @@ extern int far MaxLabel();
 extern int far CloseWindow();
 extern long far OpenWindow();
 
+/* Local call target for BCC. The object joiner resolves ChoiceAt in its own module. */
 int far ChoiceAt() { }
+/* Local call target for BCC. The object joiner resolves SaveChoice in its own module. */
 int far SaveChoice() { }
+/* Local call target for BCC. The object joiner resolves ChoiceKeys in its own module. */
 int far ChoiceKeys() { }
+/* Local call target for BCC. The object joiner resolves FindChoice in its own module. */
 int far FindChoice(int count, char far *keys, char key) { }
 
+/* Display a list and return the selection or a cancellation. */
 int far Choose(int left, int top, int count, char far * far *labels,
                char far *title, int initial, int help)
 {
-    int choice;
-    int key;
-    int scan;
-    int width;
-    int height;
-    int outerW;
-    int outerH;
+    int choice;  /* Passed to SaveChoice */
+    int key;  /* Result from bioskey */
+    int scan;  /* Scan code */
+    int width;  /* Result from MaxLabel */
+    int height;  /* Vertical extent */
+    int outerW;  /* Outer w */
+    int outerH;  /* Outer h */
     int x;
     int y;
-    int mx;
-    int my;
-    int saveX;
-    int saveY;
-    int hot;
-    int keyed;
-    int titleWidth;
-    Window far *window;
-    Rect far *rect;
-    char far *keys;
+    int mx;  /* Passed to GetMouse */
+    int my;  /* My */
+    int saveX;  /* Passed to MoveMouse */
+    int saveY;  /* Save y */
+    int hot;  /* Result from ChoiceAt */
+    int keyed;  /* Result from ChoiceKeys */
+    int titleWidth;  /* Result from strlen */
+    Window far *window;  /* Result from OpenWindow */
+    Rect far *rect;  /* Result from AllocHook */
+    char far *keys;  /* Result from AllocHook */
 
     choice = -1;
     keys = 0;

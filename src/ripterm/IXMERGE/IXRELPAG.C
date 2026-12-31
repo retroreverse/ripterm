@@ -3,9 +3,10 @@
 extern int far IxUnlink();
 extern int far IxFreePage();
 
+/* Release index page. Calls IxUnlink and IxFreePage. */
 int far IxReleasePage(char far *index, long page, char far *key)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Address of the index page */
 
     pagePtr = (*(char far * far *)(index + 4));
     if ((*(long far *)key) == (-1L)) {

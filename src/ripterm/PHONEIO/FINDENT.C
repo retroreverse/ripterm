@@ -1,13 +1,13 @@
 /* Find entry. */
 
-extern long HostBuffer;
-extern char Marked[];
-extern char PhoneRowState[];
-extern char PhoneioTxtOneMomentPlease[];
-extern char PhoneioTxtEnterTextSearch[];
-extern char PhoneioTxtSearching[];
-extern char PhoneioTxtTextNotFound[];
-extern char PhoneEntry[];
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern char Marked[];  /* Marked shared across routines */
+extern char PhoneRowState[];  /* Phone row state shared across routines */
+extern char PhoneioTxtOneMomentPlease[];  /* Display text for CopyEntries */
+extern char PhoneioTxtEnterTextSearch[];  /* Display text for FindEntry */
+extern char PhoneioTxtSearching[];  /* Display text for FindEntry */
+extern char PhoneioTxtTextNotFound[];  /* Display text for FindEntry */
+extern char PhoneEntry[];  /* Phone entry shared across routines */
 extern int far movmem();
 extern int far setmem(char far *, int, char);
 extern int far sprintf();
@@ -17,17 +17,20 @@ extern long far Notice();
 extern int far CloseWindow();
 extern int far ReadEntry();
 
+/* Local call target for BCC. The object joiner resolves SearchEntry in its own module. */
 int far SearchEntry() { }
+/* Local call target for BCC. The object joiner resolves PositionEntry in its own module. */
 int far PositionEntry() { }
 
+/* Find entry. Uses Prompt and PositionEntry. */
 void far FindEntry(long window)
 {
     int i, j;
-    long offset;
+    long offset;  /* Result from Notice */
     int temp;
-    char far *cursor;
-    char buf[100];
-    char buf2[26];
+    char far *cursor;  /* Current position */
+    char buf[100];  /* Passed to setmem */
+    char buf2[26];  /* Buffer 2 */
 
     i = 0;
     temp = 0;

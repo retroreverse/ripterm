@@ -1,15 +1,17 @@
 /* List apps. */
 
-extern char App123456789012345678Ptr[];
-extern char AppFmtCantReadApplicatio[];
-extern char AppFmtApplicationD[];
-extern char AppRecord[];
+extern char App123456789012345678Ptr[];  /* App123456789012345678 pointer shared across routines */
+extern char AppFmtCantReadApplicatio[];  /* Format template for EditApps */
+extern char AppFmtApplicationD[];  /* Format template for ListApps */
+extern char AppRecord[];  /* App record shared across routines */
 extern int far sprintf();
 extern int far strcpy();
 extern int far Message();
 
+/* Local call target for BCC. The object joiner resolves ReadApp in its own module. */
 int far ReadApp() { }
 
+/* List apps. Calls ReadApp and Message. */
 int far ListApps(int value)
 {
     int i;

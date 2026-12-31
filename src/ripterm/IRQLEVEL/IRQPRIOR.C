@@ -2,6 +2,7 @@
 
 extern int far PortOut();
 
+/* Set the lowest priority on the interrupt controller. Calls PortOut. */
 int far IrqPriority(int irq)
 {
     if (irq < 0 || irq > 7) {

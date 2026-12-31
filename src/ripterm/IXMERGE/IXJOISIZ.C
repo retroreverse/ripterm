@@ -1,20 +1,21 @@
 /* Allow for shared keys when joining two pages. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxKeyOffset();
 extern int far IxParent();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle join size in the index tree. Uses CacheRead and IxParent. */
 int far IxJoinSize(char far *index, long number, long next, char far *change)
 {
-    int left, right;
-    char far *page;
-    char far *other;
-    long parentNo;
-    char far *parent;
-    long cache;
+    int left, right;  /* Result from IxKeyOffset */
+    char far *page;  /* Result from CacheRead */
+    char far *other;  /* Result from CacheRead */
+    long parentNo;  /* Parent no */
+    char far *parent;  /* Result from CacheRead */
+    long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     if (!(page = (char far *)CacheRead(cache, number))) {

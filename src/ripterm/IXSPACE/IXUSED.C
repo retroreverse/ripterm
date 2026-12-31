@@ -1,5 +1,6 @@
 /* Index used. */
 
+/* Handle used in the index tree. Called by IxDeletePage and IxFreeSpace. */
 int far IxUsed(char far *index, char far *page)
 {
     int value;

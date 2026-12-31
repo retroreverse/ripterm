@@ -1,25 +1,26 @@
 /* Format entry. */
 
-extern char PhoneDetail;
-extern char far *MessageBuf;
-extern int FirstEntry;
-extern char PhoneValue2[];
-extern char PhoneFmtD[];
-extern char FormatEntryValue[];
-extern char PhoneTxtBlank[];
-extern char PhoneFmt3D2020S1515S6LdDCD[];
-extern char PhoneFmt3D2020SCalls3Ld2S2[];
-extern char PhoneFmt2D[];
-extern char PhoneFmt02D[];
-extern char PhoneTxtMod[];
-extern char PhoneTxtSer[];
-extern long WorkBuf;
+extern char PhoneDetail;  /* Phone detail shared across routines */
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern int FirstEntry;  /* First entry shared across routines */
+extern char PhoneValue2[];  /* Shared by AllocRows and FormatEntry */
+extern char PhoneFmtD[];  /* Format template for FormatEntry */
+extern char FormatEntryValue[];  /* Referenced by FormatEntry */
+extern char PhoneTxtBlank[];  /* Display text for FormatEntry */
+extern char PhoneFmt3D2020S1515S6LdDCD[];  /* Format template for FormatEntry */
+extern char PhoneFmt3D2020SCalls3Ld2S2[];  /* Format template for FormatEntry */
+extern char PhoneFmt2D[];  /* Format template for FormatEntry */
+extern char PhoneFmt02D[];  /* Format template for FormatEntry */
+extern char PhoneTxtMod[];  /* Display text for FormatEntry */
+extern char PhoneTxtSer[];  /* Display text for FormatEntry */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far setmem(char far *, int, char);
 extern int far sprintf();
 extern int far strncpy();
 extern int far strupr();
 extern long far Format();
 
+/* Format entry. Calls Format. */
 void far FormatEntry(int entry, char far *slot)
 {
     if ((*(int far *)(slot + 76))) {

@@ -1,9 +1,10 @@
 /* Count unread characters across the end of the ring. */
 
+/* Count unread characters across the end of the ring. */
 long far RxCount(char far *port)
 {
-    int count;
-    char far *uart;
+    int count;  /* Element count */
+    char far *uart;  /* Serial controller state */
 
     uart = (*(char far * far *)port);
     count = (*(int far *)(uart + 12));

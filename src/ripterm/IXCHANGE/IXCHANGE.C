@@ -1,68 +1,69 @@
 /* Replace an index key and restore the sort order. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, next, prev;
-    int count, used;
+    long child, next, prev;  /* Child page reference, Link to the next entry, Link to the preceding entry */
+    int count, used;  /* Element count, Used */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slot;
 } Page;
 
 typedef struct {
-    int size;
-    long root;
-    char header[26];
-    void *file;
+    int size;  /* Storage size */
+    long root;  /* Root */
+    char header[26];  /* Header */
+    void *file;  /* File reference */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *owner;
-    int (far *compare)(char *, int, char *, int);
-    int flags;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *owner;  /* Owner */
+    int (far *compare)(char *, int, char *, int);  /* Compare callback */
+    int flags;  /* Option bits */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *far CacheRead(void *, long);
 extern int far CacheRelease(void *, Page *);
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
-    int flags;
-    long child;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int flags;  /* Option bits */
+    long child;  /* Child page reference */
 } Key;
 
-extern int IxOperation;
+extern int IxOperation;  /* Index operation shared across routines */
 extern int far IxValid(), far IxValidFile(), far IxKeyFits();
 extern int far IxCompareRecord(), far IxCheckKey(), far IxStep();
 extern int far IxKeySpace(), far IxSpaceNeeded(), far CacheWrite();
 extern int far IxDropKey(), far IxPutKey(), far IxDelete(), far IxAdd();
 
+/* Replace an index key and restore the sort order. Uses IxValid and CacheWrite. */
 int far IxChange(Index *index, char *old, int len, long record,
                  char *text, int size, long replacement, int flags)
 {
-    long from;
-    int first;
-    long to;
-    int slot;
-    Page *page;
-    void *file;
-    Key key;
+    long from;  /* From */
+    int first;  /* First */
+    long to;  /* To */
+    int slot;  /* Slot number */
+    Page *page;  /* Result from CacheRead */
+    void *file;  /* Passed to CacheRead */
+    Key key;  /* Key code */
 
     file = index->owner->file;
     IxOperation = 16;

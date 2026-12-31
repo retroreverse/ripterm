@@ -2,9 +2,10 @@
 
 extern int ZGetChar(void *);
 
+/* Read a pair of hexadecimal digits. Calls ZGetChar. */
 int ZReadHex(void *xfer)
 {
-    int ch, value;
+    int ch, value;  /* Result from ZGetChar */
 
     ch = ZGetChar(xfer);
     if (ch >= '0' && ch <= '9')

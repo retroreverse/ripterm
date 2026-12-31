@@ -3,11 +3,12 @@
 #include <string.h>
 #include <dir.h>
 
+/* Supply the current drive for an empty drive name. Uses strlen and getdisk. */
 int CurrentDrive(char *drive, char *out, register int size)
 {
-    char *dest;
-    int disk;
-    int len;
+    char *dest;  /* Destination address */
+    int disk;  /* Result from getdisk */
+    int len;  /* Result from strlen */
 
     if (size < 3)
         return -1;

@@ -2,6 +2,7 @@
 
 extern int far IxKeyOffset();
 
+/* Join index offsets. Calls IxKeyOffset. */
 void far IxJoinOffsets(long index, char far *page, char far *key, int slot)
 {
     int value, j;

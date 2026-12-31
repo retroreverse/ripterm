@@ -1,8 +1,9 @@
 /* Size panes. */
 
-extern long PaneSize;
+extern long PaneSize;  /* Pane size shared across routines */
 extern int far imagesize();
 
+/* Determine the size panes. Calls imagesize. */
 int far SizePanes(char far *window)
 {
     int i;

@@ -1,11 +1,12 @@
 /* ASCII poll. */
 
-extern char far *ComPort;
-extern int RipFile;
+extern char far *ComPort;  /* Com port shared across routines */
+extern int RipFile;  /* RIP file shared across routines */
 extern int far ShowCaret();
 extern int far TermChar(char);
 extern int far RipInput(char);
 
+/* Poll ASCII. Uses RipInput and ShowCaret. */
 int far AsciiPoll(void)
 {
     int i;

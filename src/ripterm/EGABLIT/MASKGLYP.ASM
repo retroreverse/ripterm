@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _MaskGlyph
+; Apply the glyph mask to the destination pixels.
 _MaskGlyph label far
     push     bp
     mov      bp, sp

@@ -2,10 +2,11 @@
 
 #include <dos.h>
 
-extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;
-extern unsigned HistoryPos, HistoryPosSeg;
-extern int HistoryRows;
+extern unsigned HistoryList, HistoryCountHi, HistoryHead, HistoryHeadSeg;  /* Used together in FindAgain */
+extern unsigned HistoryPos, HistoryPosSeg;  /* Used together in FindAgain */
+extern int HistoryRows;  /* History rows shared across routines */
 
+/* Go to the first screen of scrollback. */
 int far HistoryTop(void)
 {
     _AX = HistoryHeadSeg;

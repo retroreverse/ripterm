@@ -1,10 +1,11 @@
 /* Menu at. */
 
-extern char MenuLeft[];
-extern char MenuTop[];
-extern char MenuRight[];
-extern char MenuBottom[];
+extern char MenuLeft[];  /* Menu left shared across routines */
+extern char MenuTop[];  /* Shared by MenuAt and CountLines */
+extern char MenuRight[];  /* Menu right shared across routines */
+extern char MenuBottom[];  /* Shared by MenuAt and CountLines */
 
+/* Determine the menu at. Called by MouseMenu. */
 int far MenuAt(int x, int y)
 {
     int i;

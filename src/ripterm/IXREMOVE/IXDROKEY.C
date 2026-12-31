@@ -1,11 +1,12 @@
 /* Index drop key. */
 
-extern long IxHandles;
+extern long IxHandles;  /* Index handles shared across routines */
 extern int far IxEraseSlot();
 
+/* Drop index key. Calls IxEraseSlot. */
 void far IxDropKey(char far *index, long page, char far *key, int slot)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Address of the index page */
 
     IxEraseSlot(key, slot);
     if ((*(long far *)key) == (-1L)) {

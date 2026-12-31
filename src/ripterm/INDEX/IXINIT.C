@@ -1,13 +1,14 @@
 /* Index init. */
 
-extern long IxCache;
-extern int PageSize;
-extern int BufferCount;
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern long IxCache;  /* Index cache shared across routines */
+extern int PageSize;  /* Page size shared across routines */
+extern int BufferCount;  /* Buffer count shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern long far CacheInit();
 
+/* Initialize index. Calls CacheInit. */
 int far IxInit(int index, int page)
 {
     IxOperation = 1;

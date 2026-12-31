@@ -1,5 +1,6 @@
 /* Dialog callback. */
 
+/* Determine the dialog hook. */
 int far DialogHook(long data, long value)
 {
     if (data) ;

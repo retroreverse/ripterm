@@ -1,16 +1,17 @@
 /* Index delete. */
 
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxRemove();
 extern int far IxValidFile();
 extern int far IxValid();
 
+/* Delete index. Uses IxValid and IxRemove. */
 int far IxDelete(char far *index, long page, int key, long slot)
 {
-    int result;
-    char buf[16];
+    int result;  /* Result from IxRemove */
+    char buf[16];  /* Working buffer */
 
     IxOperation = 15;
     if (!(IxValid(index)) || !(IxValidFile((*(long far *)(index + 4))))) {

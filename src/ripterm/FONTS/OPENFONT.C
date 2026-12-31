@@ -1,13 +1,13 @@
 /* Open fonts. */
 
-extern long FontData;
-extern int FontHandle;
-extern int FontCount;
-extern char FontsFmtCantSFontFileS[];
-extern char FontsTxtOpen[];
-extern char FontsTxtRead[];
-extern char OpenFontsData[];
-extern char _streams[];
+extern long FontData;  /* Font data shared across routines */
+extern int FontHandle;  /* Font handle shared across routines */
+extern int FontCount;  /* Shared by FindFont and OpenFonts */
+extern char FontsFmtCantSFontFileS[];  /* Format template for OpenFonts */
+extern char FontsTxtOpen[];  /* Display text for OpenFonts */
+extern char FontsTxtRead[];  /* Display text for OpenFonts */
+extern char OpenFontsData[];  /* Referenced by OpenFonts */
+extern char _streams[];  /* Streams shared across routines */
 extern int far close();
 extern int far farfree();
 extern int far fprintf();
@@ -16,12 +16,13 @@ extern int far open();
 extern int far strcmp();
 extern int far read();
 
+/* Open fonts. Uses open and farfree. */
 long far OpenFonts(long data)
 {
-    int value;
-    long result;
+    int value;  /* Result from open */
+    long result;  /* Result from malloc */
     int temp;
-    char buf[24];
+    char buf[24];  /* Passed to strcmp */
 
     FontData = 0L;
     FontCount = 0;

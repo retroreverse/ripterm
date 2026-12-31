@@ -1,16 +1,17 @@
 /* Compute the space occupied by the keys on a page. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxEntrySize();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle room in the index tree. Uses CacheRead and CacheRelease. */
 int far IxRoom(char far *index, long number)
 {
-    int count;
-    char far *page;
-    long cache;
+    int count;  /* Result from IxEntrySize */
+    char far *page;  /* Result from CacheRead */
+    long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     if (!(page = (char far *)CacheRead(cache, number))) {

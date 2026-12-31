@@ -1,13 +1,13 @@
 /* Error display and exit prompt. */
 
-extern int GraphicsMode;
-extern char ErrorBoxData[];
-extern char ErrorFmtS[];
-extern char ErrorFmtC[];
-extern char ErrorTxtError[];
-extern char ErrorTxtText[];
-extern char ErrorTxtHitAnyKeyQuit[];
-extern char _streams[];
+extern int GraphicsMode;  /* Graphics mode shared across routines */
+extern char ErrorBoxData[];  /* Referenced by ErrorBox */
+extern char ErrorFmtS[];  /* Format template for ErrorBox */
+extern char ErrorFmtC[];  /* Format template for ErrorBox */
+extern char ErrorTxtError[];  /* Display text for ErrorBox */
+extern char ErrorTxtText[];  /* Display text for ErrorBox */
+extern char ErrorTxtHitAnyKeyQuit[];  /* Display text for ErrorBox */
+extern char _streams[];  /* Streams shared across routines */
 extern int far cprintf();
 extern int far fprintf();
 extern int far getch();
@@ -16,11 +16,12 @@ extern int far textcolor();
 extern int far vsprintf();
 extern int far Message();
 
+/* Error display and exit prompt. Calls Message. */
 void far ErrorBox(long data, int count)
 {
-    char far *cursor;
-    char buf[80];
-    char buf2[80];
+    char far *cursor;  /* Current position */
+    char buf[80];  /* Passed to sprintf */
+    char buf2[80];  /* Passed to vsprintf */
 
     cursor = (char far *)&count;
     vsprintf(buf2, data, cursor);

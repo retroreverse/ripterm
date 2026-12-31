@@ -2,40 +2,40 @@
 
 #pragma option -a-
 typedef struct {
-    int (far *next)();
-    char info[144];
-    int year, month, day, hour, minute, second;
+    int (far *next)();  /* Next callback */
+    char info[144];  /* Info */
+    int year, month, day, hour, minute, second;  /* Year, Month, Day, Hour, Minute, Second */
 } FileList;
 
 typedef struct {
-    FileList far *files;
-    char far *name;
-    long packet, position, size, date;
-    void far *progress, far *notify;
-    char far *input, far *output;
-    void far *port;
-    int escape, result, error, length, block, sequence;
-    int flags;
-    char state[4];
-    int retries;
-    char protocol, sending, batch;
-    int limit, quoting, attributes;
-    char timeout, padding, pad, eol, control, requested;
-    char prefix, repeat, offered, repeatChar, capabilities;
-    char spare[6];
+    FileList far *files;  /* Files */
+    char far *name;  /* Name string */
+    long packet, position, size, date;  /* Packet, Position, Storage size, Date */
+    void far *progress, far *notify;  /* Progress, Notify */
+    char far *input, far *output;  /* Input buffer, Output buffer */
+    void far *port;  /* Port reference */
+    int escape, result, error, length, block, sequence;  /* Escape, Return value, Error code, Data length, Block, Sequence */
+    int flags;  /* Option bits */
+    char state[4];  /* State */
+    int retries;  /* Retries */
+    char protocol, sending, batch;  /* Protocol, Sending, Batch */
+    int limit, quoting, attributes;  /* Upper bound, Quoting, Attributes */
+    char timeout, padding, pad, eol, control, requested;  /* Timeout limit, Padding, Layout padding, End of line, Control, Requested */
+    char prefix, repeat, offered, repeatChar, capabilities;  /* Prefix, Repeat, Offered, Repeat character, Capabilities */
+    char spare[6];  /* Spare */
 } Transfer;
 #pragma option -a.
 
-extern char KEmpty[];
-extern char KTxtFunnyPacket[];
-extern char KTxtProtocolError[];
-extern char KTxtAbortedFromRemoteE[];
-extern char KTxtReceivedDuplicateF[];
-extern char KTxtClosingFile[];
-extern char KTxtTimeoutWaitingData[];
-extern char KTxtReceivedAnPacket[];
-extern char KFmtReceivedBlockLd[];
-extern char KTxtReceivedDuplicateD[];
+extern char KEmpty[];  /* K empty shared across routines */
+extern char KTxtFunnyPacket[];  /* Display text for KExchange */
+extern char KTxtProtocolError[];  /* Display text for KReceiveData */
+extern char KTxtAbortedFromRemoteE[];  /* Display text for KExchange */
+extern char KTxtReceivedDuplicateF[];  /* Display text for KReceiveData */
+extern char KTxtClosingFile[];  /* Display text for KReceiveData */
+extern char KTxtTimeoutWaitingData[];  /* Display text for KReceiveData */
+extern char KTxtReceivedAnPacket[];  /* Display text for KReceiveData */
+extern char KFmtReceivedBlockLd[];  /* Format template for KReceiveData */
+extern char KTxtReceivedDuplicateD[];  /* Display text for KReceiveData */
 extern int far XferLog();
 extern int far CloseStamped();
 extern int far KAck();
@@ -46,11 +46,13 @@ extern char far KGetPacket();
 extern int far KRetry();
 extern int far KError();
 
+/* Local call target for BCC. The object joiner resolves KAttributes in its own module. */
 int far KAttributes() { }
 
+/* Acknowledge incoming Kermit data and attribute packets. Uses KGetPacket and KWriteData. */
 int far KReceiveData(Transfer far *x)
 {
-    int type;
+    int type;  /* Result from KGetPacket */
 
     for (;;) {
         type = KGetPacket(x);

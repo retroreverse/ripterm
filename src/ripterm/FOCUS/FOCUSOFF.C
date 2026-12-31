@@ -1,14 +1,16 @@
 /* Focus off. */
 
-extern unsigned char ButtonCount;
-extern char ButtonFocus;
-extern char FocusShown;
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char ButtonFocus;  /* Button focus shared across routines */
+extern char FocusShown;  /* Focus shown shared across routines */
 extern int far setlinestyle();
 extern int far setwritemode();
 extern int far ApplyPen();
 
+/* Local call target for BCC. The object joiner resolves FocusRect in its own module. */
 int far FocusRect() { }
 
+/* Handle focus off. Calls FocusRect and ApplyPen. */
 void far FocusOff(int x)
 {
     if (ButtonCount > 0) {

@@ -1,14 +1,15 @@
 /* Last leaf position. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle tail in the index tree. Calls CacheRead and CacheRelease. */
 int far IxTail(char far *index)
 {
-    char far *file;
-    char far *page;
+    char far *file;  /* File reference */
+    char far *page;  /* Result from CacheRead */
 
     file = (*(char far * far *)(index + 4));
     if (!(*(long far *)(file + 2))) {

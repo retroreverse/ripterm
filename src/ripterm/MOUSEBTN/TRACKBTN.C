@@ -1,19 +1,19 @@
 /* Highlight a mouse region until the left button comes up. */
 
 typedef struct {
-    int left, top, right, bottom;
-    unsigned flags;
-    int invert, style;
-    char icon, type;
-    int group;
-    char down, label[38];
-    unsigned options;
-    char extra[13];
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
+    unsigned flags;  /* Option bits */
+    int invert, style;  /* Invert, Style */
+    char icon, type;  /* Icon, Type code */
+    int group;  /* Group */
+    char down, label[38];  /* Down, Label */
+    unsigned options;  /* Options */
+    char extra[13];  /* Extra */
 } MouseButton;
 
-extern MouseButton *Buttons;
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;
-extern unsigned WorkBuf, WorkSeg;
+extern MouseButton *Buttons;  /* Buttons shared across routines */
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom, MaxX, MaxY;  /* Used together in AutoZmodem */
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
 extern void far GetImage(), far putimage(), far setviewport();
 extern void far ShowMouse(void), far HideMouse(void);
 extern int far LeftButton(void);
@@ -25,9 +25,10 @@ extern int far LeftButton(void);
 
 extern unsigned far imagesize(int, int, int, int);
 
+/* Highlight a mouse region until the left button comes up. Called by ClickButton. */
 void far TrackButton(int button)
 {
-    int size;
+    int size;  /* Result from imagesize */
 
     if (ViewBottom != MaxY || ViewTop || ViewLeft || ViewRight != MaxX)
         setviewport(ViewLeft = 0, ViewTop = 0,

@@ -2,6 +2,7 @@
 
 extern int far PutTimed();
 
+/* Send acknowledgment. Calls PutTimed. */
 int far SendAck(char far *transfer)
 {
     if ((PutTimed(transfer, 6)) >= 0) {

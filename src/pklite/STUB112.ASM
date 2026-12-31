@@ -32,7 +32,7 @@ NOMEM:  mov     ah,9
         mov     dx,OFFSET MSG
         int     21h
         int     20h
-MSG     DB      'Not enough memory$'
+MSG     DB      'Not enough memory$'  ; Loader memory failure message
 
 ; ---- move the packed data up under this code, last byte first
 UNPACK: std
@@ -239,9 +239,9 @@ START:  lodsw
         mov     si,ax
         mov     di,ax
         retf
-LENTAB  DB      3,0,2,10,4,5,0,0,0,0,0,0,6,7,8,9
-OFFTAB  DB      1,2,0,0,3,4,5,6,0,0,0,0,0,0,0,0,7,8,9,10,11,12,13
-UNPEND  LABEL   BYTE
+LENTAB  DB      3,0,2,10,4,5,0,0,0,0,0,0,6,7,8,9  ; Match length decoding table
+OFFTAB  DB      1,2,0,0,3,4,5,6,0,0,0,0,0,0,0,0,7,8,9,10,11,12,13  ; Back reference offset decoding table
+UNPEND  LABEL   BYTE  ; Unpend
         ORG     100h+1D0h-1                     ; the packed data starts on a paragraph
         DB      0
 CODE    ENDS

@@ -3,21 +3,22 @@
 #pragma option -a-
 
 typedef struct {
-    int left, top, right, bottom;
-    int flags;
-    char style[6];
-    int group;
-    char text[37];
-    int selected;
-    char action[15];
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
+    int flags;  /* Option bits */
+    char style[6];  /* Style */
+    int group;  /* Group */
+    char text[37];  /* Text buffer */
+    int selected;  /* Selected */
+    char action[15];  /* Action code */
 } Button;
 
-extern Button *Buttons;
-extern unsigned char ButtonCount;
+extern Button *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
 
+/* Count selected buttons in a group. Called by Terminal. */
 int ButtonAt(int group)
 {
-    int count = 0;
+    int count = 0;  /* Value returned to the caller */
     int i;
 
     if (group > 36)

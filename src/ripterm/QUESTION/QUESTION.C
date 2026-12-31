@@ -2,8 +2,8 @@
 
 #include "RIPTYPES.H"
 
-extern int EditWidth;
-extern int EditHeight;
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far bioskey();
 extern int far outtextxy();
 extern int far setcolor();
@@ -21,29 +21,30 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern int far CloseWindow();
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 extern Window far *OpenWindow();
 extern int far DoDialog();
 extern int far ShowButtons();
 extern int far LabelSize();
 
+/* Offer two replies and wait for a key or a mouse click. Uses LabelSize and CloseWindow. */
 int far Question(int x, int y, char far *prompt, char far *first,
                  char far *second, char firstKey, char secondKey, int choice,
                  int help)
 {
-    int length, width, answer, gap, labelX, key;
-    Window far *window;
-    int height;
-    int mouseX, mouseY;
-    int left;
-    int right;
-    int firstWidth;
-    int secondWidth;
-    int pressed;
-    int top;
-    int labelWidth;
-    DialogButton buttons[2];
+    int length, width, answer, gap, labelX, key;  /* length, width, answer, gap, label x, key */
+    Window far *window;  /* Result from OpenWindow */
+    int height;  /* Vertical extent */
+    int mouseX, mouseY;  /* Passed to GetMouse, Mouse y */
+    int left;  /* Left */
+    int right;  /* Right */
+    int firstWidth;  /* First width */
+    int secondWidth;  /* Second width */
+    int pressed;  /* Pressed */
+    int top;  /* Top */
+    int labelWidth;  /* Result from textwidth */
+    DialogButton buttons[2];  /* Buttons */
 
     setmem((char far *)buttons, sizeof(buttons), (char)0);
     LabelSize(first, 0, 1, 0L, (char far *)&firstWidth);

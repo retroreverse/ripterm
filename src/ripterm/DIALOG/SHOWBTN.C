@@ -5,32 +5,32 @@
 #pragma option -a-
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
 typedef struct {
-    int x, y, flags;
-    int far *normal;
-    int far *pressed;
-    int face, size;
-    char far *label;
-    int limit;
-    char far *text;
-    char down, latch, color, active;
-    void (far *action)();
-    unsigned char scan;
-    int enter, edit, help;
-    char spare[5];
-    int height, width;
-    int (far *check)();
+    int x, y, flags;  /* Horizontal and vertical position */
+    int far *normal;  /* Normal */
+    int far *pressed;  /* Pressed */
+    int face, size;  /* Face, Storage size */
+    char far *label;  /* Label */
+    int limit;  /* Upper bound */
+    char far *text;  /* Text buffer */
+    char down, latch, color, active;  /* Down, Latch, Display color, Active */
+    void (far *action)();  /* Action callback */
+    unsigned char scan;  /* Scan code */
+    int enter, edit, help;  /* Enter, Edit, Help */
+    char spare[5];  /* Spare */
+    int height, width;  /* Vertical extent, Horizontal extent */
+    int (far *check)();  /* Check callback */
 } DlgButton;
 
 #pragma option -a.
 
-extern char DialogTxtTilde[];
-extern char DialogFmtNothingShowButtonD[];
-extern char DialogTxtThereNothingShow[];
-extern int HotlabelValue2, HotlabelValue;
+extern char DialogTxtTilde[];  /* Display text for ShowButton */
+extern char DialogFmtNothingShowButtonD[];  /* Format template for ShowButton */
+extern char DialogTxtThereNothingShow[];  /* Display text for ShowButton */
+extern int HotlabelValue2, HotlabelValue;  /* Used together in DrawLabel */
 extern void far LabelColors();
 extern void far DrawLabel();
 extern void far PlainLabel();
@@ -49,13 +49,15 @@ extern void far settextstyle();
 extern int far textheight();
 extern int far textwidth();
 
+/* Local call target for BCC. The object joiner resolves ButtonRect in its own module. */
 void far ButtonRect() {}
 
+/* Draw a dialog button, icon control, text field, or static label. */
 void far ShowButton(Window far *win, int index, DlgButton far *buttons)
 {
-    int tx1, ty1, tx2, ty2;
-    int bx, by, rx, ry, imgH, th;
-    int lw, dy;
+    int tx1, ty1, tx2, ty2;  /* Transmit 1, Ty 1, Transmit 2, Ty 2 */
+    int bx, by, rx, ry, imgH, th;  /* Passed to putimage, By, Receive, Ry, Img h, Result from textheight */
+    int lw, dy;  /* Result from textwidth, Passed to abs */
 
     ButtonRect(index, win->x, win->y, win->x + win->width - 1,
                win->y + win->height - 1, &bx, &by, buttons);

@@ -5,43 +5,46 @@
 #pragma option -a-
 
 typedef struct {
-    char head[12];
-    char name[128];
-    long size;
+    char head[12];  /* Queue head */
+    char name[128];  /* Name string */
+    long size;  /* Storage size */
 } FileItem;
 
 typedef struct {
-    FileItem far *item;
-    char far *name;
-    char pad1[4];
-    long offset;
-    long size;
-    char pad2[16];
-    FILE far *fp;
-    char pad3[6];
-    int count;
-    int error;
-    char pad4[14];
-    char protocol;
-    char sending;
-    char pad5[19];
-    int resume;
+    FileItem far *item;  /* Item */
+    char far *name;  /* Name string */
+    char pad1[4];  /* Layout padding */
+    long offset;  /* Displacement */
+    long size;  /* Storage size */
+    char pad2[16];  /* Layout padding */
+    FILE far *fp;  /* Open stream */
+    char pad3[6];  /* Layout padding */
+    int count;  /* Element count */
+    int error;  /* Error code */
+    char pad4[14];  /* Layout padding */
+    char protocol;  /* Protocol */
+    char sending;  /* Sending */
+    char pad5[19];  /* Layout padding */
+    int resume;  /* Resume */
 } XferState;
 
 #pragma option -a.
 
-extern char XferFmtOpeningFileS[];
-extern char XferTxtRb[];
-extern char XferTxtAb[];
-extern char XferTxtWb[];
-extern char XferFmtResumingAtOffsetLd[];
-extern char XferTxtFailedOpenFile[];
+extern char XferFmtOpeningFileS[];  /* Format template for OpenXferFile */
+extern char XferTxtRb[];  /* Display text for OpenXferFile */
+extern char XferTxtAb[];  /* Display text for OpenXferFile */
+extern char XferTxtWb[];  /* Display text for OpenXferFile */
+extern char XferFmtResumingAtOffsetLd[];  /* Format template for OpenXferFile */
+extern char XferTxtFailedOpenFile[];  /* Display text for OpenXferFile */
 extern FILE far *(far *FileOpenHook)();
 extern int far AbortXfer();
 
+/* Local call target for BCC. The object joiner resolves XferLog in its own module. */
 void far XferLog() {}
+/* Local call target for BCC. The object joiner resolves EndXfer in its own module. */
 void far EndXfer() {}
 
+/* Open the current transfer file for reading or writing. Uses XferLog and EndXfer. */
 int far OpenXferFile(XferState far *xf)
 {
     xf->offset = 0L;

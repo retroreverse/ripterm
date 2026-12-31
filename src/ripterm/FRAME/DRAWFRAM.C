@@ -3,6 +3,7 @@
 extern int far RaiseEdge();
 extern int far SunkenRim();
 
+/* Draw frame. Calls RaiseEdge and SunkenRim. */
 void far DrawFrame(long start, long corner, int width, int height)
 {
     RaiseEdge(start, corner, width, height);

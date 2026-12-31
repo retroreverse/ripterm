@@ -1,17 +1,17 @@
 /* Capture. */
 
-extern long CaptureBuf;
-extern char far *MenuItems;
-extern long MessageBuf;
-extern long LogFile;
-extern char CaptureTxtBlank[];
-extern char CaptureTxtCaptureTextWhatLog[];
-extern char CaptureTxtFilenamesCannotCon[];
-extern char CaptureTxtInvalidFilename[];
-extern char CaptureTxtText[];
-extern char CaptureTxtCannotOpenLogFile[];
-extern char CaptureData[];
-extern char LogName[];
+extern long CaptureBuf;  /* Working buffer used by Capture */
+extern char far *MenuItems;  /* Menu items shared across routines */
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern long LogFile;  /* Log file shared across routines */
+extern char CaptureTxtBlank[];  /* Display text for Capture */
+extern char CaptureTxtCaptureTextWhatLog[];  /* Display text for Capture */
+extern char CaptureTxtFilenamesCannotCon[];  /* Display text for Capture */
+extern char CaptureTxtInvalidFilename[];  /* Display text for Capture */
+extern char CaptureTxtText[];  /* Display text for Capture */
+extern char CaptureTxtCannotOpenLogFile[];  /* Display text for Capture */
+extern char CaptureData[];  /* Referenced by Capture */
+extern char LogName[];  /* Shared by Capture and StatusText */
 extern long far fopen();
 extern int far strcpy();
 extern long far strstr();
@@ -24,8 +24,10 @@ extern int far fnsplit();
 extern int far Message();
 extern int far Prompt();
 
+/* Local call target for BCC. The object joiner resolves PauseLog in its own module. */
 int far PauseLog() { }
 
+/* Handle capture. Uses PauseLog and DrawStatus. */
 void far Capture(void)
 {
     if (LogFile) {

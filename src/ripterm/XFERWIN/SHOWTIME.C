@@ -3,13 +3,13 @@
 #include <dos.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern unsigned XferWindow, XferArea;
-extern unsigned XferwinValue, FilePos, FileSize;
-extern int XferwinValue2, FilePosHi, FileSizeHi;
-extern char XferwinFmt02D22D[], XferwinFmt02D02D22D[];
+extern unsigned XferWindow, XferArea;  /* Group of 2 shared values */
+extern unsigned XferwinValue, FilePos, FileSize;  /* Used together in ShowTime */
+extern int XferwinValue2, FilePosHi, FileSizeHi;  /* Used together in ShowTime */
+extern char XferwinFmt02D22D[], XferwinFmt02D02D22D[];  /* Used together in ShowRate */
 extern void far outtextxy();
 extern char far *Format();
 
@@ -17,13 +17,16 @@ extern char far *Format();
 #define FRAME (*(Window far **)&XferWindow)
 #define WIN ((Window far *)MK_FP(XferArea, XferWindow))
 
+/* Local call target for BCC. The object joiner resolves ClearField in its own module. */
 int far ClearField() {}
+/* Local call target for BCC. The object joiner resolves FieldInk in its own module. */
 int far FieldInk() {}
 
+/* Display the time left at the current transfer speed. Uses FieldInk and Format. */
 void far ShowTime(void)
 {
-    int hours, minutes, seconds;
-    long elapsed;
+    int hours, minutes, seconds;  /* Hours, Minutes, Seconds */
+    long elapsed;  /* Elapsed */
 
     FieldInk();
     ClearField(WIN->x + 158, WIN->y + 102, FRAME->x + FRAME->width - 20,

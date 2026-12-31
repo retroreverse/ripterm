@@ -1,14 +1,15 @@
 /* Database close keys. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern int far DbCloseIndex();
 extern int far IxClose();
 
+/* Close database keys. Calls IxClose and DbCloseIndex. */
 int far DbCloseKeys(char far *db)
 {
-    int result;
-    long offset;
+    int result;  /* Value returned to the caller */
+    long offset;  /* Displacement */
 
     result = 1;
     if ((*(long far *)(db + 24))) {

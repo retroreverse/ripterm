@@ -1,9 +1,10 @@
 /* Status divider. */
 
-extern int MaxY;
+extern int MaxY;  /* Maximum y shared across routines */
 extern int far line();
 extern int far setcolor();
 
+/* Handle status divider. Calls setcolor and line. */
 void far StatusDivider(int x)
 {
     setcolor(15);

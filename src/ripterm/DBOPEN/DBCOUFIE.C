@@ -1,5 +1,6 @@
 /* Database count fields. */
 
+/* Process field events for the database count dialog. Called by DbParseSpec. */
 int far DbCountFields(char far *db, int record)
 {
     int i;

@@ -4,6 +4,7 @@ extern int far line();
 extern int far putpixel();
 extern int far setcolor();
 
+/* Draw line. Uses putpixel and line. */
 void far DrawLine(int x, int y, long corner, int width, int height, int ink)
 {
     putpixel(x, y, height);

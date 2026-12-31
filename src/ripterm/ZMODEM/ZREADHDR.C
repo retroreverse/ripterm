@@ -3,24 +3,24 @@
 #pragma option -a-
 
 typedef struct {
-    void *files;
-    char *name;
-    long packets, position;
-    long length;
-    long stamp;
-    void *notify, *context;
-    unsigned char *data;
-    void *file;
-    void *port;
-    int escape, count, error, used;
-    char status[4];
-    int resume, timeout, total, failures;
-    unsigned char flags, sending, stripPath;
-    int cans, garbage;
-    int capabilities, block, limit, type;
-    unsigned char header[4];
-    int format, recover, throttle;
-    char reserved[1];
+    void *files;  /* Files */
+    char *name;  /* Name string */
+    long packets, position;  /* Packets, Position */
+    long length;  /* Data length */
+    long stamp;  /* Stamp */
+    void *notify, *context;  /* Notify, Context */
+    unsigned char *data;  /* Payload */
+    void *file;  /* File reference */
+    void *port;  /* Port reference */
+    int escape, count, error, used;  /* Escape, Element count, Error code, Used */
+    char status[4];  /* Operation status */
+    int resume, timeout, total, failures;  /* Resume, Timeout limit, Running total, Failures */
+    unsigned char flags, sending, stripPath;  /* Option bits, Sending, Strip path */
+    int cans, garbage;  /* Cans, Garbage */
+    int capabilities, block, limit, type;  /* Capabilities, Block, Upper bound, Type code */
+    unsigned char header[4];  /* Header */
+    int format, recover, throttle;  /* Format string, Recover, Throttle */
+    char reserved[1];  /* Reserved */
 } Transfer;
 
 
@@ -30,12 +30,13 @@ extern int ZHeaderType(Transfer *);
 extern int ZHexHeader(Transfer *);
 extern int ZBinHeader(Transfer *);
 extern int ZLongHeader(Transfer *);
-extern char ZTxtGetpadExceededGarb[], ZReadHeaderData[];
-extern char ZFmtReadframeheaderHea[], ZFmtReadframeheaderFra[];
+extern char ZTxtGetpadExceededGarb[], ZReadHeaderData[];  /* Used together in ZReadHeader */
+extern char ZFmtReadframeheaderHea[], ZFmtReadframeheaderFra[];  /* Used together in ZReadHeader */
 
+/* Identify and read a frame header. Uses ZGetPad and XferLog. */
 int ZReadHeader(Transfer *xfer, int once)
 {
-    int type;
+    int type;  /* Result from ZHexHeader */
 
     xfer->garbage = 0;
     for (;;) {

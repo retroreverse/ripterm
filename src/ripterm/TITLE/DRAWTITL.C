@@ -9,8 +9,10 @@ extern int far RaiseEdge();
 extern int far SunkenRim();
 extern int far Panel();
 
+/* Local call target for BCC. The object joiner resolves TitleRect in its own module. */
 int far TitleRect() { }
 
+/* Draw title. Uses TitleRect and SunkenRim. */
 void far DrawTitle(long window, long flags, int title, int mode, int flags2)
 {
     int temp;

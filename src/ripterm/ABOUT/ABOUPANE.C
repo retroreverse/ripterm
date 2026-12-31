@@ -1,23 +1,23 @@
 /* About panel. */
 
-extern long MessageBuf;
-extern char AboutBlackPtr[];
-extern char AboutTxtRipscripTmGraphica[];
-extern char AboutPanelData[];
-extern char AboutTxtTelegrafixCommunic[];
-extern char AboutTxtAllRightsReserved[];
-extern char AboutTxtRipscripGraphicsAl[];
-extern char AboutTxtAnEntirelyNewAndIn[];
-extern char AboutTxtMoreInformationOnR[];
-extern char AboutTxt16458BolsaChica15[];
-extern char AboutTxtHuntingtonBeachCa9[];
-extern char AboutTxtVoice7143792131[];
-extern char AboutTxtFax7143792132[];
-extern char AboutTxtBbs7143792133[];
-extern char AboutTxtRiptermAndRipscrip[];
-extern char AboutFmtBackSS[];
-extern char AboutFmtTextSS[];
-extern long WorkBuf;
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern char AboutBlackPtr[];  /* Referenced by AboutPanel */
+extern char AboutTxtRipscripTmGraphica[];  /* Display text for AboutPanel */
+extern char AboutPanelData[];  /* Referenced by AboutPanel */
+extern char AboutTxtTelegrafixCommunic[];  /* Display text for AboutPanel */
+extern char AboutTxtAllRightsReserved[];  /* Display text for AboutPanel */
+extern char AboutTxtRipscripGraphicsAl[];  /* Display text for AboutPanel */
+extern char AboutTxtAnEntirelyNewAndIn[];  /* Display text for AboutPanel */
+extern char AboutTxtMoreInformationOnR[];  /* Display text for AboutPanel */
+extern char AboutTxt16458BolsaChica15[];  /* Display text for AboutPanel */
+extern char AboutTxtHuntingtonBeachCa9[];  /* Display text for AboutPanel */
+extern char AboutTxtVoice7143792131[];  /* Display text for AboutPanel */
+extern char AboutTxtFax7143792132[];  /* Display text for AboutPanel */
+extern char AboutTxtBbs7143792133[];  /* Display text for AboutPanel */
+extern char AboutTxtRiptermAndRipscrip[];  /* Display text for AboutPanel */
+extern char AboutFmtBackSS[];  /* Format template for AboutPanel */
+extern char AboutFmtTextSS[];  /* Format template for AboutPanel */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far bar();
 extern int far outtextxy();
 extern int far setcolor();
@@ -26,9 +26,12 @@ extern int far settextjustify();
 extern int far settextstyle();
 extern int far sprintf();
 
+/* Local call target for BCC. The object joiner resolves AboutLines in its own module. */
 int far AboutLines() { }
+/* Local call target for BCC. The object joiner resolves AboutText in its own module. */
 int far AboutText() { }
 
+/* Paint product details and the optional background and text color labels. */
 void far AboutPanel(char far *ptr, long value, int limit, long source, int
     flags)
 {

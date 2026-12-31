@@ -23,6 +23,7 @@ _DATA ends
 RIPINPUT_TEXT segment byte public 'CODE'
     assume   cs:RIPINPUT_TEXT, ds:DGROUP
     public   _RipInput
+; Separate RIP command input from text for the terminal.
 _RipInput label far
     push     bp
     mov      bp, sp

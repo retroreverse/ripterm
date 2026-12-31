@@ -1,11 +1,12 @@
 /* Cache victim. */
 
-extern int CacheError;
+extern int CacheError;  /* Cache error shared across routines */
 extern int far WritePage();
 
+/* Select a cache page for replacement. */
 long far CacheVictim(char far *cache)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Value returned to the caller */
 
     CacheError = 0;
     pagePtr = (*(char far * far *)(cache + 4));

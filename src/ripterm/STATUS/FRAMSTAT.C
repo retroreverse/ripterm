@@ -1,9 +1,9 @@
 /* Frame status. */
 
-extern int PenColor;
-extern int StatusValue;
-extern int MaxY;
-extern int MaxX;
+extern int PenColor;  /* Pen color shared across routines */
+extern int StatusValue;  /* Status value shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far line();
 extern int far setcolor();
@@ -12,6 +12,7 @@ extern int far RaiseEdge();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Handle frame status. Uses HideMouse and ShowMouse. */
 void far FrameStatus(void)
 {
     if (StatusValue) {

@@ -1,33 +1,35 @@
 /* Check whether a page has room for a new key. */
 
 typedef struct {
-    int pageSize;
+    int pageSize;  /* Page size */
 } IxFile;
 
 typedef struct {
-    int flags;
-    int spare;
-    IxFile far *file;
+    int flags;  /* Option bits */
+    int spare;  /* Spare */
+    IxFile far *file;  /* File reference */
 } IxHandle;
 
 typedef struct {
-    long record;
-    int length;
+    long record;  /* Record reference */
+    int length;  /* Data length */
 } IxKey;
 
 typedef struct {
-    long child;
+    long child;  /* Child page reference */
 } IxPage;
 
 extern int far IxKeySize();
 
+/* Local call target for BCC. The object joiner resolves IxEntrySize in its own module. */
 int far IxEntrySize() {}
 
+/* Check whether a page has room for a new key. Calls IxEntrySize and IxKeySize. */
 int far IxSpaceNeeded(IxHandle far *handle, IxKey far *key,
                       IxPage far *page, int pos, int first, int last)
 {
-    register int needed;
-    int avail, prevMatch, nextMatch;
+    register int needed;  /* Needed */
+    int avail, prevMatch, nextMatch;  /* Avail, Previous match, Next match */
 
     avail = handle->file->pageSize - 16u - IxEntrySize(page, first, last);
     if (page->child == -1L)

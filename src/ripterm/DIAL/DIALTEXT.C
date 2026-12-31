@@ -8,6 +8,7 @@ extern int far setfillstyle();
 extern int far JustifyLeft();
 extern int far SystemFace();
 
+/* Handle dial text. Calls SystemFace and JustifyLeft. */
 void far DialText(int value, int count, long target, long source)
 {
     setfillstyle(1, 7);

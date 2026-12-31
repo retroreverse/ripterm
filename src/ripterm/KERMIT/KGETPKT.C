@@ -4,6 +4,7 @@ extern int far AbortXfer();
 extern int far GetTimed();
 extern int far KChecksum();
 
+/* Receive and check a Kermit packet. Uses GetTimed and KChecksum. */
 char far KGetPacket(char far *transfer)
 {
     int i;

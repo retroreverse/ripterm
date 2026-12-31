@@ -1,12 +1,14 @@
 /* Read each plane in scan line order. */
 
-extern int PcxStride;
-extern int PcxHeight;
-extern char PcxPlanes;
+extern int PcxStride;  /* Pcx stride shared across routines */
+extern int PcxHeight;  /* Pcx height shared across routines */
+extern char PcxPlanes;  /* Pcx planes shared across routines */
 extern int far PcxRow();
 
+/* Local call target for BCC. The object joiner resolves HugeOffset in its own module. */
 long far HugeOffset() { }
 
+/* Read each plane in scan line order. Calls PcxRow and HugeOffset. */
 int far DecodePcx(long image, long stream)
 {
     int i, j;

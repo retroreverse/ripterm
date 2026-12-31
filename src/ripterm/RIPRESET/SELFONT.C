@@ -1,15 +1,16 @@
 /* Select font. */
 
-extern int SetupFont;
-extern char FontNumber;
-extern char DefaultFont;
-extern char RipresetTxtCannotLoadAnyFont[];
-extern char RipresetFmtFontDUnavailable[];
+extern int SetupFont;  /* Setup font shared across routines */
+extern char FontNumber;  /* Font number shared across routines */
+extern char DefaultFont;  /* Default font shared across routines */
+extern char RipresetTxtCannotLoadAnyFont[];  /* Display text for SelectFont */
+extern char RipresetFmtFontDUnavailable[];  /* Format template for SelectFont */
 extern int far ReadFont();
 extern int far FontMetrics();
 extern int far Message();
 extern int far Quit();
 
+/* Select font. Uses ReadFont and FontMetrics. */
 void far SelectFont(void)
 {
     if (DefaultFont >= 5) {

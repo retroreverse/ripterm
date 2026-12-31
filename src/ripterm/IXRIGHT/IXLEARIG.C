@@ -4,11 +4,12 @@ extern int far IxPutKey();
 extern int far IxParentKey();
 extern int far IxDropKey();
 
+/* Handle leaf right in the index tree. Uses IxParentKey and IxDropKey. */
 int far IxLeafRight(long index, char far *page, char far *key, int slot, char
     far *size)
 {
-    int result, j, count;
-    char buf[16];
+    int result, j, count;  /* Value returned to the caller, Result from IxParentKey */
+    char buf[16];  /* Working buffer */
 
     result = 1;
     j = (*(int far *)(key + 12)) - 1;

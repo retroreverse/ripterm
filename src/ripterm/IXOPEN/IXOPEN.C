@@ -1,10 +1,10 @@
 /* Open an index. */
 
-extern long IxCache;
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
-extern int CacheError;
+extern long IxCache;  /* Index cache shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern long far IxNewFile();
 extern long far IxFindFile();
 extern int far IxFreeFile();
@@ -15,10 +15,11 @@ extern int far IxCompare();
 extern long far CacheOpen();
 extern int far CacheClose();
 
+/* Open index. Uses IxFindFile and CacheClose. */
 long far IxOpen(long index, long page)
 {
-    long result;
-    char far *pagePtr;
+    long result;  /* Result from IxNewHandle */
+    char far *pagePtr;  /* Result from IxFindFile */
 
     IxOperation = 6;
     IxErrorSite = 0;

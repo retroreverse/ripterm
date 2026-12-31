@@ -2,10 +2,11 @@
 
 extern unsigned far strlen();
 
+/* Determine the indent. Calls strlen. */
 int far Indent(char far *text)
 {
     int i, j;
-    int length;
+    int length;  /* Result from strlen */
 
     i = 0;
     length = strlen(text);

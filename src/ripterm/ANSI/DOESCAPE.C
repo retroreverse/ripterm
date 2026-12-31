@@ -1,62 +1,62 @@
 /* Apply an ANSI command to the active text window. */
 
 typedef struct {
-    int col;
-    int row;
-    int fg;
-    int bg;
-    int blink;
-    int bold;
-    int underline;
-    int reverse;
-    int spare;
+    int col;  /* Column number */
+    int row;  /* Row number */
+    int fg;  /* Fg */
+    int bg;  /* Bg */
+    int blink;  /* Blink */
+    int bold;  /* Bold */
+    int underline;  /* Underline */
+    int reverse;  /* Reverse */
+    int spare;  /* Spare */
 } AnsiRec;
 
 typedef struct {
-    int pad1[16];
-    int doorway;
-    int pad2[5];
-    int printEcho;
+    int pad1[16];  /* Layout padding */
+    int doorway;  /* Doorway */
+    int pad2[5];  /* Layout padding */
+    int printEcho;  /* Print echo */
 } SetupRec;
 
-extern int far *EscapeBuf;
-extern char far *EscapeText;
-extern char Doorway;
-extern int DoEscapeValue;
-extern int DoEscapeData;
-extern SetupRec far *Setup;
-extern char Vt102;
-extern int PrinterPort;
-extern char CursorCol;
-extern char CursorRow;
-extern char WrapPending;
-extern char TextLeft;
-extern char TextTop;
-extern char TextCols;
-extern char TextRows;
-extern char ScrollTop;
-extern char ScrollBottom;
-extern char AutoWrap;
-extern char RipDisabled;
-extern char CharsetG0;
-extern int PrintEcho;
-extern int PrintRemaining;
-extern int StatusVisible;
-extern char AnsiParams[];
-extern char AnsiColors[];
-extern char RipId[];
-extern char StatusReply[];
-extern char CursorReply[];
-extern char DeviceReply[];
-extern char AnsiReply[];
-extern char QueryReply[];
-extern char TypeReply[];
-extern char TabStops[];
-extern AnsiRec AnsiSave;
-extern AnsiRec far *AnsiState;
-extern int EscapeLen;
-extern int EscapeIndex;
-extern int MaxY;
+extern int far *EscapeBuf;  /* Working buffer used by DoEscape */
+extern char far *EscapeText;  /* Escape text shared across routines */
+extern char Doorway;  /* Doorway shared across routines */
+extern int DoEscapeValue;  /* Referenced by DoEscape */
+extern int DoEscapeData;  /* Referenced by DoEscape */
+extern SetupRec far *Setup;  /* Setup shared across routines */
+extern char Vt102;  /* VT 102 shared across routines */
+extern int PrinterPort;  /* Printer port shared across routines */
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char WrapPending;  /* Wrap pending shared across routines */
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char TextRows;  /* Text rows shared across routines */
+extern char ScrollTop;  /* Scroll top shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern char AutoWrap;  /* Auto wrap shared across routines */
+extern char RipDisabled;  /* RIP disabled shared across routines */
+extern char CharsetG0;  /* Charset g0 shared across routines */
+extern int PrintEcho;  /* Print echo shared across routines */
+extern int PrintRemaining;  /* Print remaining shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char AnsiParams[];  /* Referenced by DoEscape */
+extern char AnsiColors[];  /* Referenced by DoEscape */
+extern char RipId[];  /* Referenced by DoEscape */
+extern char StatusReply[];  /* Referenced by DoEscape */
+extern char CursorReply[];  /* Referenced by DoEscape */
+extern char DeviceReply[];  /* Referenced by DoEscape */
+extern char AnsiReply[];  /* Referenced by DoEscape */
+extern char QueryReply[];  /* Referenced by DoEscape */
+extern char TypeReply[];  /* Referenced by DoEscape */
+extern char TabStops[];  /* Tab stops shared across routines */
+extern AnsiRec AnsiSave;  /* Referenced by DoEscape */
+extern AnsiRec far *AnsiState;  /* ANSI state shared across routines */
+extern int EscapeLen;  /* Escape length shared across routines */
+extern int EscapeIndex;  /* Shared by DoEscape and ReadEscape */
+extern int MaxY;  /* Maximum y shared across routines */
 
 void far bar(int left, int top, int right, int bottom);
 char far PrevTab(void);
@@ -82,23 +82,28 @@ void far movmem(void far *src, void far *dst, unsigned len);
 void far setmem(void far *dst, unsigned len, char val);
 int far sprintf(char far *dst, const char far *fmt, ...);
 
+/* Local call target for BCC. The object joiner resolves DecodeAttr in its own module. */
 void far DecodeAttr(void) {}
+/* Local call target for BCC. The object joiner resolves ResetAnsi in its own module. */
 void far ResetAnsi(void) {}
+/* Local call target for BCC. The object joiner resolves EndEscape in its own module. */
 void far EndEscape(int code) {}
+/* Local call target for BCC. The object joiner resolves BackFill in its own module. */
 void far BackFill(int color) {}
 void far EraseScreen(void);
 void far EraseLine(void);
 
+/* Apply an ANSI command to the active text window. Uses RowPixels and ScrollDown. */
 void far DoEscape(int mode)
 {
-    int savedCol;
-    int savedRow;
-    int savedBg;
-    char reply[80];
-    int bottom;
+    int savedCol;  /* Local copy of CursorCol */
+    int savedRow;  /* Local copy of CursorRow */
+    int savedBg;  /* Saved bg */
+    char reply[80];  /* Passed to sprintf */
+    int bottom;  /* Local copy of ScrollBottom */
     int idx;
-    int val;
-    int top, bot;
+    int val;  /* Passed to InsertChars */
+    int top, bot;  /* Top, Local copy of TextRows */
 
     if (StatusVisible &&
         RowPixels(ScrollBottom) + CellHeight() - 1 >= MaxY - 13) {

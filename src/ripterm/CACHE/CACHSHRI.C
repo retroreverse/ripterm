@@ -1,16 +1,17 @@
 /* Cache shrink. */
 
-extern char CacheList[];
-extern int CacheError;
+extern char CacheList[];  /* Cache list shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern int far farfree();
 extern long far CacheVictim();
 extern int far CacheUnlink();
 extern int far ChainFind();
 
+/* Release space from the page cache. */
 int far CacheShrink(long cache, int page)
 {
     int i;
-    long offset;
+    long offset;  /* Result from CacheVictim */
 
     if (!(ChainFind(CacheList, cache))) {
         CacheError = 1;

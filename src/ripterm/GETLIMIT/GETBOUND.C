@@ -1,11 +1,12 @@
 /* Mouse movement limits. */
 
-extern int MouseLeft;
-extern int MouseTop;
-extern int MouseRight;
-extern int MouseBottom;
-extern int MouseInstalled;
+extern int MouseLeft;  /* Shared by GetBounds and LimitX */
+extern int MouseTop;  /* Shared by GetBounds and LimitY */
+extern int MouseRight;  /* Shared by GetBounds and LimitX */
+extern int MouseBottom;  /* Shared by GetBounds and LimitY */
+extern int MouseInstalled;  /* Mouse installed shared across routines */
 
+/* Get bounds. Called by ShowHelp. */
 void far GetBounds(char far *left, char far *top, char far *right, char far
     *bottom)
 {

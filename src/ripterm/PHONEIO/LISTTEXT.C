@@ -1,9 +1,10 @@
 /* Listing text. */
 
-extern long ListingFile;
+extern long ListingFile;  /* Listing file shared across routines */
 extern int far fprintf();
 extern int far PrintLine();
 
+/* Determine the listing text. Calls PrintLine. */
 int far ListingText(long entry, int slot)
 {
     if (slot) {

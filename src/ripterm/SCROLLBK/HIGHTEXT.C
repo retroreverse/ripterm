@@ -8,10 +8,11 @@ extern int far textwidth();
 extern char far * far FindNoCase();
 extern void far ColorText();
 
+/* Show each occurrence in the search color. Calls ColorText and FindNoCase. */
 void far HighlightText(int x, int y, char far *text, char far *hit,
                        char far *query)
 {
-    int length = strlen(query);
+    int length = strlen(query);  /* Result from strlen */
     int saved;
 
     if ((long)(unsigned)hit - (unsigned)text > 0) {

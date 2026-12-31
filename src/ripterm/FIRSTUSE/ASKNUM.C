@@ -1,18 +1,19 @@
 /* Ask number. */
 
-extern char FirstuseFmtS[];
-extern char FirstuseFmtLd[];
-extern char FirstuseTxtMinus[];
-extern char FirstuseTxtText[];
-extern char AskNumberData[];
+extern char FirstuseFmtS[];  /* Format template for AskNumber */
+extern char FirstuseFmtLd[];  /* Format template for AskNumber */
+extern char FirstuseTxtMinus[];  /* Display text for AskNumber */
+extern char FirstuseTxtText[];  /* Display text for AskNumber */
+extern char AskNumberData[];  /* Referenced by AskNumber */
 extern int far cprintf();
 extern int far scanf();
 extern int far textcolor();
 
+/* Ask number. Uses textcolor and scanf. */
 long far AskNumber(long data, long value, long target)
 {
     int i;
-    long result;
+    long result;  /* Value returned to the caller */
 
     i = 0;
     while (!i) {

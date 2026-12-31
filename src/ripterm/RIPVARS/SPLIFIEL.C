@@ -1,11 +1,12 @@
 /* Split field. */
 
-extern char VarFlag5[];
+extern char VarFlag5[];  /* Variable flag 5 shared across routines */
 extern long far strchr();
 
+/* Split field. Calls strchr. */
 void far SplitField(char far *text, char far *name, char far *value)
 {
-    char far *ptr;
+    char far *ptr;  /* Result from strchr */
 
     (*(long far *)value) = VarFlag5;
     (*(long far *)name) = VarFlag5;

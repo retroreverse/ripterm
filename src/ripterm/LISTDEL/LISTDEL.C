@@ -2,6 +2,7 @@
 
 extern int far farfree();
 
+/* List delete. Calls farfree. */
 int far ListDelete(char far *list, char far *node, int limit)
 {
     if (!node || !list || !(*(long far *)(list + 8))) {

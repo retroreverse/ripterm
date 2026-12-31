@@ -1,9 +1,9 @@
 /* Database reindex. */
 
-extern char DbList[];
-extern long DbKeyBuf;
-extern int DbKeyLimit;
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern long DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit;  /* Database key limit shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbKeySpec();
 extern int far DbIndexRecords();
 extern int far DbFieldList();
@@ -17,13 +17,14 @@ extern int far IxAdd();
 extern int far ChainAdd();
 extern int far ChainFind();
 
+/* Handle reindex in the record database. Uses ChainFind and DbFirst. */
 int far DbReindex(char far *db, long record, char far *field)
 {
-    int i, pos;
+    int i, pos;  /* Result from DbKeySpec */
     int temp;
-    long offset;
-    long offset2;
-    long offset3;
+    long offset;  /* Result from DbOpenIndex */
+    long offset2;  /* Result from DbSchema */
+    long offset3;  /* Result from DbField */
     int temp2;
 
     DbError = 0;

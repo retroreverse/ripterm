@@ -2,10 +2,11 @@
 
 #include <string.h>
 
+/* Copy the extension including its leading dot. Uses strlen and strupr. */
 int PathFile(char *path, char *ext, int size)
 {
     char *p;
-    int len;
+    int len;  /* Result from strlen */
 
     if (size < 1)
         return -1;

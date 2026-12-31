@@ -1,11 +1,12 @@
 /* Free RIP fields. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
-extern char ButtonText[];
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern char ButtonText[];  /* Button text shared across routines */
 extern int far setmem(char far *, int, char);
 extern int far FreeBlock();
 
+/* Process field events for the free RIP dialog. Calls FreeBlock. */
 void far FreeRipFields(void)
 {
     int i;

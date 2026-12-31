@@ -1,11 +1,12 @@
 /* Dial defaults. */
 
-extern char DialTime[];
-extern char DialTxt30[];
-extern int DialSeconds;
+extern char DialTime[];  /* Dial time shared across routines */
+extern char DialTxt30[];  /* Display text for DialDefaults */
+extern int DialSeconds;  /* Shared by Dial and DialDefaults */
 extern int far atol();
 extern int far strcpy();
 
+/* Handle dial defaults. Calls atol and strcpy. */
 void far DialDefaults(void)
 {
     DialSeconds = atol(DialTime);

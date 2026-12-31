@@ -4,6 +4,7 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern int far ShowButton();
 
+/* Select row. Uses HideMouse and ShowMouse. */
 void far SelectRow(long entry, int slot, char far *flags, long source)
 {
     (*(char far *)(flags + (slot * 56) + 28)) = 1;

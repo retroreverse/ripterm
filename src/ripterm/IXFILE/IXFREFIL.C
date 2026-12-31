@@ -3,14 +3,15 @@
 #include <dos.h>
 
 typedef struct File {
-    char header[26];
-    struct File far *next;
+    char header[26];  /* Header */
+    struct File far *next;  /* Link to the next entry */
 } File;
 
-extern unsigned IxFiles, IxFilesSeg;
+extern unsigned IxFiles, IxFilesSeg;  /* Used together in IxFreeFile */
 extern void far farfree();
 extern int far IxValidFile();
 
+/* Handle free file in the index tree. Calls IxValidFile. */
 int far IxFreeFile(File far *file)
 {
     File far *prev;

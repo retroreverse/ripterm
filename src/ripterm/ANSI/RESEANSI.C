@@ -1,14 +1,16 @@
 /* Reset ANSI. */
 
-extern char CursorCol;
-extern char CursorRow;
-extern char TabStops[];
-extern char far *AnsiState;
-extern char AnsiDefaults[];
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char TabStops[];  /* Tab stops shared across routines */
+extern char far *AnsiState;  /* ANSI state shared across routines */
+extern char AnsiDefaults[];  /* Referenced by ResetAnsi */
 extern int far setmem(char far *, int, char);
 
+/* Local call target for BCC. The object joiner resolves DecodeAttr in its own module. */
 int far DecodeAttr() { }
 
+/* Reset ANSI. Calls DecodeAttr. */
 void far ResetAnsi(void)
 {
     int i;

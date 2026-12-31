@@ -1,7 +1,7 @@
 /* Database update. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbResize();
 extern int far DbChangeKeys();
 extern long far DbLoad();
@@ -9,12 +9,13 @@ extern int far DbFreeRecord();
 extern int far IxCurrent();
 extern int far ChainFind();
 
+/* Update database. Uses ChainFind and DbFreeRecord. */
 int far DbUpdate(char far *db, char far *record, long field)
 {
-    int result;
-    char far *cursor;
-    long offset;
-    long offset2;
+    int result;  /* Result from IxCurrent */
+    char far *cursor;  /* Result from DbLoad */
+    long offset;  /* Displacement */
+    long offset2;  /* Offset 2 */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

@@ -1,20 +1,21 @@
 /* Divide a window into four horizontal strips. */
 
 typedef struct {
-    int left, top, width, height;
-    char frame[8];
-    void *image[4];
+    int left, top, width, height;  /* Left, Top, Horizontal extent, Vertical extent */
+    char frame[8];  /* Frame */
+    void *image[4];  /* Image */
     struct {
-        int top, bottom;
+        int top, bottom;  /* Top, Bottom */
     } strip[4];
-    unsigned size[4];
-    char title[6];
-    char name[1];
+    unsigned size[4];  /* Storage size */
+    char title[6];  /* Title */
+    char name[1];  /* Name string */
 } Window;
 
+/* Divide a window into four horizontal strips. */
 void SplitPanes(Window *win)
 {
-    int rows = win->height / 4;
+    int rows = win->height / 4;  /* Rows */
 
     win->image[0] = win->image[1] = win->image[2] = win->image[3] = 0;
     win->strip[0].top = win->top;

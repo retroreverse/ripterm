@@ -2,10 +2,11 @@
 
 extern int far IxChild();
 
+/* Handle left slot in the index tree. Calls IxChild. */
 int far IxLeftSlot(long index, char far *page, int key, char far *slot)
 {
-    long offset;
-    long offset2;
+    long offset;  /* Displacement */
+    long offset2;  /* Offset 2 */
 
     (*(int far *)slot) = key - 1;
     if ((*(int far *)slot) < (-1)) {

@@ -2,9 +2,10 @@
 
 extern int far bioskey();
 
+/* Determine the dialog key. Calls bioskey. */
 int far DialogKey(int value, char far *dest)
 {
-    int value2, j;
+    int value2, j;  /* Result from bioskey */
 
     if (((value2 = bioskey(1)) & 255) != 27) {
         value2 >>= 8;

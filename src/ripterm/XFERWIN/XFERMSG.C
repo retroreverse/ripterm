@@ -1,16 +1,18 @@
 /* Transfer message. */
 
-extern long MessageBuf;
-extern char XferwinFmt3939S[];
-extern char far *XferWindow;
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern char XferwinFmt3939S[];  /* Format template for XferMessage */
+extern char far *XferWindow;  /* Transfer window shared across routines */
 extern int far vsprintf();
 extern long far Format();
 
+/* Local call target for BCC. The object joiner resolves FieldText in its own module. */
 int far FieldText() { }
 
+/* Handle transfer message. Calls FieldText and Format. */
 void far XferMessage(long fmt, int first, int second)
 {
-    char far *argptr;
+    char far *argptr;  /* Argptr */
 
     argptr = (char far *)&first;
     vsprintf(MessageBuf, fmt, argptr);

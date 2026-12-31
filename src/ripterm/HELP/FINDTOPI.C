@@ -1,8 +1,9 @@
 /* Find topic. */
 
-extern int TopicCount;
-extern char far *WorkBuf;
+extern int TopicCount;  /* Topic count shared across routines */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
 
+/* Find topic. Called by PushTopic. */
 int far FindTopic(int topic)
 {
     int i;

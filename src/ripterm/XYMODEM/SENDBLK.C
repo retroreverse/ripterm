@@ -1,14 +1,15 @@
 /* Send a numbered block with its check value. */
 
-extern char XyFmtSendingBlockLd[];
-extern char XyTxtSendingYmodemTermi[];
-extern char XyTxtSendingYmodemStart[];
+extern char XyFmtSendingBlockLd[];  /* Format template for SendBlock */
+extern char XyTxtSendingYmodemTermi[];  /* Display text for SendBlock */
+extern char XyTxtSendingYmodemStart[];  /* Display text for SendBlock */
 extern int far XferLog();
 extern int far WriteTimed();
 extern int far SendCheck();
 extern int far SendBlockNo();
 extern int far SendBlockType();
 
+/* Send a numbered block with its check value. Uses XferLog and SendCheck. */
 int far SendBlock(char far *transfer)
 {
     if ((*(long far *)(transfer + 8))) {

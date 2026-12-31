@@ -3,104 +3,104 @@
 #pragma option -a-
 
 typedef struct {
-    int x1;
-    int y1;
-    int x2;
-    int y2;
-    int hotKey;
-    int flags;
+    int x1;  /* Left coordinate */
+    int y1;  /* Top coordinate */
+    int x2;  /* Right coordinate */
+    int y2;  /* Bottom coordinate */
+    int hotKey;  /* Hot key */
+    int flags;  /* Option bits */
 } ButtonArg;
 
 typedef struct {
-    unsigned char ascent;
-    unsigned char pad1;
-    unsigned char base;
-    unsigned char descent;
+    unsigned char ascent;  /* Ascent */
+    unsigned char pad1;  /* Layout padding */
+    unsigned char base;  /* Base address */
+    unsigned char descent;  /* Descent */
 } FontMetrics;
 
 typedef struct {
-    int x1;
-    int y1;
-    int x2;
-    int y2;
-    unsigned int flags;
-    int sticky;
-    int invert;
-    char active;
-    char hotKey;
-    int group;
-    char pressed;
-    char far *hostCmd;
-    char far *iconName;
-    int pad1;
-    int labelPos;
-    int bevelSize;
-    int brightCol;
-    int surfaceCol;
-    int borderCol;
-    int hotCol;
-    int darkCol;
-    int textCol;
-    int shadowCol;
-    int textFace;
-    int charSize;
-    char far *label;
-    int state;
-    int flags2;
-    char pad2[4];
-    char optFlags;
-    int labelX;
-    int labelY;
-    int underX;
-    int underY;
+    int x1;  /* Left coordinate */
+    int y1;  /* Top coordinate */
+    int x2;  /* Right coordinate */
+    int y2;  /* Bottom coordinate */
+    unsigned int flags;  /* Option bits */
+    int sticky;  /* Sticky */
+    int invert;  /* Invert */
+    char active;  /* Active */
+    char hotKey;  /* Hot key */
+    int group;  /* Group */
+    char pressed;  /* Pressed */
+    char far *hostCmd;  /* Host command */
+    char far *iconName;  /* Icon name */
+    int pad1;  /* Layout padding */
+    int labelPos;  /* Label position */
+    int bevelSize;  /* Bevel size */
+    int brightCol;  /* Bright column */
+    int surfaceCol;  /* Surface column */
+    int borderCol;  /* Border column */
+    int hotCol;  /* Hot column */
+    int darkCol;  /* Dark column */
+    int textCol;  /* Text column */
+    int shadowCol;  /* Shadow column */
+    int textFace;  /* Text face */
+    int charSize;  /* Character size */
+    char far *label;  /* Label */
+    int state;  /* State */
+    int flags2;  /* Flags 2 */
+    char pad2[4];  /* Layout padding */
+    char optFlags;  /* Opt flags */
+    int labelX;  /* Label x */
+    int labelY;  /* Label y */
+    int underX;  /* Under x */
+    int underY;  /* Under y */
 } RipButton;
 
 #pragma option -a.
 
-extern char ButtonFlag;
-extern int ButtonValue;
-extern int DrawButtonValue;
-extern int DrawButtonValue2;
-extern unsigned int DrawButtonValue3;
-extern int DrawButtonValue4;
-extern int DrawButtonValue5;
-extern int DrawButtonValue6;
-extern int DrawButtonValue7;
-extern int TermTxtBackspace;
-extern int TermTxtBell;
-extern int DrawButtonValue8;
-extern int DrawButtonValue9;
-extern int DrawButtonValue10;
-extern int TermTxtBell2;
-extern RipButton far *Buttons;
-extern char far *TransferBuf;
-extern int TextFace;
-extern int CharSize;
-extern char far *HostBuffer;
-extern int far *ClipImage;
-extern unsigned char ButtonCount;
-extern int GraphLeft;
-extern int GraphTop;
-extern int GraphRight;
-extern int GraphBottom;
-extern unsigned int ClipReady;
-extern int ClipWidth;
-extern int ClipHeight;
-extern char ButtonTxtIcn[];
-extern char ButtonTxtHic[];
-extern char ButtonTxtButtonIcon[];
-extern char ButtonTxtHostCommand[];
-extern char ButtonTxtIconName[];
-extern char ButtonTxtButtonLabel[];
-extern char ButtonTxtRmf[];
-extern char ButtonTxtText[];
-extern char ButtonTxtApp[];
-extern char ButtonTxtReset[];
-extern char ButtonTxtMkill[];
-extern char ButtonData[];
-extern int far *WorkBuf;
-extern int CurrentChoice;
-extern FontMetrics far *RiptablePtr;
+extern char ButtonFlag;  /* Shared by DrawButton and RipCommand */
+extern int ButtonValue;  /* Shared by DrawButton and RipCommand */
+extern int DrawButtonValue;  /* Referenced by DrawButton */
+extern int DrawButtonValue2;  /* Referenced by DrawButton */
+extern unsigned int DrawButtonValue3;  /* Referenced by DrawButton */
+extern int DrawButtonValue4;  /* Referenced by DrawButton */
+extern int DrawButtonValue5;  /* Referenced by DrawButton */
+extern int DrawButtonValue6;  /* Referenced by DrawButton */
+extern int DrawButtonValue7;  /* Referenced by DrawButton */
+extern int TermTxtBackspace;  /* Display text for DrawButton */
+extern int TermTxtBell;  /* Display text for DrawButton */
+extern int DrawButtonValue8;  /* Referenced by DrawButton */
+extern int DrawButtonValue9;  /* Referenced by DrawButton */
+extern int DrawButtonValue10;  /* Referenced by DrawButton */
+extern int TermTxtBell2;  /* Display text for DrawButton */
+extern RipButton far *Buttons;  /* Buttons shared across routines */
+extern char far *TransferBuf;  /* Working buffer used by DrawButton */
+extern int TextFace;  /* Text face shared across routines */
+extern int CharSize;  /* Character size shared across routines */
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern int far *ClipImage;  /* Clip image shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
+extern int GraphLeft;  /* Graph left shared across routines */
+extern int GraphTop;  /* Graph top shared across routines */
+extern int GraphRight;  /* Graph right shared across routines */
+extern int GraphBottom;  /* Graph bottom shared across routines */
+extern unsigned int ClipReady;  /* Clip ready shared across routines */
+extern int ClipWidth;  /* Clip width shared across routines */
+extern int ClipHeight;  /* Clip height shared across routines */
+extern char ButtonTxtIcn[];  /* Display text for DrawButton */
+extern char ButtonTxtHic[];  /* Display text for DrawButton */
+extern char ButtonTxtButtonIcon[];  /* Display text for DrawButton */
+extern char ButtonTxtHostCommand[];  /* Display text for DrawButton */
+extern char ButtonTxtIconName[];  /* Display text for DrawButton */
+extern char ButtonTxtButtonLabel[];  /* Display text for DrawButton */
+extern char ButtonTxtRmf[];  /* Display text for DrawButton */
+extern char ButtonTxtText[];  /* Display text for DrawButton */
+extern char ButtonTxtApp[];  /* Display text for DrawButton */
+extern char ButtonTxtReset[];  /* Display text for DrawButton */
+extern char ButtonTxtMkill[];  /* Display text for DrawButton */
+extern char ButtonData[];  /* Shared by DrawButton and ScanParam */
+extern int far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern int CurrentChoice;  /* Current choice shared across routines */
+extern FontMetrics far *RiptablePtr;  /* Shared by DrawButton and ParamSize */
 
 void far bar(int left, int top, int right, int bottom);
 int far close(int fd);
@@ -154,34 +154,35 @@ int far textwidth(const char far *s);
 int far toupper(int ch);
 int far read(int fd, void far *buf, unsigned len);
 
+/* RIP button labels and icons. Uses FindField and ButtonCommand. */
 void far DrawButton(ButtonArg far *arg, char far *text, int record)
 {
-    unsigned size;
-    int height, width, x1, x2, y1, y2;
-    int fontH, brightCol, darkCol;
-    int boxX1, boxY1, boxX2, boxY2;
-    int hotIdx, textX, textW, labelX, labelY, surfaceCol;
-    char hotKey;
-    char far *cmdCopy;
-    char far *iconCopy;
-    char far *labelCopy;
-    char far *iconName;
-    char far *label;
-    char far *hostCmd;
-    char far *iconPath;
-    char far *hicPos;
-    int pressed;
-    int baseX, baseW, flags2, fd, underX;
-    char far *runCmd;
-    char far *tempCmd;
-    int invertText;
-    char far *extPos;
-    int hasHic;
-    char fieldBuf[256];
-    char workStr[256];
-    char iconBuf[80];
-    int textY;
-    unsigned int flags;
+    unsigned size;  /* Result from filelength */
+    int height, width, x1, x2, y1, y2;  /* Local copy of DrawButtonValue, Local copy of ButtonValue */
+    int fontH, brightCol, darkCol;  /* Result from ParamSize, Result from ButtonColor */
+    int boxX1, boxY1, boxX2, boxY2;  /* Passed to imagesize, Box y1, Box x2, Box y2 */
+    int hotIdx, textX, textW, labelX, labelY, surfaceCol;  /* hot index, text x, text w, label x, label y, surface column */
+    char hotKey;  /* Result from toupper */
+    char far *cmdCopy;  /* Result from strchr */
+    char far *iconCopy;  /* Result from GetMemory */
+    char far *labelCopy;  /* Result from GetMemory */
+    char far *iconName;  /* Local copy of TransferBuf */
+    char far *label;  /* Local copy of HostBuffer */
+    char far *hostCmd;  /* Passed to strlen */
+    char far *iconPath;  /* Result from FindIcon */
+    char far *hicPos;  /* Result from strstr */
+    int pressed;  /* Pressed */
+    int baseX, baseW, flags2, fd, underX;  /* Base x, Base w, Local copy of DrawButtonValue9, Result from open, Passed to line */
+    char far *runCmd;  /* Passed to FindNoCase */
+    char far *tempCmd;  /* Result from GetMemory */
+    int invertText;  /* Invert text */
+    char far *extPos;  /* Result from strstr */
+    int hasHic;  /* Has hic */
+    char fieldBuf[256];  /* Passed to strcpy */
+    char workStr[256];  /* Passed to setmem */
+    char iconBuf[80];  /* Passed to strcpy */
+    int textY;  /* Text y */
+    unsigned int flags;  /* Local copy of DrawButtonValue3 */
 
     tempCmd = 0;
     strcpy(fieldBuf, text);

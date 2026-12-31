@@ -2,13 +2,13 @@
 
 #include <dos.h>
 
-extern char TextLeft;
-extern char TextTop;
-extern char TextCols;
-extern char ScrollBottom;
-extern int StatusVisible;
-extern int ScrollStep;
-extern int MaxY;
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern int ScrollStep;  /* Scroll step shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
 
 void far bar(int left, int top, int right, int bottom);
 int far RowPixels(int row);
@@ -20,18 +20,20 @@ void far SortCorners(int far *x1, int far *y1, int far *x2, int far *y2);
 void far CopyPlanes(unsigned srcSeg, unsigned srcOff, unsigned dstSeg,
                     unsigned dstOff, unsigned count);
 void far MovePlanes(unsigned srcSeg, unsigned srcOff, unsigned dstSeg,
-                    unsigned dstOff, unsigned width, unsigned height,
+                    unsigned dstOff, unsigned width, unsigned height,  /* Group of 3 shared values */
                     unsigned stride);
 void far setfillstyle(int pattern, int color);
 
+/* Local call target for BCC. The object joiner resolves FillPlanes in its own module. */
 void far FillPlanes(int page, int left, int top, int right, int bottom,
                     int color) {}
 
+/* Move rows up. Uses SortCorners and FillPlanes. */
 void far MoveRowsUp(int page, int left, int top, int right, int bottom,
                     int clearOnly, int color)
 {
-    int rows, column;
-    unsigned pageOff;
+    int rows, column;  /* Rows, Column */
+    unsigned pageOff;  /* Page off */
 
     SortCorners(&left, &top, &right, &bottom);
     if (!clearOnly) {

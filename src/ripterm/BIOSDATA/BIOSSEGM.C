@@ -1,8 +1,9 @@
 /* BIOS data area. */
 
-extern int BiosSegmentValue;
-extern int BiosData;
+extern int BiosSegmentValue;  /* Referenced by BiosSegment */
+extern int BiosData;  /* Referenced by BiosSegment */
 
+/* BIOS segment. Return BiosData. */
 int far BiosSegment(void)
 {
     if (BiosSegmentValue) {

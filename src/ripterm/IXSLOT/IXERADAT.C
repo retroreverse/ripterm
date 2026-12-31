@@ -3,12 +3,13 @@
 extern int far memmove();
 extern int far memset();
 
+/* Close the hole in the key data and adjust preceding slots. Called by IxEraseSlot. */
 void far IxEraseData(char far *page, int slot, int offset, int size)
 {
     int i;
-    char far *start;
-    long dest;
-    int length;
+    char far *start;  /* Passed to memset */
+    long dest;  /* Passed to memmove */
+    int length;  /* Data length */
 
     if ((*(long far *)page) == -1L || (*(int far *)(page + 12)) != -1) {
         dest = (long)((start = page + (*(int far *)(page + 14))) + size);

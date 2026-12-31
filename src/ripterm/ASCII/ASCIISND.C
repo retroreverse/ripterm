@@ -2,23 +2,23 @@
 
 #include <stdio.h>
 
-extern int LineDelay;
-extern int CharacterDelay;
-extern char BlankLineMode;
-extern char far *MessageBuf;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int StatusVisible;
-extern char AsciiTxtBlank[];
-extern char AsciiTxtInvalidFilename[];
-extern char AsciiTxtR[];
-extern char AsciiTxtFileNotFound[];
-extern char AsciiFmtErrorReadingLineLd[];
-extern long AsciiLine;
-extern int MaxY;
-extern int MaxX;
+extern int LineDelay;  /* Line delay shared across routines */
+extern int CharacterDelay;  /* Character delay shared across routines */
+extern char BlankLineMode;  /* Blank line mode shared across routines */
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char AsciiTxtBlank[];  /* Display text for SendAsciiFile */
+extern char AsciiTxtInvalidFilename[];  /* Display text for SendAsciiFile */
+extern char AsciiTxtR[];  /* Display text for SendAsciiFile */
+extern char AsciiTxtFileNotFound[];  /* Display text for SendAsciiFile */
+extern char AsciiFmtErrorReadingLineLd[];  /* Format template for SendAsciiFile */
+extern long AsciiLine;  /* Shared by SendAsciiFile and LineNumber */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 
 int far bioskey(int cmd);
 void far DrawStatus(void);
@@ -35,16 +35,21 @@ void far setviewport(int left, int top, int right, int bottom, int clip);
 char far * far strcpy(char far *dst, const char far *src);
 unsigned int far strlen(const char far *s);
 
+/* Local call target for BCC. The object joiner resolves LineNumber in its own module. */
 void far LineNumber(void) {}
+/* Local call target for BCC. The object joiner resolves AsciiStatus in its own module. */
 void far AsciiStatus(char far *path) {}
+/* Local call target for BCC. The object joiner resolves AsciiPoll in its own module. */
 int far AsciiPoll(void) {}
+/* Local call target for BCC. The object joiner resolves AsciiDelay in its own module. */
 void far AsciiDelay(int ticks) {}
 
+/* Send ASCII file. Uses CheckPath and ShowMouse. */
 void far SendAsciiFile(char far *path)
 {
-    int savedStatus;
-    int len;
-    FILE far *fp;
+    int savedStatus;  /* Local copy of StatusVisible */
+    int len;  /* Result from strlen */
+    FILE far *fp;  /* Result from fopen */
     int idx;
 
     if (ViewBottom != MaxY || ViewTop != 0 || ViewLeft != 0 ||

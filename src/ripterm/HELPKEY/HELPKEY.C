@@ -2,9 +2,10 @@
 
 extern int far bioskey();
 
+/* Consume F1 without disturbing other keystrokes. Calls bioskey. */
 int far HelpKey(void)
 {
-    int scan;
+    int scan;  /* Scan code */
 
     scan = ((unsigned)((bioskey(1)) & (-256))) >> 8;
     if (scan == 59) {

@@ -1,21 +1,22 @@
 /* Balance the child pages on either side of a deletion. */
 
-extern int IxError;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxRebalance();
 extern int far IxChild();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Handle balance in the index tree. Uses CacheRead and CacheRelease. */
 int far IxBalance(char far *index, long number, int slot)
 {
-    int status;
-    char far *page;
-    long left;
-    long right;
-    long child;
-    int result;
-    volatile long cache;
+    int status;  /* Result from IxRebalance */
+    char far *page;  /* Result from CacheRead */
+    long left;  /* Left */
+    long right;  /* Right */
+    long child;  /* Child page reference */
+    int result;  /* Result from IxRebalance */
+    volatile long cache;  /* Passed to CacheRead */
 
     cache = (*(long far *)((*(char far **)(index + 4)) + 32));
     if (number) {

@@ -3,13 +3,14 @@
 #include <string.h>
 #include <dir.h>
 
-extern char FullpathTxtText2[], FullpathTxtText3[];
+extern char FullpathTxtText2[], FullpathTxtText3[];  /* Used together in CurrentDir */
 
+/* Resolve a directory relative to the given drive. Uses strlen and strncpy. */
 int CurrentDir(char *drive, char *path, char *dir, int size)
 {
-    char *end;
-    char current[68];
-    int len, prefix, disk;
+    char *end;  /* End */
+    char current[68];  /* Passed to strlen */
+    int len, prefix, disk;  /* Result from strlen, Prefix, Passed to getcurdir */
 
     len = strlen(path);
     if (*path == '\\') {

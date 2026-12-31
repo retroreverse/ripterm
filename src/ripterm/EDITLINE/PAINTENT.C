@@ -1,13 +1,14 @@
 /* Paint entry. */
 
-extern int EditWidth;
-extern int EditHeight;
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far moveto();
 extern int far outtext();
 extern int far setcolor();
 extern int far strlen();
 extern int far FillPanel();
 
+/* Paint entry. Calls FillPanel. */
 void far PaintEntry(int x, int y, int ink, int paper, long text)
 {
     if (paper != (-1)) {

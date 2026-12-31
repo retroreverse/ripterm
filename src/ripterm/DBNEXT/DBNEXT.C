@@ -1,39 +1,40 @@
 /* Move to the next record in the selected index. */
 
 typedef struct {
-    void *next, *file;
-    int handle, count;
-    char **fields;
-    char info[8];
-    void *indexFile;
-    char spare[10];
-    void *indexes;
+    void *next, *file;  /* Link to the next entry, File reference */
+    int handle, count;  /* Resource handle, Element count */
+    char **fields;  /* Fields */
+    char info[8];  /* Info */
+    void *indexFile;  /* Index file */
+    char spare[10];  /* Spare */
+    void *indexes;  /* Indexes */
 } Database;
 
 typedef struct {
-    void *next;
-    int type;
-    char *name;
-    void *handle;
-    Database *db;
-    int count, *fields;
-    int state;
-    long pos;
+    void *next;  /* Link to the next entry */
+    int type;  /* Type code */
+    char *name;  /* Name string */
+    void *handle;  /* Resource handle */
+    Database *db;  /* Database */
+    int count, *fields;  /* Element count, Fields */
+    int state;  /* State */
+    long pos;  /* Current position */
 } Index;
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 
-extern Database *DbList;
+extern Database *DbList;  /* Database list shared across routines */
 extern int far ChainFind(void *, void *);
 extern int far DbFirst(Database *, Index *);
 extern int far DbAdvance(Database *, Index *);
 extern int far IxNext(void *, long *);
 extern int far DbKeyType(void *, int);
 
+/* Move to the next record in the selected index. Uses ChainFind and DbKeyType. */
 int far DbNext(Database *db, Index *index)
 {
-    long pos;
-    int status;
+    long pos;  /* Current position */
+    int status;  /* Result from IxNext */
 
     DbError = 0;
     if (!ChainFind(&DbList, db)) {

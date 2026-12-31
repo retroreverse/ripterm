@@ -3,11 +3,13 @@
 extern int far Crc16Block();
 extern int far Crc16Char(int, char);
 
+/* Local call target for BCC. The object joiner resolves ZReadChar in its own module. */
 int far ZReadChar() { }
 
+/* Check a received 16-bit frame trailer. Uses ZReadChar and Crc16Char. */
 int far ZReadCrc16(char far *transfer, char length)
 {
-    int value, pos;
+    int value, pos;  /* Result from ZReadChar, Result from Crc16Block */
     int temp;
 
     value = ZReadChar(transfer);

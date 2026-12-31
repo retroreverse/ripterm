@@ -1,6 +1,6 @@
 /* Add macro. */
 
-extern char MacroList[];
+extern char MacroList[];  /* Macro list shared across routines */
 extern int far farfree();
 extern int far strcpy();
 extern int far strlen();
@@ -8,12 +8,14 @@ extern long far GetMemory();
 extern long far ListAppend();
 extern int far SameMacro();
 
+/* Local call target for BCC. The object joiner resolves FreeMacro in its own module. */
 int far FreeMacro() { }
 
+/* Add macro. Uses GetMemory and FreeMacro. */
 long far AddMacro(long macro, long slot)
 {
-    long length;
-    char far *cursor;
+    long length;  /* Result from GetMemory */
+    char far *cursor;  /* Result from GetMemory */
 
     if (!slot) {
         return 0L;

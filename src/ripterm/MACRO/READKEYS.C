@@ -1,11 +1,11 @@
 /* Read macros. */
 
-extern char far *MessageBuf;
-extern char ReadMacrosFlag[];
-extern char MacroTxtMacroText[];
-extern char MacroFmtCannotOpenFileS[];
-extern char MacroTxtErrorReadingFile[];
-extern char MacroTxtInvalidFileFormat[];
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char ReadMacrosFlag[];  /* Referenced by ReadMacros */
+extern char MacroTxtMacroText[];  /* Display text for EditMacro */
+extern char MacroFmtCannotOpenFileS[];  /* Format template for ReadMacros */
+extern char MacroTxtErrorReadingFile[];  /* Display text for ReadMacros */
+extern char MacroTxtInvalidFileFormat[];  /* Display text for ReadMacros */
 extern int far farfree();
 extern int far fclose();
 extern long far fgets();
@@ -20,16 +20,18 @@ extern int far StripEol();
 extern int far Message();
 extern int far LowMemory();
 
+/* Local call target for BCC. The object joiner resolves AddMacro in its own module. */
 long far AddMacro() { }
 
+/* Read macros. Uses Message and AddMacro. */
 int far ReadMacros(long path, int count)
 {
-    int value;
-    char far *cursor;
-    char far *cursor2;
-    long offset;
+    int value;  /* Result from strlen */
+    char far *cursor;  /* Result from fopen */
+    char far *cursor2;  /* Result from FindMacro */
+    long offset;  /* Result from strtol */
     char temp;
-    long offset2;
+    long offset2;  /* Result from GetMemory */
 
     if (!(cursor = (char far *)fopen(path, ReadMacrosFlag))) {
         if (count) {

@@ -2,6 +2,7 @@
 
 extern int far TitleRect();
 
+/* Determine the title frame. Calls TitleRect. */
 int far TitleFrame(int window, int flags, long title, int mode)
 {
     int temp;

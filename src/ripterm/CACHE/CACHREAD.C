@@ -1,19 +1,20 @@
 /* Cache read. */
 
-extern char CacheList[];
-extern char CacheFiles[];
-extern int CacheError;
+extern char CacheList[];  /* Cache list shared across routines */
+extern char CacheFiles[];  /* Cache files shared across routines */
+extern int CacheError;  /* Cache error shared across routines */
 extern long far CacheFind();
 extern long far CacheVictim();
 extern int far CacheTouch();
 extern int far ReadPage();
 extern int far ChainFind();
 
+/* Read cache. Uses ChainFind and CacheTouch. */
 long far CacheRead(char far *cache, long page)
 {
-    int value;
-    char far *pagePtr;
-    long offset;
+    int value;  /* Passed to ReadPage */
+    char far *pagePtr;  /* Result from CacheFind */
+    long offset;  /* Passed to CacheFind */
 
     if (!(ChainFind(CacheFiles, cache))) {
         CacheError = 8;

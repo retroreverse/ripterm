@@ -1,17 +1,19 @@
 /* Dial labels. */
 
-extern char DialTxtSystem[];
-extern char DialTxtPhone[];
-extern char DialTxtAttempt[];
-extern char DialTxtStarted[];
-extern char DialTxtCurrent[];
-extern char DialTxtRemain[];
-extern char DialTxtMessage[];
+extern char DialTxtSystem[];  /* Display text for DialLabels */
+extern char DialTxtPhone[];  /* Display text for DialLabels */
+extern char DialTxtAttempt[];  /* Display text for DialLabels */
+extern char DialTxtStarted[];  /* Display text for DialLabels */
+extern char DialTxtCurrent[];  /* Display text for DialLabels */
+extern char DialTxtRemain[];  /* Display text for DialLabels */
+extern char DialTxtMessage[];  /* Display text for DialLabels */
 extern int far JustifyLeft();
 extern int far SystemFace();
 
+/* Local call target for BCC. The object joiner resolves DialField in its own module. */
 int far DialField() { }
 
+/* Handle dial labels. Uses SystemFace and DialField. */
 void far DialLabels(int value, int count, int limit, int mode)
 {
     if (mode) ;

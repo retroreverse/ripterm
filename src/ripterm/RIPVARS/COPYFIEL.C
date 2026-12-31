@@ -1,13 +1,14 @@
 /* Copy field. */
 
-extern char FieldList[];
+extern char FieldList[];  /* Field list shared across routines */
 extern int far setmem(char far *, int, char);
 extern int far strlen();
 extern int far strncpy();
 
+/* Copy field. Uses strlen and strncpy. */
 void far CopyField(int slot, long text)
 {
-    int value;
+    int value;  /* Result from strlen */
 
     value = strlen(text);
     if (value > 60) {

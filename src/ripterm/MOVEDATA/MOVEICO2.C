@@ -1,25 +1,27 @@
 /* Move icons. */
 
-extern char MovedataTxtText[];
-extern char MovedataTxtIcn[];
-extern char MovedataTxtMsk[];
-extern char MovedataTxtHic[];
-extern char MovedataTxtPressAnyKeyContin[];
-extern char MovedataValue3[];
-extern long MovedataValue2;
+extern char MovedataTxtText[];  /* Display text for MoveFonts */
+extern char MovedataTxtIcn[];  /* Display text for MoveIcons */
+extern char MovedataTxtMsk[];  /* Display text for MoveIcons */
+extern char MovedataTxtHic[];  /* Display text for MoveIcons */
+extern char MovedataTxtPressAnyKeyContin[];  /* Display text for MoveFonts */
+extern char MovedataValue3[];  /* Shared by MoveIcons and MoveIcon */
+extern long MovedataValue2;  /* Referenced by MoveIcons */
 extern int far bioskey();
 extern int far cprintf();
 extern int far findfirst();
 extern int far findnext();
 extern int far textcolor();
 
+/* Local call target for BCC. The object joiner resolves MoveIcon in its own module. */
 int far MoveIcon() { }
 
+/* Move icons. Calls MoveIcon. */
 void far MoveIcons(void)
 {
-    int value;
-    char buf[14];
-    char buf2[30];
+    int value;  /* Result from findfirst */
+    char buf[14];  /* Passed to MoveIcon */
+    char buf2[30];  /* Passed to findnext */
 
     MovedataValue2 = 0L;
     (*(int *)MovedataValue3) = 0;

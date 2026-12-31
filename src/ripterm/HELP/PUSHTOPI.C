@@ -1,11 +1,13 @@
 /* Keep a list of recently visited help topics. */
 
-extern int TopicCount;
-extern int *WorkBuf;
+extern int TopicCount;  /* Topic count shared across routines */
+extern int *WorkBuf;  /* Working buffer used by AboutPanel */
 #define Topics (WorkBuf + 10000)
 
+/* Local call target for BCC. The object joiner resolves FindTopic in its own module. */
 int FindTopic(int topic) { }
 
+/* Keep a list of recently visited help topics. Calls FindTopic. */
 void PushTopic(int topic)
 {
     int i;

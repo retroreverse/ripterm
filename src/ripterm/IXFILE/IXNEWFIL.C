@@ -1,15 +1,16 @@
 /* Index new file. */
 
-extern long IxFiles;
-extern int IxError;
-extern int IxErrorSite;
+extern long IxFiles;  /* Index files shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern long far malloc();
 extern int far strcpy();
 extern int far strlen();
 
+/* Handle new file in the index tree. Uses malloc and strcpy. */
 long far IxNewFile(long index)
 {
-    char far *pagePtr;
+    char far *pagePtr;  /* Result from malloc */
 
     if (!(pagePtr = (char far *)malloc((strlen(index)) + 38))) {
         IxError = 5;

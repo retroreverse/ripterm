@@ -1,8 +1,8 @@
 /* Menu bar. */
 
-extern int PenColor;
-extern int MenuHeight;
-extern int MaxX;
+extern int PenColor;  /* Pen color shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bar();
 extern int far line();
 extern int far setcolor();
@@ -12,6 +12,7 @@ extern int far setwritemode();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Handle menu bar. Calls HideMouse and ShowMouse. */
 void far MenuBar(void)
 {
     HideMouse();

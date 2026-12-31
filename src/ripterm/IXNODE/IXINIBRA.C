@@ -1,5 +1,6 @@
 /* Index init branch. */
 
+/* Initialize index branch. Called by IxNewRoot and IxSplitPage. */
 void far IxInitBranch(char far *page, long left, long right, long child, int
     level)
 {

@@ -1,8 +1,8 @@
 /* Open a prompt and edit the reply. */
 
-extern char PromptTxtW[];
-extern int EditWidth;
-extern int EditHeight;
+extern char PromptTxtW[];  /* Display text for Prompt */
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far setcolor();
 extern int far settextjustify();
 extern int far settextstyle();
@@ -20,20 +20,21 @@ extern long far OpenWindow();
 extern int far EditLine();
 extern int far PaintEntry();
 
+/* Open a prompt and edit the reply. Uses OpenWindow and ShowMouse. */
 int far Prompt(int x, int y, long reply, int limit, char far *prompt,
                int flags)
 {
-    int left;
-    char far *window;
-    int width;
-    int height;
-    int half;
-    int top;
-    int right;
-    int bottom;
-    int labelX;
-    int labelY;
-    int result;
+    int left;  /* Left */
+    char far *window;  /* Result from OpenWindow */
+    int width;  /* Horizontal extent */
+    int height;  /* Vertical extent */
+    int half;  /* Half */
+    int top;  /* Top */
+    int right;  /* Right */
+    int bottom;  /* Bottom */
+    int labelX;  /* Label x */
+    int labelY;  /* Label y */
+    int result;  /* Result from EditLine */
 
     settextstyle(0, 0, 0);
     settextjustify(0, 0);

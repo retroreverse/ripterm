@@ -5,95 +5,95 @@
 #pragma option -a-
 
 typedef struct {
-    int left;
-    int top;
-    int width;
-    int height;
+    int left;  /* Left */
+    int top;  /* Top */
+    int width;  /* Horizontal extent */
+    int height;  /* Vertical extent */
 } WinRect;
 
 typedef struct {
-    char pad1[18];
-    int (far *readChar)(void far *port);
-    int (far *rxCount)(void far *port);
-    char pad2[4];
-    void (far *closePort)(void far *port);
-    void (far *setParams)(void far *port, long baud, char parity,
+    char pad1[18];  /* Layout padding */
+    int (far *readChar)(void far *port);  /* Read character callback */
+    int (far *rxCount)(void far *port);  /* Receive count callback */
+    char pad2[4];  /* Layout padding */
+    void (far *closePort)(void far *port);  /* Close port callback */
+    void (far *setParams)(void far *port, long baud, char parity,  /* Set parameters callback */
                           int dataBits, int stopBits);
-    char pad3[12];
-    void (far *setDtr)(void far *port, int state);
+    char pad3[12];  /* Layout padding */
+    void (far *setDtr)(void far *port, int state);  /* Set DTR callback */
 } PortRec;
 
 typedef struct {
-    char name[25];
-    char number[25];
-    int port;
-    long baud;
-    char dataBits;
-    char stopBits;
-    char parity;
-    char pad[21];
-    char hasNumber;
+    char name[25];  /* Name string */
+    char number[25];  /* Entry number */
+    int port;  /* Port reference */
+    long baud;  /* Baud */
+    char dataBits;  /* Data bits */
+    char stopBits;  /* Stop bits */
+    char parity;  /* Parity */
+    char pad[21];  /* Layout padding */
+    char hasNumber;  /* Has number */
 } PhoneRec;
 
 #pragma option -a.
 
-extern char LastCarrier;
-extern PortRec far *ComPort;
-extern int PortNumber;
-extern int Parity;
-extern int StopBits;
-extern int DataBits;
-extern long BaudRate;
-extern char PortLocked;
-extern char LeaveDtr;
-extern char ReplyState;
-extern long DialValue5;
-extern char Marked[];
-extern int DialValue24;
-extern int DialCtrl;
-extern int DialCancelRect;
-extern int DialDeleteRect;
-extern char DialFmtX[];
-extern char DialFmtD[];
-extern char DialTxtSettingsDialog[];
-extern char DialTxtM[];
-extern char DialTxtMaximumAttemptsRea[];
-extern char DialData4[];
-extern char DialTxtReDialing[];
-extern char DialTxtConnected[];
-extern char DialTxtConnect[];
-extern char DialTxtNoCarrier[];
-extern char DialTxtNoConnectionReDial[];
-extern char DialTxtBusy[];
-extern char DialTxtSystemBusyReDialin[];
-extern char DialTxtVoice[];
-extern char DialTxtHumanVoiceDetected[];
-extern char DialTxtNoDialtone[];
-extern char DialTxtNoDialToneAborting[];
-extern char DialTxtDialAborted[];
-extern char DialTxtDeletedFromList[];
-extern long PaneSize;
-extern PhoneRec PhoneEntry;
-extern char SystemPath[];
-extern long DialValue2;
-extern int DialPtr;
-extern int DialSeconds;
-extern int KeyCode;
-extern long DialPtr2;
-extern long DialValue23;
-extern long DialValue21;
-extern long DialValue19;
-extern void far *DialValue17;
-extern int DialValue15;
-extern int DialValue14;
-extern int DialValue13;
-extern char DialBuf[];
-extern int DialValue12;
-extern int DialValue11;
-extern int DialY;
-extern int DialX;
-extern PhoneRec far *DialValue10;
-extern char far *DialValue8;
+extern char LastCarrier;  /* Last carrier shared across routines */
+extern PortRec far *ComPort;  /* Com port shared across routines */
+extern int PortNumber;  /* Port number shared across routines */
+extern int Parity;  /* Parity shared across routines */
+extern int StopBits;  /* Stop bits shared across routines */
+extern int DataBits;  /* Data bits shared across routines */
+extern long BaudRate;  /* Baud rate shared across routines */
+extern char PortLocked;  /* Port locked shared across routines */
+extern char LeaveDtr;  /* Leave DTR shared across routines */
+extern char ReplyState;  /* Reply state shared across routines */
+extern long DialValue5;  /* Referenced by Dial */
+extern char Marked[];  /* Marked shared across routines */
+extern int DialValue24;  /* Referenced by Dial */
+extern int DialCtrl;  /* Referenced by Dial */
+extern int DialCancelRect;  /* Referenced by Dial */
+extern int DialDeleteRect;  /* Referenced by Dial */
+extern char DialFmtX[];  /* Format template for Dial */
+extern char DialFmtD[];  /* Format template for Dial */
+extern char DialTxtSettingsDialog[];  /* Display text for Dial */
+extern char DialTxtM[];  /* Display text for Dial */
+extern char DialTxtMaximumAttemptsRea[];  /* Display text for Dial */
+extern char DialData4[];  /* Referenced by Dial */
+extern char DialTxtReDialing[];  /* Display text for Dial */
+extern char DialTxtConnected[];  /* Display text for Dial */
+extern char DialTxtConnect[];  /* Display text for Dial */
+extern char DialTxtNoCarrier[];  /* Display text for Dial */
+extern char DialTxtNoConnectionReDial[];  /* Display text for Dial */
+extern char DialTxtBusy[];  /* Display text for Dial */
+extern char DialTxtSystemBusyReDialin[];  /* Display text for Dial */
+extern char DialTxtVoice[];  /* Display text for Dial */
+extern char DialTxtHumanVoiceDetected[];  /* Display text for Dial */
+extern char DialTxtNoDialtone[];  /* Display text for Dial */
+extern char DialTxtNoDialToneAborting[];  /* Display text for Dial */
+extern char DialTxtDialAborted[];  /* Display text for Dial */
+extern char DialTxtDeletedFromList[];  /* Display text for Dial */
+extern long PaneSize;  /* Pane size shared across routines */
+extern PhoneRec PhoneEntry;  /* Phone entry shared across routines */
+extern char SystemPath[];  /* System path shared across routines */
+extern long DialValue2;  /* Referenced by Dial */
+extern int DialPtr;  /* Referenced by Dial */
+extern int DialSeconds;  /* Shared by Dial and DialDefaults */
+extern int KeyCode;  /* Key code shared across routines */
+extern long DialPtr2;  /* Shared by Dial and DialStatus */
+extern long DialValue23;  /* Referenced by Dial */
+extern long DialValue21;  /* Referenced by Dial */
+extern long DialValue19;  /* Referenced by Dial */
+extern void far *DialValue17;  /* Shared by Dial and DialStatus */
+extern int DialValue15;  /* Referenced by Dial */
+extern int DialValue14;  /* Shared by Dial and DialStatus */
+extern int DialValue13;  /* Shared by Dial and DialStatus */
+extern char DialBuf[];  /* Working buffer used by Dial */
+extern int DialValue12;  /* Referenced by Dial */
+extern int DialValue11;  /* Referenced by Dial */
+extern int DialY;  /* Dial y shared across routines */
+extern int DialX;  /* Dial x shared across routines */
+extern PhoneRec far *DialValue10;  /* Shared by Dial and DialStatus */
+extern char far *DialValue8;  /* Shared by Dial and DialStatus */
 
 long far atol(const char far *s);
 int far bioskey(int cmd);
@@ -131,28 +131,36 @@ unsigned far strftime(char far *dst, unsigned max, char far *fmt,
 char far * far strstr(const char far *s1, const char far *s2);
 long far time(long far *t);
 
+/* Local call target for BCC. The object joiner resolves DialLabels in its own module. */
 void far DialLabels(int x1, int y1, int x2, int y2) {}
+/* Local call target for BCC. The object joiner resolves DialText in its own module. */
 void far DialText(int x1, int y1, int x2, int y2, char far *s) {}
+/* Local call target for BCC. The object joiner resolves DialMessage in its own module. */
 void far DialMessage(char far *s) {}
+/* Local call target for BCC. The object joiner resolves DialStatus in its own module. */
 void far DialStatus(void) {}
+/* Local call target for BCC. The object joiner resolves NextNumber in its own module. */
 int far NextNumber(int idx) {}
+/* Local call target for BCC. The object joiner resolves DialString in its own module. */
 char far * far DialString(PhoneRec far *entry, char far *num) {}
+/* Local call target for BCC. The object joiner resolves SendDial in its own module. */
 void far SendDial(char far *s) {}
 
+/* Handle dial. Uses OpenWindow and SendString. */
 void far Dial(PhoneRec far *entry, int index)
 {
-    int winX, winY, winRight, winBottom;
-    int mouseX, mouseY;
-    int gotEol;
-    int btnCount;
-    char far *connPtr;
-    char far *numPtr;
-    char far *dialStr;
-    WinRect far *win;
-    int sendConn;
-    int hadCarrier;
-    char reply[256];
-    int attempts[100];
+    int winX, winY, winRight, winBottom;  /* Passed to DialLabels, Window y, Window right, Window bottom */
+    int mouseX, mouseY;  /* Passed to GetMouse, Mouse y */
+    int gotEol;  /* Got end of line */
+    int btnCount;  /* Passed to DialogKey */
+    char far *connPtr;  /* Result from strstr */
+    char far *numPtr;  /* Number pointer */
+    char far *dialStr;  /* Result from DialString */
+    WinRect far *win;  /* Result from OpenWindow */
+    int sendConn;  /* Send conn */
+    int hadCarrier;  /* Result from Carrier */
+    char reply[256];  /* Passed to strstr */
+    int attempts[100];  /* Passed to setmem */
     int idx;
 
     sendConn = 0;

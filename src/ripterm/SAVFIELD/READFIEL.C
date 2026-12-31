@@ -4,10 +4,11 @@ extern int far farfree();
 extern long far GetMemory();
 extern int far read();
 
+/* Read field. Calls GetMemory. */
 int far ReadField(int src, char far *dest)
 {
     int temp;
-    long offset;
+    long offset;  /* Result from GetMemory */
 
     offset = 0L;
     if (!(*(long far *)dest)) {

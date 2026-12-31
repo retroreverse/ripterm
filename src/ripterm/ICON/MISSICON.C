@@ -1,10 +1,10 @@
 /* Missing icon. */
 
-extern int PenColor;
-extern int TextFace;
-extern int CharSize;
-extern char MissingIconData[];
-extern char IconTxtNotAvailable[];
+extern int PenColor;  /* Pen color shared across routines */
+extern int TextFace;  /* Text face shared across routines */
+extern int CharSize;  /* Character size shared across routines */
+extern char MissingIconData[];  /* Referenced by MissingIcon */
+extern char IconTxtNotAvailable[];  /* Display text for MissingIcon */
 extern int far outtextxy();
 extern int far rectangle();
 extern int far setcolor();
@@ -15,16 +15,17 @@ extern int far textwidth();
 extern int far JustifyLeft();
 extern long far Format();
 
+/* Handle missing icon. Calls JustifyLeft and Format. */
 void far MissingIcon(int value, int count, long target, long source)
 {
-    int length;
-    int length2;
+    int length;  /* Result from textwidth */
+    int length2;  /* Result from textwidth */
     int temp;
     int temp2;
     int temp3;
     int temp4;
-    long offset;
-    long offset2;
+    long offset;  /* Result from Format */
+    long offset2;  /* Passed to textheight */
 
     setcolor(12);
     setlinestyle(1, 0, 1);

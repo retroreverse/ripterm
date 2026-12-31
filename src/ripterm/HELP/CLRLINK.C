@@ -1,18 +1,19 @@
 /* Invert the current help link to clear its highlight. */
 
 typedef struct {
-    char topic[6];
-    int left, top, right, bottom;
+    char topic[6];  /* Topic */
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
 } Link;
 
-extern int LinkCount;
-extern Link *HelpLinks;
-extern unsigned WorkBuf, WorkSeg;
+extern int LinkCount;  /* Link count shared across routines */
+extern Link *HelpLinks;  /* Help links shared across routines */
+extern unsigned WorkBuf, WorkSeg;  /* Used together in ClearLink */
 extern void setlinestyle(int, unsigned, int);
 extern void setcolor(int);
 extern void GetImage(int, int, int, int, unsigned, unsigned);
 extern void putimage(int, int, unsigned, unsigned, int);
 
+/* Invert the current help link to clear its highlight. Calls GetImage. */
 void ClearLink(int i)
 {
     setlinestyle(0, 0, 1);

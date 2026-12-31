@@ -1,14 +1,14 @@
 /* Run app. */
 
-extern char DataSecurity;
-extern char AppTxtCantOpenApplicatio[];
-extern char AppFmtCantReadApplicatio[];
-extern char AppFmtApplicationDCannot[];
-extern char AppFmtRunS[];
-extern char far *WorkBuf;
-extern char AppCommand[];
-extern int AppMode;
-extern int AppFlags;
+extern char DataSecurity;  /* Data security shared across routines */
+extern char AppTxtCantOpenApplicatio[];  /* Display text for EditApps */
+extern char AppFmtCantReadApplicatio[];  /* Format template for EditApps */
+extern char AppFmtApplicationDCannot[];  /* Format template for RunApp */
+extern char AppFmtRunS[];  /* Format template for RunApp */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern char AppCommand[];  /* App command shared across routines */
+extern int AppMode;  /* App mode shared across routines */
+extern int AppFlags;  /* App flags shared across routines */
 extern int far close();
 extern int far sprintf();
 extern int far ExpandHost();
@@ -19,11 +19,12 @@ extern int far Message();
 extern int far OpenApps();
 extern int far ReadApp();
 
+/* Run app. Uses OpenApps and RunProgram. */
 void far RunApp(int value)
 {
-    int value2;
+    int value2;  /* Result from OpenApps */
     int temp;
-    char buf[256];
+    char buf[256];  /* Passed to RunProgram */
 
     if ((value2 = OpenApps()) == (-1)) {
         Message(-1, AppTxtCantOpenApplicatio);

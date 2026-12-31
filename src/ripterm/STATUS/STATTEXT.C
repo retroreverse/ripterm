@@ -1,39 +1,42 @@
 /* Show connection, logging and line settings. */
 
-extern long Version;
-extern int PortNumber;
-extern int Parity;
-extern int StopBits;
-extern int DataBits;
-extern long BaudRate;
-extern int PrinterPort;
-extern char FullDuplex;
-extern long LogFile;
-extern char LogPaused;
-extern int PrintEcho;
-extern char StatusTxtF1Help[];
-extern char StatusTxtF10Menu[];
-extern char StatusTxtPaused[];
-extern char PrinterFormat[];
-extern char StatusTxtRipscrip[];
-extern char LineFormat[];
-extern char PortFormat[];
-extern char VersionFormat[];
-extern char LogName[];
-extern int MaxY;
-extern int MaxX;
+extern long Version;  /* Version shared across routines */
+extern int PortNumber;  /* Port number shared across routines */
+extern int Parity;  /* Parity shared across routines */
+extern int StopBits;  /* Stop bits shared across routines */
+extern int DataBits;  /* Data bits shared across routines */
+extern long BaudRate;  /* Baud rate shared across routines */
+extern int PrinterPort;  /* Printer port shared across routines */
+extern char FullDuplex;  /* Full duplex shared across routines */
+extern long LogFile;  /* Log file shared across routines */
+extern char LogPaused;  /* Log paused shared across routines */
+extern int PrintEcho;  /* Print echo shared across routines */
+extern char StatusTxtF1Help[];  /* Display text for StatusText */
+extern char StatusTxtF10Menu[];  /* Display text for StatusText */
+extern char StatusTxtPaused[];  /* Display text for StatusText */
+extern char PrinterFormat[];  /* Referenced by StatusText */
+extern char StatusTxtRipscrip[];  /* Display text for StatusText */
+extern char LineFormat[];  /* Referenced by StatusText */
+extern char PortFormat[];  /* Referenced by StatusText */
+extern char VersionFormat[];  /* Referenced by StatusText */
+extern char LogName[];  /* Shared by Capture and StatusText */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far outtextxy();
 extern int far setcolor();
 extern int far settextjustify();
 extern int far sprintf();
 extern int far SystemFace();
 
+/* Local call target for BCC. The object joiner resolves StatusDivider in its own module. */
 int far StatusDivider() { }
+/* Local call target for BCC. The object joiner resolves LinkStatus in its own module. */
 int far LinkStatus() { }
 
+/* Show connection, logging and line settings. Uses SystemFace and LinkStatus. */
 void far StatusText(void)
 {
-    char buf[30];
+    char buf[30];  /* Passed to sprintf */
 
     SystemFace();
     settextjustify(0, 0);

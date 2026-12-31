@@ -6,16 +6,16 @@
 #include <string.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern char LineDelayText[], CharDelayText[];
-extern char AsciioptOkRect[];
-extern char AsciioptTxtAsciiSettings[];
-extern char AsciioptTxtAsciiUploadSettin[];
-extern char AsciioptTxtEnterValueFrom099[];
-extern long PaneSize;
-extern char AsciioptBuf2[], AsciioptBuf[];
+extern char LineDelayText[], CharDelayText[];  /* Used together in EditDelays */
+extern char AsciioptOkRect[];  /* Referenced by EditDelays */
+extern char AsciioptTxtAsciiSettings[];  /* Display text for EditDelays */
+extern char AsciioptTxtAsciiUploadSettin[];  /* Display text for EditDelays */
+extern char AsciioptTxtEnterValueFrom099[];  /* Display text for EditDelays */
+extern long PaneSize;  /* Pane size shared across routines */
+extern char AsciioptBuf2[], AsciioptBuf[];  /* Used together in EditDelays */
 extern void far DrawStatus();
 extern void far RaisedBox();
 extern void far KeyClick();
@@ -38,15 +38,18 @@ extern void far settextjustify();
 extern void far settextstyle();
 extern int far textwidth();
 
+/* Local call target for BCC. The object joiner resolves GetDelays in its own module. */
 void far GetDelays() {}
+/* Local call target for BCC. The object joiner resolves PutDelays in its own module. */
 void far PutDelays() {}
 
+/* Display and run the ASCII upload settings dialog. Uses GetDelays and DrawStatus. */
 void far EditDelays(void)
 {
-    Window far *win;
-    int mx, my;
-    char far *title;
-    int scan, key, btn;
+    Window far *win;  /* Result from OpenWindow */
+    int mx, my;  /* Passed to GetMouse, My */
+    char far *title;  /* Title */
+    int scan, key, btn;  /* Result from textwidth, Result from bioskey, Result from DoDialog */
 
     GetDelays();
     if ((win = OpenWindow(100, 60, 400, 155, 7, 7, 13)) == NULL) {

@@ -1,8 +1,8 @@
 /* Serial driver hooks. */
 
 extern void far NullHook();
-char far *PortHook = (char far *)NullHook;
-char ComhookData[1174] =
+char far *PortHook = (char far *)NullHook;  /* Shared by CallPortHook and SetPortHook */
+char ComhookData[1174] =  /* Comhook data */
     "Success\000"
     "General error\000"
     "Invalid port\000"

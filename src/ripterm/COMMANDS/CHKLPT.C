@@ -1,10 +1,11 @@
 /* Check printer. */
 
-extern int PrinterPort;
-extern char CommandsTxtPrinterPortNotSet[];
-extern char CommandsTxtNoPrinterSetupChe[];
+extern int PrinterPort;  /* Printer port shared across routines */
+extern char CommandsTxtPrinterPortNotSet[];  /* Display text for CheckPrinter */
+extern char CommandsTxtNoPrinterSetupChe[];  /* Display text for CheckPrinter */
 extern int far Message();
 
+/* Check printer. Calls Message. */
 int far CheckPrinter(void)
 {
     if (!PrinterPort) {

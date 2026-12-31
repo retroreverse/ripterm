@@ -1,21 +1,21 @@
 /* Handle keyboard selection from the menu bar. */
 
 typedef struct {
-    int value;
-    char rest[32];
+    int value;  /* Working value */
+    char rest[32];  /* Rest */
 } MenuField;
 
 typedef struct {
-    char *title;
-    char rest[30];
+    char *title;  /* Title */
+    char rest[30];  /* Rest */
 } MenuName;
 
-extern MenuField MenuLeft[], MenuRight[];
-extern MenuName MenuTitles[];
-extern unsigned MessageBuf, MessageSeg, HostBuffer, HostBufSeg;
-extern int MenuHeight, KeyMenuBarValue, TransferValue, MouseEnabled;
-extern int ViewLeft, ViewRight, ViewTop, ViewBottom, MaxX, MaxY;
-extern char HelpMode;
+extern MenuField MenuLeft[], MenuRight[];  /* Used together in CountLines */
+extern MenuName MenuTitles[];  /* Menu titles shared across routines */
+extern unsigned MessageBuf, MessageSeg, HostBuffer, HostBufSeg;  /* Group of 4 shared values */
+extern int MenuHeight, KeyMenuBarValue, TransferValue, MouseEnabled;  /* Group of 4 shared values */
+extern int ViewLeft, ViewRight, ViewTop, ViewBottom, MaxX, MaxY;  /* Used together in AutoZmodem */
+extern char HelpMode;  /* Shared by KeyMenuBar and PickHelp */
 
 extern int bioskey(int), toupper(int), getx(void), gety(void);
 extern int textwidth(char *);
@@ -27,13 +27,21 @@ extern void putimage(int, int, unsigned, unsigned, int);
 extern void ShadeBox(int, int, int, int, int, int, int);
 extern void KeyClick(void), MenuHelp(int, int, int);
 
+/* Local call target for BCC. The object joiner resolves MenuBar in its own module. */
 void MenuBar(void) { }
+/* Local call target for BCC. The object joiner resolves HiliteItem in its own module. */
 int HiliteItem(int menu, int item, int raised) { }
+/* Local call target for BCC. The object joiner resolves PullDown in its own module. */
 int PullDown(int menu, int x) { }
+/* Local call target for BCC. The object joiner resolves DropMenu in its own module. */
 int DropMenu(int menu, int hilite) { }
+/* Local call target for BCC. The object joiner resolves FirstItem in its own module. */
 int FirstItem(int menu) { }
+/* Local call target for BCC. The object joiner resolves LastItem in its own module. */
 int LastItem(int menu) { }
+/* Local call target for BCC. The object joiner resolves NextItem in its own module. */
 int NextItem(int menu, int item) { }
+/* Local call target for BCC. The object joiner resolves PrevItem in its own module. */
 int PrevItem(int menu, int item) { }
 
 #define Current KeyMenuBarValue
@@ -42,10 +50,11 @@ int PrevItem(int menu, int item) { }
              MenuHeight + 7, HostBuffer, HostBufSeg); \
     putimage(MenuLeft[Current].value, 0, HostBuffer, HostBufSeg, 4)
 
+/* Handle keyboard selection from the menu bar. Uses HideMouse and MenuHelp. */
 void KeyMenuBar(void)
 {
-    int item = -1, menu = 0, selected, open = 0, repeat = 0;
-    int i, scan, left, bottom, right, key;
+    int item = -1, menu = 0, selected, open = 0, repeat = 0;  /* Result from FirstItem */
+    int i, scan, left, bottom, right, key;  /* Scan code, Result from getx, Result from gety, Right, Result from bioskey */
 
     TransferValue = 0;
     if (ViewBottom != MaxY || ViewTop || ViewLeft || ViewRight != MaxX)

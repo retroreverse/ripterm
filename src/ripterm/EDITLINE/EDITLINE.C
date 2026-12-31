@@ -1,16 +1,16 @@
 /* Edit a line and return the key that completed the field. */
 
-extern int InsertMode, EditLineValue;
+extern int InsertMode, EditLineValue;  /* Used together in EditLine */
 typedef char far *(far *InsertProc)();
-extern int EditlineValue2;
-extern int EditCode;
-extern int EditImage;
-extern int EditLineValue3;
-extern char EditlineFmtS[];
-extern char EditlineTxtTextTooWideFit[];
+extern int EditlineValue2;  /* Shared by EditKey and EditLine */
+extern int EditCode;  /* Shared by EditKey and EditLine */
+extern int EditImage;  /* Edit image shared across routines */
+extern int EditLineValue3;  /* Referenced by EditLine */
+extern char EditlineFmtS[];  /* Format template for EditLine */
+extern char EditlineTxtTextTooWideFit[];  /* Display text for EditLine */
 #include <ctype.h>
-extern int MaxX;
-extern int EditWidth;
+extern int MaxX;  /* Maximum x shared across routines */
+extern int EditWidth;  /* Edit width shared across routines */
 extern int far bioskey();
 extern int far moveto();
 extern int far movmem();
@@ -32,18 +32,19 @@ extern int far EditKey();
 extern int far EditPrintf();
 extern int far PaintEdit();
 
+/* Edit a line and return the key that completed the field. Called by DoDialog and Prompt. */
 int far EditLine(int x, int y, int type, int advance, int mode, int allowEmpty,
                  char far *line, int limit, long colors, long normal,
                  long check, int help)
 {
-    int ch, scan;
-    int length;
-    int result;
-    int pos = 0;
-    char far *paste = 0;
-    char far *insert = 0;
+    int ch, scan;  /* Result from EditKey, Scan code */
+    int length;  /* Data length */
+    int result;  /* Dispatch selector */
+    int pos = 0;  /* Result from strlen */
+    char far *paste = 0;  /* Paste */
+    char far *insert = 0;  /* Insert */
     char saved[128];
-    char blank[256];
+    char blank[256];  /* Passed to setmem */
 
     settextstyle(0, 0, 0);
     settextjustify(0, 0);

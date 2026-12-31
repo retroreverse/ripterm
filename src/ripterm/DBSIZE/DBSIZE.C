@@ -1,15 +1,16 @@
 /* Database size. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbReadSize();
 extern int far IxCurrent();
 extern int far ChainFind();
 
+/* Handle size in the record database. Uses ChainFind and DbReadSize. */
 int far DbSize(char far *db, char far *record, char far *field)
 {
-    int result;
-    long offset;
+    int result;  /* Result from IxCurrent */
+    long offset;  /* Displacement */
 
     DbError = 0;
     (*(int far *)field) = 0;

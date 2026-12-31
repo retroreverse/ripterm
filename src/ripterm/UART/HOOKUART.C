@@ -7,10 +7,11 @@ extern long far FindIrq();
 extern int far IrqOn();
 extern int far IrqOff();
 
+/* Determine the hook UART. Uses DosEnvironment and InstallIrq. */
 int far HookUart(char far *port)
 {
-    char far *uart;
-    char far *status;
+    char far *uart;  /* Result from FindIrq */
+    char far *status;  /* Operation status */
 
     if (DosEnvironment()) {
         uart = (char far *)FindIrq((*(int far *)(port + 16)));

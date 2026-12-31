@@ -2,6 +2,7 @@
 
 extern int far farfree();
 
+/* Free macro. Calls farfree. */
 int far FreeMacro(char far *macro)
 {
     if (macro) {

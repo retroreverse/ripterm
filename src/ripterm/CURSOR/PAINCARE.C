@@ -1,13 +1,13 @@
 /* Paint caret. */
 
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int MouseVisible;
-extern char SavedCell[];
-extern int MaxY;
-extern int MaxX;
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int MouseVisible;  /* Mouse visible shared across routines */
+extern char SavedCell[];  /* Shared by HideCaret and PaintCaret */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far putimage();
 extern int far setviewport();
 extern int far CellHeight();
@@ -16,8 +16,10 @@ extern int far GetImage();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Local call target for BCC. The object joiner resolves CaretRect in its own module. */
 int far CaretRect() { }
 
+/* Paint caret. Uses HideMouse and ShowMouse. */
 void far PaintCaret(void)
 {
     int temp;

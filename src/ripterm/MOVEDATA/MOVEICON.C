@@ -1,20 +1,20 @@
 /* Move icon. */
 
-extern char MovedataFmtS[];
-extern char MovedataTxtText[];
-extern char MovedataTxtColon[];
-extern char MovedataTxtRiptermNotFullySe[];
-extern char MovedataTxtWrongLocationOnYo[];
-extern char MovedataTxtCorrectlyItWillHa[];
-extern char MovedataTxtIcons[];
-extern char MovedataTxtSubDirectory[];
-extern char MovedataTxtCopyingFile[];
-extern char MovedataFmtIconsS[];
-extern char MovedataTxtDone[];
-extern char MovedataTxtError[];
-extern long MovedataValue3;
-extern int MovedataValue;
-extern int KeyCode;
+extern char MovedataFmtS[];  /* Format template for MoveFont */
+extern char MovedataTxtText[];  /* Display text for MoveFonts */
+extern char MovedataTxtColon[];  /* Display text for MoveFont */
+extern char MovedataTxtRiptermNotFullySe[];  /* Display text for MoveIcon */
+extern char MovedataTxtWrongLocationOnYo[];  /* Display text for MoveFont */
+extern char MovedataTxtCorrectlyItWillHa[];  /* Display text for MoveFont */
+extern char MovedataTxtIcons[];  /* Display text for MoveIcon */
+extern char MovedataTxtSubDirectory[];  /* Display text for MoveFont */
+extern char MovedataTxtCopyingFile[];  /* Display text for MoveFont */
+extern char MovedataFmtIconsS[];  /* Format template for MoveIcon */
+extern char MovedataTxtDone[];  /* Display text for MoveFont */
+extern char MovedataTxtError[];  /* Display text for MoveFont */
+extern long MovedataValue3;  /* Shared by MoveIcons and MoveIcon */
+extern int MovedataValue;  /* Movedata value shared across routines */
+extern int KeyCode;  /* Key code shared across routines */
 
 int far bioskey(int cmd);
 void far clrscr(void);
@@ -24,9 +24,12 @@ int far unlink(const char far *path);
 void far textcolor(int color);
 int far toupper(int ch);
 
+/* Local call target for BCC. The object joiner resolves CopyFile in its own module. */
 int far CopyFile(char far *src, char far *dst) {}
+/* Local call target for BCC. The object joiner resolves MovePrompt in its own module. */
 void far MovePrompt(char far *name) {}
 
+/* Move icon. Uses MovePrompt and Format. */
 int far MoveIcon(char far *name)
 {
     if (MovedataValue3 == 0) {

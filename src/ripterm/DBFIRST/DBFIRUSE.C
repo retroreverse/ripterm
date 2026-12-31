@@ -3,6 +3,7 @@
 int cdecl __abs__(int);
 extern int far DbReadSize();
 
+/* Handle first used in the record database. Calls DbReadSize. */
 int far DbFirstUsed(char far *db, char far *record)
 {
     int temp;

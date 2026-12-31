@@ -1,44 +1,45 @@
 /* Set up the transfer buffer and protocol defaults. */
 
 typedef struct {
-    char driver[10];
-    int error;
-    char mode[6];
-    int (far *read)();
-    char control[48];
-    long (far *pending)();
+    char driver[10];  /* Driver */
+    int error;  /* Error code */
+    char mode[6];  /* File open mode */
+    int (far *read)();  /* Read callback */
+    char control[48];  /* Control */
+    long (far *pending)();  /* Pending callback */
 } Port;
 
 typedef struct {
-    void *first;
-    void (far *close)();
+    void *first;  /* First */
+    void (far *close)();  /* Close callback */
 } FileList;
 
 typedef struct {
-    FileList *list;
-    long count, block, size, position, stamp, start, elapsed;
-    void *buffer, *file;
-    Port *port;
-    long timeout;
-    int error, last, retries, limit, flags, state, sent, received;
-    char protocol;
-    int mode;
+    FileList *list;  /* List */
+    long count, block, size, position, stamp, start, elapsed;  /* Element count, Block, Storage size, Position, Stamp, Starting position, Elapsed */
+    void *buffer, *file;  /* Working storage, File reference */
+    Port *port;  /* Port reference */
+    long timeout;  /* Timeout limit */
+    int error, last, retries, limit, flags, state, sent, received;  /* Error code, Last, Retries, Upper bound, Option bits, State, Sent, Received */
+    char protocol;  /* Protocol */
+    int mode;  /* Operating mode */
     union {
-        long offset;
+        long offset;  /* Displacement */
         struct {
-            int length, padding;
+            int length, padding;  /* Data length, Padding */
         } packet;
     } param;
-    int check;
-    char delay, pad, padChar, end, quote, binary, spare[4], repeat;
+    int check;  /* Check */
+    char delay, pad, padChar, end, quote, binary, spare[4], repeat;  /* Delay, Layout padding, Pad character, End, Quote, Binary, Spare, Repeat */
 } Transfer;
 
-extern char XferTxtFailedAllocateXfer[];
+extern char XferTxtFailedAllocateXfer[];  /* Display text for StartXfer */
 extern void *far AllocXfer(int);
 extern void far XferLog(Transfer *, char *);
 extern void far EndXfer(Transfer *);
 extern int far AbortXfer(Transfer *);
 
+/* Set up the transfer buffer and protocol defaults. Uses AllocXfer and AbortXfer. */
 int far StartXfer(Transfer *xfer)
 {
     xfer->error = 0;

@@ -3,11 +3,12 @@
 extern int far memmove();
 extern int far IxCopyParent();
 
+/* Move index links. Calls IxCopyParent. */
 int far IxMoveLinks(long index, long page, char far *key, int slot)
 {
     int value;
-    char far *pagePtr;
-    long offset;
+    char far *pagePtr;  /* Address of the index page */
+    long offset;  /* Passed to memmove */
 
     if ((*(int far *)(key + 12)) > 0) {
         pagePtr = key + 16;

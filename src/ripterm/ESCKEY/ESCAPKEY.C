@@ -1,13 +1,14 @@
 /* Escape key test. */
 
-extern char _ctype[];
-extern int AsciiCode;
+extern char _ctype[];  /* Ctype shared across routines */
+extern int AsciiCode;  /* Shared by EscapeKey and PollKey */
 extern int far bioskey();
 extern int far toupper();
 
+/* Determine the escape key. Calls bioskey and toupper. */
 int far EscapeKey(void)
 {
-    int key;
+    int key;  /* Result from bioskey */
 
     if (!(key = bioskey(1))) {
         AsciiCode = -1;

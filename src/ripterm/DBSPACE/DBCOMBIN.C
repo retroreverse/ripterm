@@ -4,6 +4,7 @@ extern int far DbAdjacent();
 extern long far DbRemoveBlock();
 extern long far DbSplitBlock();
 
+/* Handle combine in the record database. Uses DbAdjacent and DbRemoveBlock. */
 int far DbCombine(char far *db, long record, int field, long length, int pos,
     long size, int option)
 {

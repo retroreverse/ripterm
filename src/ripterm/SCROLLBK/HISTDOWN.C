@@ -1,11 +1,11 @@
 /* History down. */
 
-extern long MessageBuf;
-extern int HistoryRows;
-extern int HistoryCols;
-extern char ScrollbkFmt8080S[];
-extern int MaxX;
-extern long HistoryPos;
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern int HistoryRows;  /* History rows shared across routines */
+extern int HistoryCols;  /* History cols shared across routines */
+extern char ScrollbkFmt8080S[];  /* Format template for HistoryDown */
+extern int MaxX;  /* Maximum x shared across routines */
+extern long HistoryPos;  /* History position shared across routines */
 extern int far bar();
 extern int far setfillstyle();
 extern int far sprintf();
@@ -14,13 +14,17 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern int far TrimRight();
 
+/* Local call target for BCC. The object joiner resolves HistoryInk in its own module. */
 int far HistoryInk() { }
+/* Local call target for BCC. The object joiner resolves HistoryText in its own module. */
 int far HistoryText() { }
+/* Local call target for BCC. The object joiner resolves ScrollHistory in its own module. */
 int far ScrollHistory() { }
 
+/* Handle history down. Uses HideMouse and ShowMouse. */
 void far HistoryDown(void)
 {
-    char far *node;
+    char far *node;  /* Result from ListForward */
 
     HideMouse();
     HistoryInk(7);

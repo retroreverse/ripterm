@@ -1,29 +1,31 @@
 /* Alloc rows. */
 
-extern long PhoneBuf2;
-extern long PhoneBuf3;
-extern long PhoneBuf4;
-extern long PhoneBuf5;
-extern long PhoneBuf6;
-extern long PhoneBuf7;
-extern long PhoneBuf8;
-extern long PhoneBuf9;
-extern long PhoneBuf10;
-extern long PhoneBuf11;
-extern long PhoneValue2;
-extern long AllocRowsCtrl;
-extern long AllocRowsCtrl2;
-extern long AllocRowsCtrl3;
-extern long AllocRowsCtrl4;
-extern long AllocRowsCtrl5;
-extern long AllocRowsCtrl6;
-extern long AllocRowsCtrl7;
-extern long AllocRowsCtrl8;
-extern long PhoneValue3;
+extern long PhoneBuf2;  /* Working buffer used by AllocRows */
+extern long PhoneBuf3;  /* Working buffer used by AllocRows */
+extern long PhoneBuf4;  /* Working buffer used by AllocRows */
+extern long PhoneBuf5;  /* Working buffer used by AllocRows */
+extern long PhoneBuf6;  /* Working buffer used by AllocRows */
+extern long PhoneBuf7;  /* Working buffer used by AllocRows */
+extern long PhoneBuf8;  /* Working buffer used by AllocRows */
+extern long PhoneBuf9;  /* Working buffer used by AllocRows */
+extern long PhoneBuf10;  /* Working buffer used by AllocRows */
+extern long PhoneBuf11;  /* Working buffer used by AllocRows */
+extern long PhoneValue2;  /* Shared by AllocRows and FormatEntry */
+extern long AllocRowsCtrl;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl2;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl3;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl4;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl5;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl6;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl7;  /* Referenced by AllocRows */
+extern long AllocRowsCtrl8;  /* Referenced by AllocRows */
+extern long PhoneValue3;  /* Referenced by AllocRows */
 extern long far GetMemory();
 
+/* Local call target for BCC. The object joiner resolves FreeRows in its own module. */
 int far FreeRows() { }
 
+/* Allocate rows. Calls GetMemory and FreeRows. */
 int far AllocRows(void)
 {
     PhoneValue2 = (PhoneBuf2 = GetMemory(61));

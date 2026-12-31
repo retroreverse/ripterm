@@ -1,13 +1,13 @@
 /* Store a variable while the port is paused. */
 
 typedef struct {
-    char driver[106];
-    void(far *pause)();
+    char driver[106];  /* Driver */
+    void(far *pause)();  /* Pause callback */
 } Port;
 
-extern int ComPort, ComPortSeg;
-extern int VarFile, VarFileSeg, VarRecord, VarRecordSeg;
-extern char PutVariableFlag[], VardbTxtCannotStoreStoring[];
+extern int ComPort, ComPortSeg;  /* Used together in HostChoice */
+extern int VarFile, VarFileSeg, VarRecord, VarRecordSeg;  /* Used together in GetVariable */
+extern char PutVariableFlag[], VardbTxtCannotStoreStoring[];  /* Used together in PutVariable */
 extern int far Message();
 extern int far DbUpdate();
 extern int far DbFlush();
@@ -18,11 +18,12 @@ extern int far DbFind();
 #define RECORD_HANDLE VarRecord, VarRecordSeg
 #define PORT (*(Port far **)&ComPort)
 
+/* Store a variable while the port is paused. Uses DbFind and DbWrite. */
 int far PutVariable(char far *name, char far *value)
 {
-    int result;
-    char far *key[2];
-    char far *fields[4];
+    int result;  /* Result from DbFind */
+    char far *key[2];  /* Key code */
+    char far *fields[4];  /* Fields */
 
     if ((VarFile | VarFileSeg) && (VarRecord | VarRecordSeg)) {
         PORT->pause(ComPort, ComPortSeg, 1);

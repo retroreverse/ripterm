@@ -1,31 +1,32 @@
 /* Read the command line and collect startup options. */
 
-extern char LastCarrier;
-extern char OnlineStart;
-extern char TerminalFlag;
-extern char TitleEnabled;
-extern char CmdlineFlag;
-extern char TermTxtRiptermPho[];
-extern char CmdlineFlag2;
-extern char ConfigFile[];
-extern int StartupEntry;
-extern char CmdlineTxtQuery[];
-extern char CmdlineTxtHelp[];
-extern char CmdlineTxtHelp2[];
-extern char CmdlineTxtHelp3[];
-extern char CmdlineTxtText[];
-extern char CmdlineTxtCnf[];
-extern char CmdlineTxtPho[];
+extern char LastCarrier;  /* Last carrier shared across routines */
+extern char OnlineStart;  /* Online start shared across routines */
+extern char TerminalFlag;  /* Terminal flag shared across routines */
+extern char TitleEnabled;  /* Title enabled shared across routines */
+extern char CmdlineFlag;  /* Shared by ParseArgs and InitTerminal */
+extern char TermTxtRiptermPho[];  /* Display text for ParseArgs */
+extern char CmdlineFlag2;  /* Cmdline flag 2 shared across routines */
+extern char ConfigFile[];  /* Config file shared across routines */
+extern int StartupEntry;  /* Shared by ParseArgs and Terminal */
+extern char CmdlineTxtQuery[];  /* Display text for ParseArgs */
+extern char CmdlineTxtHelp[];  /* Display text for ParseArgs */
+extern char CmdlineTxtHelp2[];  /* Display text for ParseArgs */
+extern char CmdlineTxtHelp3[];  /* Display text for ParseArgs */
+extern char CmdlineTxtText[];  /* Display text for ParseArgs */
+extern char CmdlineTxtCnf[];  /* Display text for ParseArgs */
+extern char CmdlineTxtPho[];  /* Display text for ParseArgs */
 extern int far strcpy(), stricmp(), strupr(), toupper();
 extern unsigned far strlen();
 extern long far atol();
-extern char _ctype[];
+extern char _ctype[];  /* Ctype shared across routines */
 extern void far DefaultExt(), SetZoom(), ScriptName(), Usage();
 
+/* Read the command line and collect startup options. Uses Usage and SetZoom. */
 void far ParseArgs(int argc, char far * far *argv)
 {
     int i, j;
-    int done;
+    int done;  /* Done */
 
     for (i = 1; i < argc; i++) {
         done = 1;

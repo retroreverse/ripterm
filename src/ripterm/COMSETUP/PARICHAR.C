@@ -1,5 +1,6 @@
 /* Get the parity letter for the status line. */
 
+/* Get the parity letter for the status line. Called by StartPort. */
 int far ParityChar(int parity)
 {
     switch (parity) {

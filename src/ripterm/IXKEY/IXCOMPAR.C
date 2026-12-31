@@ -2,9 +2,10 @@
 
 #include <string.h>
 
+/* Compare index keys without regard to case. Calls memicmp. */
 int far IxCompare(char *left, int len, char *right, int size)
 {
-    int order;
+    int order;  /* Result from memicmp */
 
     if (!len)
         return !size ? 0 : -1;

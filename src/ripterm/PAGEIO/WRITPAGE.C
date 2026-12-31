@@ -3,9 +3,10 @@
 extern long far lseek();
 extern int far write();
 
+/* Write a full index page at its file position. Calls lseek and write. */
 int far WritePage(int handle, long page, int size, long buffer)
 {
-    long offset;
+    long offset;  /* Displacement */
 
     offset = (page * ((long)size));
     if ((lseek(handle, offset, 0)) != offset) {

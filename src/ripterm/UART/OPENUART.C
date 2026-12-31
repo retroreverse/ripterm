@@ -27,12 +27,14 @@ extern int far UnlinkPort();
 extern int far ErrorPort();
 extern long far AllocPort();
 
+/* Local call target for BCC. The object joiner resolves BindUart in its own module. */
 int far BindUart(char far * port, char far * speed, char mode, char far *
     settings) { }
 
+/* Set up the port descriptor and its receive queue. Uses AllocPort and BindUart. */
 long far OpenUart(int number, long speed, char bits, long parity)
 {
-    char far *uart;
+    char far *uart;  /* Result from AllocPort */
 
     uart = (char far *)AllocPort(122);
     if (!uart) {

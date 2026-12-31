@@ -1,17 +1,18 @@
 /* ZMODEM file info. */
 
-extern char ZTxtSendfileSendingFil[];
-extern char ZFmtStrippedFilenameS[];
-extern char ZFmtSCLdLo0[];
+extern char ZTxtSendfileSendingFil[];  /* Display text for ZFileInfo */
+extern char ZFmtStrippedFilenameS[];  /* Format template for ZFileInfo */
+extern char ZFmtSCLdLo0[];  /* Format template for ZFileInfo */
 extern int far sprintf();
 extern int far XferLog();
 extern int far OpenXferFile();
 extern long far BaseName();
 
+/* Handle the ZMODEM file info step. Uses OpenXferFile and BaseName. */
 int far ZFileInfo(char far *transfer)
 {
     int temp;
-    long offset;
+    long offset;  /* Result from BaseName */
 
     temp = ((int (far *)())(*(long far *)(*(char far * far
         *)transfer)))((*(long far *)transfer));

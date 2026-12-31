@@ -1,15 +1,17 @@
 /* Reset keys. */
 
-extern int BreakCheck;
-extern int BreakHook;
+extern int BreakCheck;  /* Break check shared across routines */
+extern int BreakHook;  /* Shared by ResetKeys and SetBreak */
 extern int far int86();
 extern int far RemoveIrq();
 
+/* Local call target for BCC. The object joiner resolves SetBreak in its own module. */
 int far SetBreak() { }
 
+/* Reset keys. Calls SetBreak and RemoveIrq. */
 int far ResetKeys(int value)
 {
-    char regs[16];
+    char regs[16];  /* Regs */
 
     switch (value) {
     case 0:

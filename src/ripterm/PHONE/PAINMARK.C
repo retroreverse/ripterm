@@ -1,11 +1,12 @@
 /* Paint marks. */
 
-extern char Marked[];
-extern char TermTxt250[];
-extern char PhoneRowState[];
+extern char Marked[];  /* Marked shared across routines */
+extern char TermTxt250[];  /* Display text for EditEntries */
+extern char PhoneRowState[];  /* Phone row state shared across routines */
 extern int far HideMouse();
 extern int far ShowButton();
 
+/* Paint marks. Calls HideMouse and ShowButton. */
 void far PaintMarks(long entry)
 {
     int i;

@@ -4,19 +4,19 @@
 #include <stdio.h>
 
 typedef struct {
-    int x, y, width, height;
+    int x, y, width, height;  /* Origin and dimensions */
 } Window;
 
-extern char far *Version;
-extern char AboutFlag, AboutFlag2, AboutFlag3, TermTxtBackspace2;
-extern char far *MessageBuf;
-extern char far *HostBuffer;
-extern char AboutOkRect[];
-extern char far *AboutRedPtr;
-extern char AboutTxtAboutBox[], AboutFmtSoftwareDateS[];
-extern char AboutTxtJul151993[], AboutTxtRip[], AboutTxtTerm[];
-extern char AboutFmtVS[], AboutTxtCrew[];
-extern long PaneSize;
+extern char far *Version;  /* Version shared across routines */
+extern char AboutFlag, AboutFlag2, AboutFlag3, TermTxtBackspace2;  /* Used together in AboutBox */
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char far *HostBuffer;  /* Host buffer shared across routines */
+extern char AboutOkRect[];  /* Referenced by AboutBox */
+extern char far *AboutRedPtr;  /* Referenced by AboutBox */
+extern char AboutTxtAboutBox[], AboutFmtSoftwareDateS[];  /* Used together in AboutBox */
+extern char AboutTxtJul151993[], AboutTxtRip[], AboutTxtTerm[];  /* Used together in AboutBox */
+extern char AboutFmtVS[], AboutTxtCrew[];  /* Used together in AboutBox */
+extern long PaneSize;  /* Pane size shared across routines */
 extern void far bar();
 extern void far RaisedBox();
 extern void far KeyClick();
@@ -39,14 +39,16 @@ extern void far setfillstyle();
 extern void far settextjustify();
 extern void far settextstyle();
 
+/* Local call target for BCC. The object joiner resolves AboutPanel in its own module. */
 void far AboutPanel() {}
 
+/* Display the RIPterm About box and color customizer. Uses OpenWindow and ApplyPen. */
 void far AboutBox(void)
 {
-    Window far *win;
-    int mx, my, shifts, titleX;
+    Window far *win;  /* Result from OpenWindow */
+    int mx, my, shifts, titleX;  /* Passed to GetMouse, My, Result from bioskey, Title x */
     int c1, c2, c3, c4;
-    int key, centerX, scan;
+    int key, centerX, scan;  /* Result from bioskey, Center x, Result from DoDialog */
 
     c1 = AboutFlag;
     c2 = AboutFlag2;

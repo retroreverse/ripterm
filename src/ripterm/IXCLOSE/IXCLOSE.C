@@ -1,8 +1,8 @@
 /* Close an index and release its file on the last close. */
 
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far IxFlush();
 extern int far IxFreeFile();
 extern int far IxValidFile();
@@ -10,10 +10,11 @@ extern int far IxFreeHandle();
 extern int far IxValid();
 extern int far CacheClose();
 
+/* Close an index and release its file on the last close. Uses IxValid and IxFreeFile. */
 int far IxClose(char far *handle)
 {
-    int error, site;
-    char far *file;
+    int error, site;  /* Local copy of IxError, Local copy of IxErrorSite */
+    char far *file;  /* Passed to IxValidFile */
 
     IxOperation = 3;
     IxError = (error = 0);

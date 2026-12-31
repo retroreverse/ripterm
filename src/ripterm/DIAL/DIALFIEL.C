@@ -3,6 +3,7 @@
 extern int far ColorText();
 extern int far RaisedBox();
 
+/* Handle dial field. Calls RaisedBox and ColorText. */
 void far DialField(int value, int count, int limit, int mode, int flags, long
     offset)
 {

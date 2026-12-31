@@ -1,6 +1,6 @@
 /* Button images and RIP commands. */
 
-char LineBreak[4] = "\n\r";
+char LineBreak[4] = "\n\r";  /* Referenced by SendLine */
 unsigned char ButtonImagePart2[100] = {     /* 19 x 15, four BGI planes */
     18, 0, 14, 0,
     0x7f,0xff,0xc0,0xff,0xff,0xe0,0xff,0xff,0xe0,0xff,0xff,0xe0,

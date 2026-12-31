@@ -1,5 +1,6 @@
 /* Index header sum. */
 
+/* Handle header sum in the index tree. */
 int far IxHeaderSum(char far *buffer, int length)
 {
     int i, j;

@@ -5,23 +5,24 @@
 #include <string.h>
 
 typedef struct {
-    char info[26];
-    int (far *send)();
+    char info[26];  /* Info */
+    int (far *send)();  /* Send callback */
 } Port;
 
-extern unsigned ComPort, ComPortSeg;
-extern char *FieldList[];
-extern char ScriptTxtChooseOneFollowing[], ScriptTxtText[], ScriptTxtText2[];
+extern unsigned ComPort, ComPortSeg;  /* Used together in HostChoice */
+extern char *FieldList[];  /* Field list shared across routines */
+extern char ScriptTxtChooseOneFollowing[], ScriptTxtText[], ScriptTxtText2[];  /* Used together in HostChoice */
 extern int far AllocFields(void), far Choose();
 extern void far FreeFields(void), far CopyField(int, char *);
 extern char *far SkipField(char *);
 
+/* Display the host choices and send the selected reply. Uses AllocFields and Choose. */
 int far HostChoice(char *text, char **next, int pause)
 {
-    int required = 0;
-    char *after, *start, *sep, *end, *label;
-    int length[20];
-    char prompt[62], *reply[20];
+    int required = 0;  /* Required */
+    char *after, *start, *sep, *end, *label;  /* After, Result from strstr, Result from SkipField, Label */
+    int length[20];  /* Data length */
+    char prompt[62], *reply[20];  /* Passed to strcpy, Reply */
     int count = 0, choice;
 
     if (!text || !*text)

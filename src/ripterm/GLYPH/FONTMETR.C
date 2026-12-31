@@ -1,19 +1,20 @@
 /* Font metrics. */
 
-extern char FontWidths[];
-extern char FontNumber;
-extern char FontSteps[];
-extern char FontSizes[];
-extern char far *FontData;
-extern int FontOffset;
-extern char GlyphHeight[];
-extern char GlyphWidth[];
-extern int GlyphSize;
-extern char GlyphImage[];
-extern char GlyphWidthHi[];
-extern char GlyphBottom;
-extern char GlyphHeightHi;
+extern char FontWidths[];  /* Font widths shared across routines */
+extern char FontNumber;  /* Font number shared across routines */
+extern char FontSteps[];  /* Font steps shared across routines */
+extern char FontSizes[];  /* Referenced by FontMetrics */
+extern char far *FontData;  /* Font data shared across routines */
+extern int FontOffset;  /* Shared by FontMetrics and MakeGlyph */
+extern char GlyphHeight[];  /* Shared by FontMetrics and MakeGlyph */
+extern char GlyphWidth[];  /* Shared by FontMetrics and MakeGlyph */
+extern int GlyphSize;  /* Referenced by FontMetrics */
+extern char GlyphImage[];  /* Shared by FontMetrics and MakeGlyph */
+extern char GlyphWidthHi[];  /* Referenced by FontMetrics */
+extern char GlyphBottom;  /* Referenced by FontMetrics */
+extern char GlyphHeightHi;  /* Referenced by FontMetrics */
 
+/* Handle font metrics. */
 void far FontMetrics(void)
 {
     GlyphSize = (*(int *)&FontSizes[FontNumber << 1]);

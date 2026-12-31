@@ -4,11 +4,12 @@
 
 extern void far SortCorners(), BackPlanes();
 
+/* Copy scan lines backward to scroll the window down. Calls SortCorners and BackPlanes. */
 void far MoveRowsDown(int page, int left, int top, int right, int bottom,
                       int lines)
 {
-    unsigned base;
-    int dest, column;
+    unsigned base;  /* Base address */
+    int dest, column;  /* Destination address, Column */
 
     SortCorners(&left, &top, &right, &bottom);
     base = !page ? 0 : 0x8000;

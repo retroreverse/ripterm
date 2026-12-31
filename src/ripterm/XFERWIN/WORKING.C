@@ -1,7 +1,7 @@
 /* Center the protocol name in the transfer window. */
 
-extern char XferwinFmtWorkingS[];
-extern char XferwinTxtWorking[];
+extern char XferwinFmtWorkingS[];  /* Format template for Working */
+extern char XferwinTxtWorking[];  /* Display text for Working */
 extern int far bar();
 extern int far setcolor();
 extern int far setfillstyle();
@@ -11,11 +11,12 @@ extern int far JustifyLeft();
 extern int far SystemFace();
 extern int far ColorText();
 
+/* Center the protocol name in the transfer window. Uses SystemFace and ColorText. */
 void far Working(char far *window, int protocol, char far *name)
 {
     int y, x;
-    int length;
-    char buf[128];
+    int length;  /* Result from textwidth */
+    char buf[128];  /* Passed to sprintf */
 
     if (protocol >= 5) {
         y = 17;

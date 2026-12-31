@@ -1,54 +1,55 @@
 /* Follow the index tree to the leaf and return the key position. */
 
 typedef struct {
-    int offset, length;
-    long record;
+    int offset, length;  /* Displacement, Data length */
+    long record;  /* Record reference */
 } LeafEntry;
 
 typedef struct {
-    int offset, length;
-    long record, child;
+    int offset, length;  /* Displacement, Data length */
+    long record, child;  /* Record reference, Child page reference */
 } Branch;
 
 typedef struct {
-    long child, next, prev;
-    int count, used;
+    long child, next, prev;  /* Child page reference, Link to the next entry, Link to the preceding entry */
+    int count, used;  /* Element count, Used */
     union {
-        LeafEntry leaf[1];
-        Branch branch[1];
+        LeafEntry leaf[1];  /* Leaf */
+        Branch branch[1];  /* Branch */
     } slot;
 } Page;
 
 typedef struct {
-    int size;
-    long root;
-    char header[26];
-    void *file;
+    int size;  /* Storage size */
+    long root;  /* Root */
+    char header[26];  /* Header */
+    void *file;  /* File reference */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *owner;
-    int (far *compare)(char *, int, char *, int);
-    int flags;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *owner;  /* Owner */
+    int (far *compare)(char *, int, char *, int);  /* Compare callback */
+    int flags;  /* Option bits */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *far CacheRead(void *, long);
 extern int far CacheRelease(void *, Page *);
 
 extern int far IxScanPage(Index *, char *, int, long, Page *, int *);
 
+/* Handle check key in the index tree. Uses CacheRead and CacheRelease. */
 int far IxCheckKey(Index *index, char *key, int len, long record,
                    long *where, int *slot)
 {
-    long pos;
-    Page *page;
-    int entry;
-    void *file;
-    int order;
+    long pos;  /* Current position */
+    Page *page;  /* Result from CacheRead */
+    int entry;  /* Entry */
+    void *file;  /* Passed to CacheRead */
+    int order;  /* Result from IxScanPage */
 
     file = index->owner->file;
     pos = index->owner->root;

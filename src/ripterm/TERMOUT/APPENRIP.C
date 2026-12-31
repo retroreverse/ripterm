@@ -1,8 +1,9 @@
 /* Add a character to the RIP command line. */
 
-extern char *RipBuffer;
-extern int RipLength;
+extern char *RipBuffer;  /* RIP buffer shared across routines */
+extern int RipLength;  /* RIP length shared across routines */
 
+/* Add a character to the RIP command line. */
 int AppendRip(unsigned char ch)
 {
     if (RipLength == 4095)

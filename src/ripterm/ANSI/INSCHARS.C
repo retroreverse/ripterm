@@ -1,13 +1,13 @@
 /* Insert blank characters at the cursor. */
 
-extern char CursorCol;
-extern char CursorRow;
-extern char TextLeft;
-extern char TextRight;
-extern char TextTop;
-extern char TextCols;
-extern int WorkBuf, WorkSeg;
-extern char far *AnsiState;
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextRight;  /* Text right shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern int WorkBuf, WorkSeg;  /* Used together in ClearLink */
+extern char far *AnsiState;  /* ANSI state shared across routines */
 extern int far bar();
 extern int far putimage();
 extern int far CellHeight();
@@ -18,13 +18,15 @@ extern int far BeginPaint();
 extern int far EndPaint();
 extern int far GetImage();
 
+/* Local call target for BCC. The object joiner resolves BackFill in its own module. */
 int far BackFill() {}
 
+/* Insert blank characters at the cursor. Uses BeginPaint and EndPaint. */
 void far InsertChars(int count)
 {
     int x, y;
-    int width;
-    int height;
+    int width;  /* Result from CellWidth */
+    int height;  /* Result from CellHeight */
 
     if ((!!TextLeft || !!TextRight) && CursorCol < TextCols) {
         BeginPaint();

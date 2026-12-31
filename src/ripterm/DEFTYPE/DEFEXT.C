@@ -3,13 +3,14 @@
 extern int far fnmerge();
 extern int far fnsplit();
 
+/* Determine the default ext. Calls fnsplit and fnmerge. */
 long far DefaultExt(long path, long ext, long target)
 {
-    int value;
-    char drive[4];
-    char name[10];
-    char suffix[6];
-    char dir[66];
+    int value;  /* Result from fnsplit */
+    char drive[4];  /* Drive */
+    char name[10];  /* Name string */
+    char suffix[6];  /* Suffix */
+    char dir[66];  /* Directory */
 
     if (!path || !target) {
         return 0L;

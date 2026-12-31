@@ -5,19 +5,19 @@
 #include <string.h>
 
 typedef struct {
-    char pad[106];
-    void (far *pause)();
+    char pad[106];  /* Layout padding */
+    void (far *pause)();  /* Pause callback */
 } ComDevice;
 
-extern ComDevice far *ComPort;
-extern void far *ClipImage;
-extern int GraphLeft, GraphTop;
-extern unsigned ClipReady;
-extern int ClipWidth, ClipHeight;
-extern char ReadIconFlag[];
-extern char IconTxtIcn[], IconTxtIcon[];
-extern char IconTxtInvalidIconFormat[], IconTxtErrorReadingFile[];
-extern int far *WorkBuf;
+extern ComDevice far *ComPort;  /* Com port shared across routines */
+extern void far *ClipImage;  /* Clip image shared across routines */
+extern int GraphLeft, GraphTop;  /* Used together in ClearTerminal */
+extern unsigned ClipReady;  /* Clip ready shared across routines */
+extern int ClipWidth, ClipHeight;  /* Used together in ClearClipboard */
+extern char ReadIconFlag[];  /* Referenced by ReadIcon */
+extern char IconTxtIcn[], IconTxtIcon[];  /* Used together in ReadIcon */
+extern char IconTxtInvalidIconFormat[], IconTxtErrorReadingFile[];  /* Used together in ReadIcon */
+extern int far *WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far IconError();
 extern unsigned far IconStride();
 extern void far Thump();
@@ -26,16 +26,18 @@ extern char far *far FindIcon();
 extern void far DefaultExt();
 extern void far putimage();
 
+/* Local call target for BCC. The object joiner resolves MissingIcon in its own module. */
 void far MissingIcon() {}
 
+/* Load a BGI icon from disk and display it on screen. Uses DefaultExt and IconStride. */
 int far ReadIcon(int x, int y, int mode, int clip, char far *name)
 {
-    unsigned stride;
-    int rows, height;
-    int hdr[2];
-    char path[80];
-    int fd;
-    unsigned size;
+    unsigned stride;  /* Result from IconStride */
+    int rows, height;  /* Rows, Vertical extent */
+    int hdr[2];  /* Passed to movmem */
+    char path[80];  /* Passed to strcpy */
+    int fd;  /* Result from open */
+    unsigned size;  /* Result from filelength */
 
     ComPort->pause(ComPort, 1);
     DefaultExt(strcpy(path, name), ReadIconFlag, IconTxtIcn);

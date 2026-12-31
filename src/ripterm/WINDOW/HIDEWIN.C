@@ -5,6 +5,7 @@ extern int far ShowMouse();
 extern int far HideMouse();
 extern int far RestorePanes();
 
+/* Hide window. Uses HideMouse and ShowMouse. */
 void far HideWindow(char far *window)
 {
     HideMouse();

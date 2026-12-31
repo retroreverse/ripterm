@@ -5,10 +5,11 @@ extern int far FreePort();
 extern int far BuildFileList();
 extern int far FreeFileList();
 
+/* Determine the new file list. Calls AllocPort and FreePort. */
 long far NewFileList(long data, int count)
 {
-    char far *ptr;
-    char far *ptr2;
+    char far *ptr;  /* Result from AllocPort */
+    char far *ptr2;  /* Result from AllocPort */
 
     ptr = (char far *)AllocPort(160);
     if (!ptr) {

@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _PlotGlyph
+; Plot a font glyph in display memory.
 _PlotGlyph label far
     push     bp
     mov      bp, sp

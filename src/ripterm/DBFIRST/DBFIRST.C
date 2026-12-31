@@ -1,16 +1,17 @@
 /* Database first. */
 
-extern char DbList[];
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbFirstUsed();
 extern int far DbKeyType();
 extern int far IxFind();
 extern int far ChainFind();
 
+/* Handle first in the record database. Uses ChainFind and DbKeyType. */
 int far DbFirst(char far *db, char far *record)
 {
-    int result;
-    char buf[4];
+    int result;  /* Result from IxFind */
+    char buf[4];  /* Working buffer */
     char temp;
 
     DbError = 0;

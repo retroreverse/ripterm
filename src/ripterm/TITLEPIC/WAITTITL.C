@@ -3,11 +3,12 @@
 #include <bios.h>
 #include <mem.h>
 
-extern int RipPalette[], SavedPalette[], TitleShown;
+extern int RipPalette[], SavedPalette[], TitleShown;  /* Used together in WaitTitle */
 extern void far clearviewport(), ShowMouse(), setcolor();
 extern void far setfillstyle(), setpalette();
 extern int far LeftButton();
 
+/* Wait for a keystroke or mouse click on the title screen. Called by InitTerminal. */
 void far WaitTitle(void)
 {
     int i;

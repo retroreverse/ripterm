@@ -1,19 +1,21 @@
 /* Init buffers. */
 
-extern long HostBuffer;
-extern long ClipImage;
-extern int InitBuffersBuf;
-extern int ClipReady;
-extern long HelpBuf;
-extern char StartupTxtInsufficientMemory[];
-extern char StartupTxtRiptermHlp[];
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern long ClipImage;  /* Clip image shared across routines */
+extern int InitBuffersBuf;  /* Working buffer used by InitBuffers */
+extern int ClipReady;  /* Clip ready shared across routines */
+extern long HelpBuf;  /* Working buffer used by UpdateHelp */
+extern char StartupTxtInsufficientMemory[];  /* Display text for InitBuffers */
+extern char StartupTxtRiptermHlp[];  /* Display text for InitBuffers */
 extern int far printf();
 extern int far AllocWork();
 extern long far OpenHelp();
 extern long far ClearAlloc();
 
+/* Local call target for BCC. The object joiner resolves NeedMemory in its own module. */
 int far NeedMemory() { }
 
+/* Initialize buffers. Uses NeedMemory and AllocWork. */
 int far InitBuffers(void)
 {
     NeedMemory();

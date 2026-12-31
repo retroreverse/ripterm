@@ -2,9 +2,10 @@
 
 extern int far line();
 
+/* Handle polyline. Calls line. */
 void far Polyline(int value, char far *dest)
 {
-    int value2, pos, k;
+    int value2, pos, k;  /* Passed to line, Current position */
 
     value2 = (*(int far *)(dest + 2));
     pos = (*(int far *)(dest + 4));

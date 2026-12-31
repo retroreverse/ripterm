@@ -1,17 +1,18 @@
 /* Draw a cubic Bezier curve through the specified end points. */
 
-extern double DrawVectorValue;
-extern float DrawVectorTable;
+extern double DrawVectorValue;  /* Referenced by DrawVector */
+extern float DrawVectorTable;  /* Referenced by DrawVector */
 extern void moveto(int, int), lineto(int, int), setcolor(int);
 
+/* Draw a cubic Bezier curve through the specified end points. Called by RipCommand. */
 void DrawVector(int x0, int y0, int x1, int y1, int x2, int y2,
                 int x3, int y3, int steps, int color)
 {
-    double step;
+    double step;  /* Local copy of DrawVectorValue */
     volatile double t;
-    double square, cube, start, back, triple, tripleSq;
-    double second, first, delta, rest;
-    double ax, ay, bx, by, cx, cy, dx, dy;
+    double square, cube, start, back, triple, tripleSq;  /* Square, Cube, Starting position, Back, Triple, Triple sq */
+    double second, first, delta, rest;  /* Second, First, Delta, Rest */
+    double ax, ay, bx, by, cx, cy, dx, dy;  /* Passed to moveto, Ay, Bx, By, Cx, Cy, Dx, Dy */
 
     ax = x0;
     ay = y0;

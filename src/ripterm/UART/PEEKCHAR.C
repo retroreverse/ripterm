@@ -1,10 +1,11 @@
 /* Read the next character without moving the queue tail. */
 
+/* Read the next character without moving the queue tail. */
 int far PeekChar(char far *port)
 {
-    int count;
-    char far *uart;
-    int ch;
+    int count;  /* Element count */
+    char far *uart;  /* Serial controller state */
+    int ch;  /* Value returned to the caller */
 
     uart = (*(char far * far *)port);
     count = (*(int far *)(uart + 12));

@@ -1,21 +1,22 @@
 /* Current key data. */
 
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far memmove();
 extern int far IxValidFile();
 extern int far IxValid();
 extern long far CacheRead();
 extern int far CacheRelease();
 
+/* Read index key. Uses IxValid and CacheRelease. */
 int far IxReadKey(char far *index, char far *buffer, int length)
 {
     int value;
-    char far *pagePtr;
-    char far *pagePtr2;
-    char far *pagePtr3;
-    long offset;
+    char far *pagePtr;  /* Result from CacheRead */
+    char far *pagePtr2;  /* Passed to IxValidFile */
+    char far *pagePtr3;  /* Page pointer 3 */
+    long offset;  /* Passed to CacheRead */
 
     IxOperation = 12;
     pagePtr2 = (*(char far * far *)(index + 4));

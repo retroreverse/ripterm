@@ -11,6 +11,7 @@ _CONST ends
 IRQSTUB_TEXT segment byte public 'CODE'
     assume   cs:IRQSTUB_TEXT, ds:DGROUP
     public   _IrqReturn
+; Restore the saved interrupt context and return.
 _IrqReturn label far
     pop      ds
     pop      es

@@ -2,6 +2,7 @@
 
 extern int far farfree();
 
+/* Clear the far pointer after releasing the block. Calls farfree. */
 void far FreeBlock(char far *block)
 {
     if ((*(long far *)block)) {

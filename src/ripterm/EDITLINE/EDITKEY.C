@@ -1,13 +1,14 @@
 /* Edit key. */
 
-extern long InsertMode;
-extern int EditlineValue2;
-extern int EditCode;
+extern long InsertMode;  /* Insert mode shared across routines */
+extern int EditlineValue2;  /* Shared by EditKey and EditLine */
+extern int EditCode;  /* Shared by EditKey and EditLine */
 extern int far bioskey();
 
+/* Edit key. Calls bioskey. */
 int far EditKey(void)
 {
-    int result;
+    int result;  /* Result from bioskey */
 
     EditlineValue2 = 0;
     do {

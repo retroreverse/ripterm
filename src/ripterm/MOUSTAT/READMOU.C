@@ -1,12 +1,13 @@
 /* Mouse driver coordinates. */
 
-extern int MouseInstalled;
-extern char MouseRegs[];
-extern int MouseButtons;
-extern int PointerX;
-extern int PointerY;
+extern int MouseInstalled;  /* Mouse installed shared across routines */
+extern char MouseRegs[];  /* Referenced by ReadMouse */
+extern int MouseButtons;  /* Referenced by ReadMouse */
+extern int PointerX;  /* Referenced by ReadMouse */
+extern int PointerY;  /* Referenced by ReadMouse */
 extern int far int86();
 
+/* Read mouse. Calls int86. */
 int far ReadMouse(char far *x, char far *y)
 {
     if (MouseInstalled) {

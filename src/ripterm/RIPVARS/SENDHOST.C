@@ -1,20 +1,22 @@
 /* Send host. */
 
-extern char far *ComPort;
-extern char FullDuplex;
+extern char far *ComPort;  /* Com port shared across routines */
+extern char FullDuplex;  /* Full duplex shared across routines */
 extern int far delay();
 extern int far BlinkCaret();
 extern int far TermChar(char);
 extern long far UpperHost();
 extern int far HostChoice();
 
+/* Local call target for BCC. The object joiner resolves CharDelay in its own module. */
 int far CharDelay() { }
 
+/* Send host. Uses CharDelay and BlinkCaret. */
 void far SendHost(long text)
 {
-    int value;
-    char far *pos;
-    long delayTime;
+    int value;  /* Result from CharDelay */
+    char far *pos;  /* Result from UpperHost */
+    long delayTime;  /* Delay time */
 
     value = CharDelay();
     pos = (char far *)UpperHost(text);

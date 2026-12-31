@@ -1,10 +1,12 @@
 /* File frame. */
 
-extern int XferFrame;
+extern int XferFrame;  /* Transfer frame shared across routines */
 extern int far DrawFrame();
 
+/* Local call target for BCC. The object joiner resolves RaisedBox in its own module. */
 int far RaisedBox() { }
 
+/* Handle file frame. Calls DrawFrame and RaisedBox. */
 void far FileFrame(char far *window)
 {
     if (XferFrame) {

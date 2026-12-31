@@ -2,6 +2,7 @@
 
 extern int far farfree();
 
+/* Free database record. Calls farfree. */
 int far DbFreeRecord(char far *record)
 {
     if ((*(long far *)(record + 6))) {

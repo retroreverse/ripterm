@@ -1,19 +1,19 @@
 /* Select and edit the keyboard macros. */
 
 typedef struct {
-    int left, top;
+    int left, top;  /* Left, Top */
 } Window;
 
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern char MacroTable[];
-extern char MacroMarks[];
-extern char MacroTxtMacroDialog[];
-extern int KeyScan;
-extern int MaxY;
-extern int MaxX;
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern char MacroTable[];  /* Shared by DrawMacros and MacroDialog */
+extern char MacroMarks[];  /* Macro marks shared across routines */
+extern char MacroTxtMacroDialog[];  /* Display text for MacroDialog */
+extern int KeyScan;  /* Key scan shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far bioskey();
 extern int far line();
 extern int far setcolor();
@@ -33,27 +33,44 @@ extern int far ShowButtons();
 extern int far LowMemory();
 extern int far ShowHelp();
 
+/* Local call target for BCC. The object joiner resolves InitMacros in its own module. */
 int far InitMacros() { }
+/* Local call target for BCC. The object joiner resolves UnmarkMacros in its own module. */
 int far UnmarkMacros() { }
+/* Local call target for BCC. The object joiner resolves MacroHome in its own module. */
 int far MacroHome() { }
+/* Local call target for BCC. The object joiner resolves MacroEnd in its own module. */
 int far MacroEnd() { }
+/* Local call target for BCC. The object joiner resolves MacroPageUp in its own module. */
 int far MacroPageUp() { }
+/* Local call target for BCC. The object joiner resolves MacroPageDown in its own module. */
 int far MacroPageDown() { }
+/* Local call target for BCC. The object joiner resolves MacroUp in its own module. */
 int far MacroUp() { }
+/* Local call target for BCC. The object joiner resolves MacroDown in its own module. */
 int far MacroDown() { }
+/* Local call target for BCC. The object joiner resolves MacroText in its own module. */
 int far MacroText() { }
+/* Local call target for BCC. The object joiner resolves ClearMacros in its own module. */
 int far ClearMacros() { }
+/* Local call target for BCC. The object joiner resolves DeleteMacros in its own module. */
 int far DeleteMacros() { }
+/* Local call target for BCC. The object joiner resolves EditMarked in its own module. */
 int far EditMarked() { }
+/* Local call target for BCC. The object joiner resolves SaveMacros in its own module. */
 int far SaveMacros() { }
+/* Local call target for BCC. The object joiner resolves LoadMacros in its own module. */
 int far LoadMacros() { }
+/* Local call target for BCC. The object joiner resolves FreeMacroRows in its own module. */
 int far FreeMacroRows() { }
+/* Local call target for BCC. The object joiner resolves AllocMacroRows in its own module. */
 int far AllocMacroRows() { }
 
+/* Select and edit the keyboard macros. Uses AllocMacroRows and CloseWindow. */
 void far MacroDialog(void)
 {
-    int key, button, row;
-    Window far *window;
+    int key, button, row;  /* Result from bioskey, Result from DoDialog */
+    Window far *window;  /* Result from OpenWindow */
     int x;
     int y;
 

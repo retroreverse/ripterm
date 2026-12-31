@@ -1,17 +1,18 @@
 /* Return the text of a saved variable. */
 
-extern int VarFile, VarFileSeg, VarRecord, VarRecordSeg;
-extern char GetVariableBuf[], ButtonImagePart3[];
+extern int VarFile, VarFileSeg, VarRecord, VarRecordSeg;  /* Used together in GetVariable */
+extern char GetVariableBuf[], ButtonImagePart3[];  /* Used together in GetVariable */
 extern int far DbRead();
 extern int far DbFind();
 
 #define FILE_HANDLE VarFile, VarFileSeg
 #define RECORD_HANDLE VarRecord, VarRecordSeg
 
+/* Return the text of a saved variable. Calls DbFind and DbRead. */
 char far *GetVariable(char far *name)
 {
-    char far *key[2];
-    char far *fields[4];
+    char far *key[2];  /* Key code */
+    char far *fields[4];  /* Fields */
 
     if ((VarFile | VarFileSeg) && (VarRecord | VarRecordSeg)) {
         key[0] = name;

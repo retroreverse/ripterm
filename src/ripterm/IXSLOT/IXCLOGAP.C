@@ -3,6 +3,7 @@
 #define LEAF(i) (*(int far *)(page + 16 + (i) * 8))
 #define BRANCH(i) (*(int far *)(page + 16 + (i) * 12))
 
+/* Handle close gap in the index tree. Called by IxEraseSlot. */
 int far IxCloseGap(char far *page, int slot)
 {
     if (*(long far *)page == -1L) {

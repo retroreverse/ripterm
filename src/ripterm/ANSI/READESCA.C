@@ -3,15 +3,16 @@
 #include <ctype.h>
 #include <dos.h>
 
-extern int far *EscapeBuf;
-extern unsigned EscapeState, EscapeFlag;
-extern int EscapeLen, EscapeIndex;
+extern int far *EscapeBuf;  /* Working buffer used by DoEscape */
+extern unsigned EscapeState, EscapeFlag;  /* Used together in ReadEscape */
+extern int EscapeLen, EscapeIndex;  /* Used together in DoEscape */
 extern void far DoEscape();
 extern void far strcpy();
 
+/* Collect ANSI parameters and dispatch the escape sequence. Called by TermChar. */
 int far ReadEscape(char far *text)
 {
-    int ch, value;
+    int ch, value;  /* Passed to isdigit */
     char far *p;
 
     if (*text == 24 || *text == 26)

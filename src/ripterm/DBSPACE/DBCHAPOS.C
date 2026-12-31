@@ -1,13 +1,14 @@
 /* Database change pos. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far DbPosKey();
 extern int far IxChange();
 
+/* Change database position. Calls DbPosKey and IxChange. */
 int far DbChangePos(long db, int record, long field, int length, long pos)
 {
-    char buf[6];
-    char buf2[6];
+    char buf[6];  /* Working buffer */
+    char buf2[6];  /* Buffer 2 */
 
     DbPosKey(field, buf);
     DbPosKey(pos, buf2);

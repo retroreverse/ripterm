@@ -1,10 +1,10 @@
 /* Status pop up. */
 
-extern char NoticeFmtS[];
-extern int MaxY;
-extern int MaxX;
-extern int EditWidth;
-extern int EditHeight;
+extern char NoticeFmtS[];  /* Format template for Notice */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
+extern int EditWidth;  /* Edit width shared across routines */
+extern int EditHeight;  /* Edit height shared across routines */
 extern int far settextjustify();
 extern int far settextstyle();
 extern int far sprintf();
@@ -15,16 +15,17 @@ extern int far HideMouse();
 extern long far OpenWindow();
 extern int far PaintEntry();
 
+/* Determine the notice. Uses OpenWindow and ShowMouse. */
 long far Notice(long data, int count, int limit, int mode, int flags, long
     offset, long offset2)
 {
-    int value, pos;
-    long result;
-    int length;
+    int value, pos;  /* Current position */
+    long result;  /* Result from OpenWindow */
+    int length;  /* Result from strlen */
     int temp;
-    int length2;
-    char buf[128];
-    char buf2[128];
+    int length2;  /* Result from strlen */
+    char buf[128];  /* Passed to sprintf */
+    char buf2[128];  /* Passed to sprintf */
 
     (*(char *)buf) = 0;
     (*(char *)buf2) = 0;

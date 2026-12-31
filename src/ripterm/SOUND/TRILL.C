@@ -1,10 +1,11 @@
 /* Trill. */
 
-extern char QuietKeys;
+extern char QuietKeys;  /* Quiet keys shared across routines */
 extern int far delay();
 extern int far nosound();
 extern int far sound();
 
+/* Handle trill. Uses sound and nosound. */
 void far Trill(void)
 {
     int i;

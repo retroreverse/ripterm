@@ -1,17 +1,18 @@
 /* Rewrite a record and return unused space to the free list. */
 
 typedef struct {
-    char header[8];
-    int handle, fields;
+    char header[8];  /* Header */
+    int handle, fields;  /* Resource handle, Fields */
 } Database;
 
 extern int far DbWriteData();
 extern int far DbFree();
 
+/* Handle rewrite in the record database. Calls DbWriteData and DbFree. */
 int far DbRewrite(Database far *db, void far *record, long far *lengths,
                   long position, int size, int capacity)
 {
-    long tail;
+    long tail;  /* Queue tail */
     int unused;
 
     if (size + sizeof(int) >= capacity)

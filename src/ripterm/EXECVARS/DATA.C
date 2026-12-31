@@ -1,7 +1,7 @@
 /* Button lettering and BGI font measurements. */
 
 typedef struct {
-    unsigned char top, middle, baseline, bottom;
+    unsigned char top, middle, baseline, bottom;  /* Top, Middle, Baseline, Bottom */
 } FontMeasure;
 
 /* Allow room below the line for Q, g, j, p, q and y. */
@@ -84,9 +84,9 @@ FontMeasure ParamTableData10[10] = {        /* European */
     { 38, 74,164,194}
 };
 typedef struct {
-    FontMeasure sizes[11];
-    unsigned pattern[3];
-    unsigned char work[72];
+    FontMeasure sizes[11];  /* Sizes */
+    unsigned pattern[3];  /* Pattern */
+    unsigned char work[72];  /* Work */
 } BoldFont;
 
 BoldFont ParamTableData11 = {               /* Bold */

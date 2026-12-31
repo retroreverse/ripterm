@@ -2,13 +2,14 @@
 
 #include <dos.h>
 
-extern int DosEnvironmentData;
-extern unsigned char far *DosEnvironmentValue;
+extern int DosEnvironmentData;  /* Referenced by DosEnvironment */
+extern unsigned char far *DosEnvironmentValue;  /* Referenced by DosEnvironment */
 
+/* DOS environment. Return DosEnvironmentData. */
 int far DosEnvironment(void)
 {
-    union REGS regs;
-    struct SREGS sregs;
+    union REGS regs;  /* Regs */
+    struct SREGS sregs;  /* Sregs */
 
     if (DosEnvironmentData == -1) {
         DosEnvironmentData = 0;

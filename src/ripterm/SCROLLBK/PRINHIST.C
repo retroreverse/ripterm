@@ -1,17 +1,17 @@
 /* Print history. */
 
-extern long HistoryList;
-extern long HistoryHead;
-extern int HistoryRows;
-extern int PrintHistoryValue;
-extern char ScrollbkTxtOneMomentPlease[];
-extern char ScrollbkTxtPrintPageOrEntire[];
-extern char ScrollbkTxtPage[];
-extern char ScrollbkTxtBuffer[];
-extern char ScrollbkFmtPrintingScrollbac[];
-extern char ScrollbkTxtBuffer2[];
-extern char ScrollbkTxtPage2[];
-extern long HistoryPos;
+extern long HistoryList;  /* History list shared across routines */
+extern long HistoryHead;  /* History head shared across routines */
+extern int HistoryRows;  /* History rows shared across routines */
+extern int PrintHistoryValue;  /* Referenced by PrintHistory */
+extern char ScrollbkTxtOneMomentPlease[];  /* Display text for PrintHistory */
+extern char ScrollbkTxtPrintPageOrEntire[];  /* Display text for PrintHistory */
+extern char ScrollbkTxtPage[];  /* Display text for PrintHistory */
+extern char ScrollbkTxtBuffer[];  /* Display text for PrintHistory */
+extern char ScrollbkFmtPrintingScrollbac[];  /* Format template for PrintHistory */
+extern char ScrollbkTxtBuffer2[];  /* Display text for PrintHistory */
+extern char ScrollbkTxtPage2[];  /* Display text for PrintHistory */
+extern long HistoryPos;  /* History position shared across routines */
 extern int far bioskey();
 extern int far PrintChar();
 extern int far PrinterReady();
@@ -22,12 +22,14 @@ extern long far Notice();
 extern int far CloseWindow();
 extern int far CheckPrinter();
 
+/* Local call target for BCC. The object joiner resolves OutputHistory in its own module. */
 int far OutputHistory() { }
 
+/* Print history. Uses CheckPrinter and PrinterDone. */
 void far PrintHistory(void)
 {
-    int value;
-    long window;
+    int value;  /* Result from Question */
+    long window;  /* Result from Notice */
 
     if (CheckPrinter()) {
         value = Question(30, 60, ScrollbkTxtPrintPageOrEntire,

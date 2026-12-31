@@ -1,8 +1,9 @@
 /* Clear all phone directory marks. */
 
-extern char Marked[100];
-extern char PhoneMark[];
+extern char Marked[100];  /* Marked shared across routines */
+extern char PhoneMark[];  /* Phone mark shared across routines */
 
+/* Clear all phone directory marks. Called by EraseEntries and PrintDirectory. */
 void far MarkEntry(void)
 {
     int i;

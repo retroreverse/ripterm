@@ -1,11 +1,11 @@
 /* Ask exit. */
 
-extern char far *ComPort;
-extern char ResetString[];
-extern char UseModem;
-extern int PhoneEdValue;
-extern char ExitTxtExitDos[];
-extern char ExitTxtHangupModem[];
+extern char far *ComPort;  /* Com port shared across routines */
+extern char ResetString[];  /* Reset string shared across routines */
+extern char UseModem;  /* Use modem shared across routines */
+extern int PhoneEdValue;  /* Phone ed value shared across routines */
+extern char ExitTxtExitDos[];  /* Display text for AskExit */
+extern char ExitTxtHangupModem[];  /* Display text for AskExit */
 extern int far SendControl();
 extern int far Carrier();
 extern long far FoldReply();
@@ -13,11 +13,13 @@ extern int far YesNo();
 extern int far HangUp();
 extern int far ResetPortMode();
 
+/* Local call target for BCC. The object joiner resolves EndGraphics in its own module. */
 int far EndGraphics() { }
 
+/* Ask exit. Uses Carrier and EndGraphics. */
 void far AskExit(void)
 {
-    int value, pos;
+    int value, pos;  /* Result from YesNo */
 
     value = (Carrier() && UseModem != 0);
     pos = YesNo(75, 40, ExitTxtExitDos, (value != 0), 348);

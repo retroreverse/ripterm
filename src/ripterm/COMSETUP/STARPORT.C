@@ -3,33 +3,33 @@
 #include <dos.h>
 
 typedef struct {
-    char info[10];
-    int error;
-    char state[30];
-    int (far *flow)();
-    void far *reserved;
-    int (far *rts)();
+    char info[10];  /* Info */
+    int error;  /* Error code */
+    char state[30];  /* State */
+    int (far *flow)();  /* Flow callback */
+    void far *reserved;  /* Reserved */
+    int (far *rts)();  /* Rts callback */
 } Port;
 
-extern Port far *ComPort;
-extern unsigned ComPortSeg, BaudRateHi;
+extern Port far *ComPort;  /* Com port shared across routines */
+extern unsigned ComPortSeg, BaudRateHi;  /* Used together in StartPort */
 #define PORT MK_FP(ComPortSeg, (unsigned)ComPort)
-extern int PortNumber;
-extern int Parity;
-extern int StopBits;
-extern int DataBits;
-extern int HistoryLimitHi[];
-extern unsigned BaudRate;
-extern int FlowFlags;
-extern int PhoneDetail[];
-extern char ShellFlag;
-extern char CmdlineFlag2;
-extern char ComsetupFmtPortHardwareS[];
-extern char ComsetupFmtOpenPortS[];
-extern char ComsetupTxtRiptermCnf[];
-extern char ComsetupFmtRtsCtsOnS[];
-extern char ComsetupTxtCtsInactiveSoRtsC[];
-extern char ComsetupFmtRtsCtsOffS[];
+extern int PortNumber;  /* Port number shared across routines */
+extern int Parity;  /* Parity shared across routines */
+extern int StopBits;  /* Stop bits shared across routines */
+extern int DataBits;  /* Data bits shared across routines */
+extern int HistoryLimitHi[];  /* Referenced by StartPort */
+extern unsigned BaudRate;  /* Baud rate shared across routines */
+extern int FlowFlags;  /* Flow flags shared across routines */
+extern int PhoneDetail[];  /* Phone detail shared across routines */
+extern char ShellFlag;  /* Shell flag shared across routines */
+extern char CmdlineFlag2;  /* Cmdline flag 2 shared across routines */
+extern char ComsetupFmtPortHardwareS[];  /* Format template for StartPort */
+extern char ComsetupFmtOpenPortS[];  /* Format template for StartPort */
+extern char ComsetupTxtRiptermCnf[];  /* Display text for StartPort */
+extern char ComsetupFmtRtsCtsOnS[];  /* Format template for StartPort */
+extern char ComsetupTxtCtsInactiveSoRtsC[];  /* Display text for StartPort */
+extern char ComsetupFmtRtsCtsOffS[];  /* Format template for StartPort */
 extern int far unlink();
 extern long far OpenUart();
 extern int far SetHardware();
@@ -39,11 +39,13 @@ extern int far IrqPriority();
 extern int far Message();
 extern int far Quit();
 
+/* Local call target for BCC. The object joiner resolves ParityChar in its own module. */
 int far ParityChar() { }
 
+/* Set the UART parameters and enable flow control. Uses SetHardware and TestCts. */
 int far StartPort(void)
 {
-    int error;
+    int error;  /* Result from SetHardware */
 
     if (error = SetHardware(PortNumber - 1, HistoryLimitHi[PortNumber],
         PhoneDetail[PortNumber])) {

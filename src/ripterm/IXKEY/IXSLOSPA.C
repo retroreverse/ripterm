@@ -2,6 +2,7 @@
 
 extern int far IxKeySize();
 
+/* Handle slot space in the index tree. Calls IxKeySize. */
 int far IxSlotSpace(long index, long page, char far *key, int slot, char far
     *size)
 {

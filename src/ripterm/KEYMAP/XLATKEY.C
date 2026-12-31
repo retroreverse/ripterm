@@ -2,10 +2,11 @@
 
 extern int far toupper();
 
+/* Combine the BIOS key code with its shift state. Calls toupper. */
 unsigned long far TranslateKey(unsigned key, unsigned shift)
 {
-    unsigned long code = key;
-    unsigned long ch;
+    unsigned long code = key;  /* Value returned to the caller */
+    unsigned long ch;  /* Result from toupper */
 
     shift &= 15;
     ch = key & 255;

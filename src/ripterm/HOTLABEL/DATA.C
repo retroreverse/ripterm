@@ -1,6 +1,6 @@
 /* Accelerator keys in labels. */
 
-int HotlabelValue;
-int HotlabelValue2;
-int LabelInk = 0;
-int HotInk = 1;
+int HotlabelValue;  /* Used by PaintLabel and ShowButton */
+int HotlabelValue2;  /* Used by PaintLabel and ShowButton */
+int LabelInk = 0;  /* Used by DrawLabel and LabelColors */
+int HotInk = 1;  /* Shared by DrawLabel and LabelColors */

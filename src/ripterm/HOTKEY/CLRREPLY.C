@@ -1,11 +1,12 @@
 /* Reset reply. */
 
-extern unsigned char ReplyState;
-extern char ReplyFlag;
-extern char ReplyCode;
-extern char ReplyMode;
-extern char ReplyEnd;
+extern unsigned char ReplyState;  /* Reply state shared across routines */
+extern char ReplyFlag;  /* Shared by ResetReply and Terminal */
+extern char ReplyCode;  /* Shared by ResetReply and Terminal */
+extern char ReplyMode;  /* Shared by ResetReply and Terminal */
+extern char ReplyEnd;  /* Shared by ResetReply and Terminal */
 
+/* Reset reply. Called by Terminal. */
 void far ResetReply(void)
 {
     ReplyState = 0;

@@ -1,9 +1,9 @@
 /* Expand button group selections into a command buffer. */
 
-extern char far *MessageBuf;
-extern char BtngrpTxtChooseOneHilighted[];
-extern char far *WorkBuf;
-extern char far *ButtonText[];
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char BtngrpTxtChooseOneHilighted[];  /* Display text for SelectGroup */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern char far *ButtonText[];  /* Button text shared across routines */
 
 int far ParseVar(char far *src, char far **name);
 char far * far ExpandVar(char far *name);
@@ -15,25 +15,31 @@ char far * far strcpy(char far *dst, const char far *src);
 unsigned int far strlen(const char far *s);
 char far * far strncpy(char far *dst, const char far *src, unsigned int n);
 
+/* Local call target for BCC. The object joiner resolves IsDigit36 in its own module. */
 int far IsDigit36(char ch) {}
+/* Local call target for BCC. The object joiner resolves Digit36 in its own module. */
 int far Digit36(char ch) {}
+/* Local call target for BCC. The object joiner resolves GroupButton in its own module. */
 int far GroupButton(int group) {}
+/* Local call target for BCC. The object joiner resolves InvertGroup in its own module. */
 void far InvertGroup(int group) {}
+/* Local call target for BCC. The object joiner resolves InvertButton in its own module. */
 void far InvertButton(int group) {}
 
+/* Expand button group selections into a command buffer. Uses GroupButton and ExpandVar. */
 char far * far SelectGroup(char far *text, int count, int far *groups)
 {
-    int textLen;
-    int varLen;
-    char far *msgPtr;
-    char far *src;
-    char far *dst;
-    char far *token;
-    char far *val;
-    char far *btnVal;
-    char far *outBuf;
+    int textLen;  /* Text length */
+    int varLen;  /* Result from strlen */
+    char far *msgPtr;  /* Local copy of MessageBuf */
+    char far *src;  /* Passed to ParseVar */
+    char far *dst;  /* Destination */
+    char far *token;  /* Passed to ExpandVar */
+    char far *val;  /* Result from ExpandVar */
+    char far *btnVal;  /* Btn value */
+    char far *outBuf;  /* Passed to strlen */
     register int idx;
-    int group;
+    int group;  /* Result from Digit36 */
 
     outBuf = WorkBuf + 20000;
     strlen(text);

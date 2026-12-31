@@ -1,10 +1,11 @@
 /* Convert a Julian day number to a calendar date. */
 
+/* Convert a Julian day number to a calendar date. Called by CloseStamped. */
 void far SplitDate(long julian, int *year, int *month, int *day)
 {
-    long days, century, m, d, y;
-    long cycle = 146097L;
-    long divisor = 1461001L;
+    long days, century, m, d, y;  /* Days, Century */
+    long cycle = 146097L;  /* Cycle */
+    long divisor = 1461001L;  /* Divisor */
 
     days = julian + 68569L;
     century = (days << 2) / cycle;

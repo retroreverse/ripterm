@@ -7,54 +7,54 @@
 
 /* A negative position counts from the right or bottom of the window. */
 typedef struct {
-    int x, y;
+    int x, y;  /* Horizontal and vertical position */
     int flags;                          /* label placement */
 } ButtonPos;
 
 typedef struct {
-    ButtonPos pos;
+    ButtonPos pos;  /* Current position */
     void far *normal, *pressed;         /* BGI pictures */
     int face, size;                     /* -1 for plain lettering */
 } ButtonHead;
 
 typedef struct {
-    ButtonHead head;
-    char far *label;
+    ButtonHead head;  /* Queue head */
+    char far *label;  /* Label */
     int limit;                          /* length of edit field */
 } FieldHead;
 
 typedef struct {
     unsigned char down, latch;          /* stay down after release */
     signed char color;                  /* -1 for no frame */
-    unsigned char active;
-    void (far *action)();
+    unsigned char active;  /* Active */
+    void (far *action)();  /* Action callback */
     unsigned char scan;                 /* BIOS scan code */
 } ButtonKey;
 
 typedef struct {
     int enter, edit;                    /* default button, text entry */
-    int help;
-    char spare[5];
+    int help;  /* Help */
+    char spare[5];  /* Spare */
     int height, width;                  /* set by ShowButton */
     int (far *check)();                 /* edit routine */
 } ButtonEdit;
 
 typedef struct {
-    ButtonKey key;
-    ButtonEdit edit;
+    ButtonKey key;  /* Key code */
+    ButtonEdit edit;  /* Edit */
 } ButtonStateRec;
 
 typedef struct {
-    int limit;
-    char far *text;
-    ButtonStateRec state;
+    int limit;  /* Upper bound */
+    char far *text;  /* Text buffer */
+    ButtonStateRec state;  /* State */
 } ButtonStyle;
 
 /* Each slot runs from the position through the edit routine. */
 typedef struct {
-    FieldHead field;
-    char far *text;
-    ButtonStateRec state;
+    FieldHead field;  /* Field */
+    char far *text;  /* Text buffer */
+    ButtonStateRec state;  /* State */
 } DialogButton;
 
 typedef char CheckButtonSize[sizeof(DialogButton) == 56 ? 1 : -1];
@@ -67,23 +67,23 @@ typedef struct { ButtonStateRec state; ButtonHead next; } StateButton;
 typedef struct { ButtonStateRec state; FieldHead next; } StateField;
 typedef struct { ButtonStateRec state; ButtonPos next; } StateIcon;
 typedef struct {
-    char far *label;
-    ButtonStyle style;
-    ButtonHead next;
+    char far *label;  /* Label */
+    ButtonStyle style;  /* Style */
+    ButtonHead next;  /* Link to the next entry */
 } ListRow;
 
 typedef struct {
-    int face, size;
-    char far *label;
-    ButtonStyle style;
+    int face, size;  /* Face, Storage size */
+    char far *label;  /* Label */
+    ButtonStyle style;  /* Style */
 } IconStyle;
 
 typedef struct { IconStyle icon; ButtonPos next; } IconPair;
 typedef struct { void far *pressed; IconPair pair; } ScrollIcon;
 typedef struct {
-    void far *pressed;
-    IconStyle icon;
-    ButtonHead next;
+    void far *pressed;  /* Pressed */
+    IconStyle icon;  /* Icon */
+    ButtonHead next;  /* Link to the next entry */
 } ScrollButton;
 
 #define BUTTON(x,y,f)   { {x,y,f}, 0, 0, 0, 1 }
@@ -98,50 +98,50 @@ typedef struct {
 #define PICTURE(k)      { -1, 0, 0, LABEL(k,0) }
 
 typedef struct {
-    int disabled, highlight, checked;
-    int help;
+    int disabled, highlight, checked;  /* Disabled, Highlight, Checked */
+    int help;  /* Help */
 } MenuItemFlags;
 
 typedef struct {
-    char far *text;
-    MenuItemFlags choice;
+    char far *text;  /* Text buffer */
+    MenuItemFlags choice;  /* Choice */
 } MenuItem;
 
 typedef struct {
-    MenuItemFlags choice;
-    MenuItem rule;
+    MenuItemFlags choice;  /* Choice */
+    MenuItem rule;  /* Rule */
 } MenuGroup;
 
 typedef struct {
-    MenuItemFlags choice;
-    MenuItem extra[5];
+    MenuItemFlags choice;  /* Choice */
+    MenuItem extra[5];  /* Extra */
 } TransferMenu;
 
 #define GROUP(h) { {0, 0, 0, h}, {0, {1, 1, 0, 0}} }
 
 typedef struct {
-    int left, top, right, bottom;
+    int left, top, right, bottom;  /* Left, Top, Right, Bottom */
 } MenuRect;
 
 typedef struct {
     int checkColumn;                    /* allow room for check marks */
-    MenuRect title;
-    int selection, open;
-    MenuRect drop;
-    unsigned imageSize;
+    MenuRect title;  /* Title */
+    int selection, open;  /* Selection, Open */
+    MenuRect drop;  /* Drop */
+    unsigned imageSize;  /* Image size */
 } MenuLayout;
 
 typedef struct {
-    unsigned char width, height;
+    unsigned char width, height;  /* Horizontal extent, Vertical extent */
 } CellSize;
 
 typedef struct {
     unsigned char height;               /* first width precedes the table */
-    CellSize other[4];
+    CellSize other[4];  /* Other */
 } ScreenSizes;
 
 typedef struct {
-    int statusLine;
+    int statusLine;  /* Status line */
     char dialMode;                      /* tone or pulse */
 } ModemDefaults;
 

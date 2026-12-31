@@ -1,13 +1,14 @@
 /* Printer busy. */
 
-extern int PrinterPort;
-extern char PrinterTxtCancel[];
-extern char PrinterTxtRetry[];
-extern char PrinterTxtPrinterBusyWaitFew[];
+extern int PrinterPort;  /* Printer port shared across routines */
+extern char PrinterTxtCancel[];  /* Display text for PrinterBusy */
+extern char PrinterTxtRetry[];  /* Display text for PrinterBusy */
+extern char PrinterTxtPrinterBusyWaitFew[];  /* Display text for PrinterBusy */
 extern int far biosprint();
 extern int far delay();
 extern int far Question();
 
+/* Determine the printer busy. Calls Question. */
 int far PrinterBusy(void)
 {
     int i;

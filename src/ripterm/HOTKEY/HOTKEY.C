@@ -1,12 +1,13 @@
 /* Find the first live button for this key or Enter. */
 
-extern char far *Buttons;
-extern unsigned char ButtonCount;
+extern char far *Buttons;  /* Buttons shared across routines */
+extern unsigned char ButtonCount;  /* Button count shared across routines */
 extern int far toupper();
 
+/* Find the first live button for this key or Enter. Calls toupper. */
 int far FindHotKey(int key)
 {
-    int button;
+    int button;  /* Value returned to the caller */
 
     if (key >= 0) {
         key = toupper(key);

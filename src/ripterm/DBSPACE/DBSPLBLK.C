@@ -4,6 +4,7 @@ extern int far DbWriteSize();
 extern int far DbChangeSize();
 extern int far DbChangePos();
 
+/* Split database block. Uses DbWriteSize and DbChangePos. */
 long far DbSplitBlock(char far *db, int record, long field, int length, long
     pos)
 {

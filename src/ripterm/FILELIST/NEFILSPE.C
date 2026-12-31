@@ -1,14 +1,15 @@
 /* Next file spec. */
 
-extern char _ctype[];
+extern char _ctype[];  /* Ctype shared across routines */
 extern int far strcpy();
 extern long far strrchr();
 
+/* Handle next file spec. Calls strrchr and strcpy. */
 void far NextFileSpec(char far *text)
 {
     int value;
-    char far *ptr;
-    char far *ptr2;
+    char far *ptr;  /* Result from strrchr */
+    char far *ptr2;  /* Pointer 2 */
 
     ptr2 = text + 434;
     for (;;) {

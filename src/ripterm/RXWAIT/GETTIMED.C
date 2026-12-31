@@ -1,12 +1,13 @@
 /* Poll the receive queue until the deadline. */
 
-extern long IdleHook;
+extern long IdleHook;  /* Idle hook shared across routines */
 extern long far Millis();
 
+/* Poll the receive queue until the deadline. Calls Millis. */
 int far GetTimed(char far *port, long value)
 {
-    long deadline;
-    int ch;
+    long deadline;  /* Deadline */
+    int ch;  /* Character code */
 
     deadline = ((Millis()) + value);
     while (!(((long (far *)())(*(long far *)(port + 70)))(port))) {

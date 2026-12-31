@@ -1,8 +1,9 @@
 /* Close listing. */
 
-extern long ListingFile;
+extern long ListingFile;  /* Listing file shared across routines */
 extern int far fclose();
 
+/* Close listing. Calls fclose. */
 int far CloseListing(void)
 {
     if (ListingFile) {

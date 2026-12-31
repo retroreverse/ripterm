@@ -1,3 +1,3 @@
 /* Communication port errors. */
 
-int ComError;
+int ComError;  /* Shared by PortError and PortInfo */

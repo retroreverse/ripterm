@@ -2,9 +2,10 @@
 
 extern int far PortString();
 
+/* Write command. Calls PortString. */
 int far WriteCommand(char far *port, long text, int terminator)
 {
-    int result;
+    int result;  /* Result from PortString */
     int temp;
 
     result = PortString(port, text, terminator);

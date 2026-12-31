@@ -1,14 +1,15 @@
 /* Index join counts. */
 
-extern long IxHandles;
+extern long IxHandles;  /* Index handles shared across routines */
 
+/* Join index counts. Called by IxJoinPages. */
 void far IxJoinCounts(char far *index, char far *page, long key, char far
     *slot, int size)
 {
     int value;
-    long offset;
-    long offset2;
-    char far *pagePtr;
+    long offset;  /* Displacement */
+    long offset2;  /* Offset 2 */
+    char far *pagePtr;  /* Address of the index page */
 
     offset2 = (*(long far *)(index + 4));
     offset = (*(long far *)(slot + 4));

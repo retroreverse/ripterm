@@ -1,11 +1,12 @@
 /* Valid name. */
 
-extern char _ctype[];
+extern char _ctype[];  /* Ctype shared across routines */
 extern unsigned far strlen();
 
+/* Determine the valid name. Calls strlen. */
 int far ValidName(char far *name)
 {
-    int value, j;
+    int value, j;  /* Result from strlen */
 
     if ((value = strlen(name)) > 19) {
         return 0;

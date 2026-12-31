@@ -1,7 +1,8 @@
 /* Marked entry. */
 
-extern char Marked[];
+extern char Marked[];  /* Marked shared across routines */
 
+/* Determine the marked entry. */
 int far MarkedEntry(int entry)
 {
     int i, j;

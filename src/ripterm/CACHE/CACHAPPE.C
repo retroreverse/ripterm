@@ -1,5 +1,6 @@
 /* Cache append. */
 
+/* Append cache. Called by CacheGrow. */
 void far CacheAppend(char far *cache, char far *page)
 {
     if ((*(long far *)(cache + 4))) {

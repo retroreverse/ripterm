@@ -1,19 +1,20 @@
 /* Database find. */
 
-extern char DbList[];
-extern long DbKeyBuf;
-extern int DbKeyLimit;
-extern int DbKeyLen;
-extern int DbError;
+extern char DbList[];  /* Database list shared across routines */
+extern long DbKeyBuf;  /* Working buffer used by DbAddKey */
+extern int DbKeyLimit;  /* Database key limit shared across routines */
+extern int DbKeyLen;  /* Database key length shared across routines */
+extern int DbError;  /* Database error shared across routines */
 extern int far DbKeyType();
 extern int far IxFind();
 extern int far ChainFind();
 extern int far DbSearchKey();
 
+/* Find database. Uses ChainFind and DbKeyType. */
 int far DbFind(char far *db, char far *record, long field)
 {
-    int result;
-    char buf[4];
+    int result;  /* Result from IxFind */
+    char buf[4];  /* Working buffer */
 
     DbError = 0;
     if (!(ChainFind(DbList, db))) {

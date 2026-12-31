@@ -2,6 +2,7 @@
 
 extern int far rectangle();
 
+/* Mark button. Calls rectangle. */
 void far MarkButton(char far *button, int state)
 {
     rectangle((*(long far *)button), (*(long far *)(button + 4)));

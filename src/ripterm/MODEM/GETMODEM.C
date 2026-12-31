@@ -2,59 +2,61 @@
 
 #include <dos.h>
 
-extern char DefaultPort;
-extern char DefaultParity;
-extern char DefaultStops;
-extern char DefaultBits;
-extern unsigned DefaultBaud, DefaultBaudHi;
-extern int DefaultDuplex;
-extern char DtrHangup;
-extern char PortLocked;
-extern unsigned HostBuffer, HostBufSeg;
-extern char ModemInit[];
-extern char ModemAnswer[];
-extern char ResetString[];
-extern char DialTime[];
-extern char UseModem;
-extern char AddCrLf;
-extern char FlowControl;
-extern char PhoneEdValue[], SavePending[];
-extern long MenuLabel274Ptr;
-extern long MenuLabel275Ptr;
-extern long MenuLabel276Ptr;
-extern long MenuLabel277Ptr;
-extern long MenuLabel278Ptr;
-extern long MenuLabel279Ptr;
-extern long MenuLabel280Ptr;
-extern long MenuLabel281Ptr;
-extern long MenuLabel282Ptr;
-extern long MenuLabel292Ptr;
-extern long MenuLabel293Ptr;
-extern long MenuLabel296Ptr[];
-extern long MenuLabel264Ptr2;
-extern long MenuLabel265Ptr2;
-extern char GetModemCtrl[];
-extern long ModemLabel10Ptr;
-extern long ModemLabel11Ptr;
-extern long ModemLabel12Ptr;
-extern long ModemLabel13Ptr;
-extern long ModemLabel10Ptr2;
-extern char UseModemBox;
-extern char CrLfBox;
-extern char FlowBox;
-extern char LockBox;
-extern char EchoBox;
-extern char HangupBox;
-extern char EditParity;
-extern char EditStops;
-extern char EditBits;
-extern unsigned EditBaud;
-extern int EditBaudHi;
-extern int EditPort;
+extern char DefaultPort;  /* Default port shared across routines */
+extern char DefaultParity;  /* Default parity shared across routines */
+extern char DefaultStops;  /* Default stops shared across routines */
+extern char DefaultBits;  /* Default bits shared across routines */
+extern unsigned DefaultBaud, DefaultBaudHi;  /* Used together in GetModem */
+extern int DefaultDuplex;  /* Default duplex shared across routines */
+extern char DtrHangup;  /* DTR hangup shared across routines */
+extern char PortLocked;  /* Port locked shared across routines */
+extern unsigned HostBuffer, HostBufSeg;  /* Used together in CopyEntries */
+extern char ModemInit[];  /* Modem initialize shared across routines */
+extern char ModemAnswer[];  /* Modem answer shared across routines */
+extern char ResetString[];  /* Reset string shared across routines */
+extern char DialTime[];  /* Dial time shared across routines */
+extern char UseModem;  /* Use modem shared across routines */
+extern char AddCrLf;  /* Add cr lf shared across routines */
+extern char FlowControl;  /* Flow control shared across routines */
+extern char PhoneEdValue[], SavePending[];  /* Used together in GetModem */
+extern long MenuLabel274Ptr;  /* Menu label274 pointer shared across routines */
+extern long MenuLabel275Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel276Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel277Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel278Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel279Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel280Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel281Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel282Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel292Ptr;  /* Menu label292 pointer shared across routines */
+extern long MenuLabel293Ptr;  /* Shared by GetModem and GetEntry */
+extern long MenuLabel296Ptr[];  /* Menu label296 pointer shared across routines */
+extern long MenuLabel264Ptr2;  /* Menu label264 pointer 2 shared across routines */
+extern long MenuLabel265Ptr2;  /* Shared by GetModem and GetEntry */
+extern char GetModemCtrl[];  /* Referenced by GetModem */
+extern long ModemLabel10Ptr;  /* Referenced by GetModem */
+extern long ModemLabel11Ptr;  /* Referenced by GetModem */
+extern long ModemLabel12Ptr;  /* Referenced by GetModem */
+extern long ModemLabel13Ptr;  /* Referenced by GetModem */
+extern long ModemLabel10Ptr2;  /* Referenced by GetModem */
+extern char UseModemBox;  /* Shared by ApplyModem and GetModem */
+extern char CrLfBox;  /* Shared by ApplyModem and GetModem */
+extern char FlowBox;  /* Shared by ApplyModem and GetModem */
+extern char LockBox;  /* Shared by ApplyModem and GetModem */
+extern char EchoBox;  /* Shared by ApplyModem and GetModem */
+extern char HangupBox;  /* Shared by ApplyModem and GetModem */
+extern char EditParity;  /* Edit parity shared across routines */
+extern char EditStops;  /* Edit stops shared across routines */
+extern char EditBits;  /* Edit bits shared across routines */
+extern unsigned EditBaud;  /* Edit baud shared across routines */
+extern int EditBaudHi;  /* Shared by EditModem and GetModem */
+extern int EditPort;  /* Edit port shared across routines */
 extern int far strcpy();
 
+/* Local call target for BCC. The object joiner resolves LoadModem in its own module. */
 int far LoadModem() {}
 
+/* Set up the controls for the modem dialog. Calls LoadModem. */
 void far GetModem(void)
 {
     int i;

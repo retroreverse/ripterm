@@ -1,17 +1,17 @@
 /* Mouse menu. */
 
-extern char MenuTitles[];
-extern char DropLeft[];
-extern char DropRight[];
-extern char DropBottom[];
-extern long MessageBuf;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int MenuHeight;
-extern int MaxY;
-extern int MaxX;
+extern char MenuTitles[];  /* Menu titles shared across routines */
+extern char DropLeft[];  /* Drop left shared across routines */
+extern char DropRight[];  /* Drop right shared across routines */
+extern char DropBottom[];  /* Drop bottom shared across routines */
+extern long MessageBuf;  /* Working buffer used by AboutPanel */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far getx();
 extern int far gety();
 extern int far moveto();
@@ -37,18 +37,19 @@ extern int far PullDown();
 extern int far DropMenu();
 extern int far MenuBar();
 
+/* Run the mouse menu. Uses HideMouse and FullMouse. */
 int far MouseMenu(char far *menu, char far *item)
 {
-    int i, pos;
+    int i, pos;  /* Result from getx */
     int temp;
     int temp2;
     int temp3;
     int temp4;
     int temp5;
-    int result;
+    int result;  /* Value returned to the caller */
     int temp6;
-    int length;
-    long offset;
+    int length;  /* Data length */
+    long offset;  /* Displacement */
 
     result = 0;
     offset = -1L;

@@ -1,11 +1,12 @@
 /* Database startup. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far atexit();
 extern int far DbDone();
 extern int far IxInit();
 extern int far IxPageSize();
 
+/* Initialize database. Calls IxPageSize and IxInit. */
 int far DbInit(long db)
 {
     if (IxPageSize()) {

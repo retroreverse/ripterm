@@ -1,45 +1,46 @@
 /* Make glyph. */
 
 typedef struct {
-    int pad1;
-    int pad2;
-    int fg;
-    int bg;
-    int pad3;
-    int pad4;
-    int underline;
+    int pad1;  /* Layout padding */
+    int pad2;  /* Layout padding */
+    int fg;  /* Fg */
+    int bg;  /* Bg */
+    int pad3;  /* Layout padding */
+    int pad4;  /* Layout padding */
+    int underline;  /* Underline */
 } AnsiRec;
 
-extern unsigned char far *FontreadValue;
-extern int FontOffset;
-extern int GlyphHeight;
-extern int GlyphWidth;
-extern unsigned char far *MakeGlyphValue2;
-extern unsigned char GlyphImage[];
-extern unsigned char GlyphBits[];
-extern AnsiRec far *AnsiState;
-extern unsigned char MakeGlyphFlag5;
-extern unsigned char MakeGlyphFlag4;
-extern char MakeGlyphFlag3;
-extern unsigned char MakeGlyphFlag2;
-extern unsigned char MakeGlyphFlag;
-extern unsigned char far *MakeGlyphValue12;
-extern int MakeGlyphValue10;
-extern int MakeGlyphValue9;
-extern int MakeGlyphValue8;
-extern int MakeGlyphValue7;
-extern int MakeGlyphValue6;
-extern int MakeGlyphValue5;
-extern int MakeGlyphValue4;
-extern int MakeGlyphValue3;
-extern int MakeGlyphBuf;
+extern unsigned char far *FontreadValue;  /* Fontread value shared across routines */
+extern int FontOffset;  /* Shared by FontMetrics and MakeGlyph */
+extern int GlyphHeight;  /* Shared by FontMetrics and MakeGlyph */
+extern int GlyphWidth;  /* Shared by FontMetrics and MakeGlyph */
+extern unsigned char far *MakeGlyphValue2;  /* Referenced by MakeGlyph */
+extern unsigned char GlyphImage[];  /* Shared by FontMetrics and MakeGlyph */
+extern unsigned char GlyphBits[];  /* Referenced by MakeGlyph */
+extern AnsiRec far *AnsiState;  /* ANSI state shared across routines */
+extern unsigned char MakeGlyphFlag5;  /* Referenced by MakeGlyph */
+extern unsigned char MakeGlyphFlag4;  /* Referenced by MakeGlyph */
+extern char MakeGlyphFlag3;  /* Referenced by MakeGlyph */
+extern unsigned char MakeGlyphFlag2;  /* Referenced by MakeGlyph */
+extern unsigned char MakeGlyphFlag;  /* Referenced by MakeGlyph */
+extern unsigned char far *MakeGlyphValue12;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue10;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue9;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue8;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue7;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue6;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue5;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue4;  /* Referenced by MakeGlyph */
+extern int MakeGlyphValue3;  /* Referenced by MakeGlyph */
+extern int MakeGlyphBuf;  /* Working buffer used by MakeGlyph */
 
+/* Make glyph. Return GlyphImage. */
 unsigned char far * far MakeGlyph(int ch)
 {
-    char off;
+    char off;  /* Off */
     int row;
-    int fg, bg;
-    int lastRow;
+    int fg, bg;  /* Fg, Bg */
+    int lastRow;  /* Last row */
 
     fg = AnsiState->fg;
     bg = AnsiState->bg;

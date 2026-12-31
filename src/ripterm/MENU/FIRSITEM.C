@@ -1,8 +1,9 @@
 /* First item. */
 
-extern char MenuCount[];
-extern char MenuItems[];
+extern char MenuCount[];  /* Menu count shared across routines */
+extern char MenuItems[];  /* Menu items shared across routines */
 
+/* Determine the first item. Called by KeyMenuBar and NextItem. */
 int far FirstItem(int menu)
 {
     int i;

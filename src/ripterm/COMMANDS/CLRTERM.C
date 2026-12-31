@@ -2,12 +2,13 @@
 
 #include <graphics.h>
 
-extern int ViewLeft, ViewTop, ViewRight, ViewBottom;
-extern int GraphLeft, GraphTop, GraphRight, GraphBottom;
-extern int MaxX, MaxY;
+extern int ViewLeft, ViewTop, ViewRight, ViewBottom;  /* Used together in AutoZmodem */
+extern int GraphLeft, GraphTop, GraphRight, GraphBottom;  /* Used together in ClearTerminal */
+extern int MaxX, MaxY;  /* Used together in AsciiStatus */
 extern void far HideMouse(void), far ShowMouse(void);
 extern void far DrawStatus(void), far BlinkCaret(void);
 
+/* Clear the graphics window and restore the full screen. Uses HideMouse and ShowMouse. */
 void far ClearTerminal(void)
 {
     HideMouse();

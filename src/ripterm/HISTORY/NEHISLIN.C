@@ -1,19 +1,22 @@
 /* New history line. */
 
-extern char HistoryList[];
-extern long HistoryHead;
+extern char HistoryList[];  /* History list shared across routines */
+extern long HistoryHead;  /* History head shared across routines */
 extern int far farfree();
 extern int far HistorySize();
 extern long far ListAdd();
 
+/* Local call target for BCC. The object joiner resolves DropHistory in its own module. */
 int far DropHistory() { }
+/* Local call target for BCC. The object joiner resolves GetMemory in its own module. */
 long far GetMemory() { }
 
+/* Determine the new history line. Uses DropHistory and HistorySize. */
 int far NewHistoryLine(void)
 {
     int i;
-    char far *line;
-    char far *node;
+    char far *line;  /* Result from GetMemory */
+    char far *node;  /* Result from GetMemory */
 
     i = 1;
     for (;;) {

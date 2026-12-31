@@ -1,11 +1,11 @@
 /* New macro. */
 
-extern char far *MessageBuf;
-extern char MacroTxtEnterKeystrokeThat[];
-extern char MacroTxtWantEditSpaceAbort[];
-extern char MacroTxtKeystrokeDialog[];
-extern char MacroFmtSTextSendF1HelpCon[];
-extern char MacroTxtMacroText[];
+extern char far *MessageBuf;  /* Working buffer used by AboutPanel */
+extern char MacroTxtEnterKeystrokeThat[];  /* Display text for NewMacro */
+extern char MacroTxtWantEditSpaceAbort[];  /* Display text for NewMacro */
+extern char MacroTxtKeystrokeDialog[];  /* Display text for NewMacro */
+extern char MacroFmtSTextSendF1HelpCon[];  /* Format template for NewMacro */
+extern char MacroTxtMacroText[];  /* Display text for EditMacro */
 extern int far farfree();
 extern int far strcpy();
 extern int far strlen();
@@ -21,15 +21,17 @@ extern long far PeekMacroKey();
 extern long far GetMacroKey();
 extern long far MacroKeyName();
 
+/* Local call target for BCC. The object joiner resolves AddMacro in its own module. */
 long far AddMacro() { }
 
+/* Determine the new macro. Uses Notice and CloseWindow. */
 long far NewMacro(void)
 {
-    long length;
-    long offset;
-    char far *cursor;
-    long offset2;
-    long result;
+    long length;  /* Result from GetMemory */
+    long offset;  /* Result from Notice */
+    char far *cursor;  /* Result from FindMacro */
+    long offset2;  /* Result from GetMacroKey */
+    long result;  /* Value returned to the caller */
 
     result = 0L;
     if (!(offset = Notice(7, 7, 1, 1, 129, 10, MacroTxtEnterKeystrokeThat,

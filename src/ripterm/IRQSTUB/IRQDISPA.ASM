@@ -11,6 +11,7 @@ _CONST ends
 IRQSTUB_TEXT segment byte public 'CODE'
     assume   cs:IRQSTUB_TEXT, ds:DGROUP
     public   _IrqDispatch
+; Dispatch an interrupt to its registered handler.
 _IrqDispatch label far
     push     bx
     push     cx

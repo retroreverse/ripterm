@@ -1,9 +1,10 @@
 /* Write the signed record length at the given offset. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern long far lseek();
 extern int far write();
 
+/* Write the signed record length at the given offset. Calls lseek and write. */
 int far DbWriteSize(int handle, long position, int length)
 {
     if ((lseek(handle, position, 0)) == (-1L)) {

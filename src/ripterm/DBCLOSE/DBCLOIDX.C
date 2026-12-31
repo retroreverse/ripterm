@@ -1,13 +1,14 @@
 /* Database close index. */
 
-extern int DbError;
+extern int DbError;  /* Database error shared across routines */
 extern int far farfree();
 extern int far IxClose();
 extern int far ChainRemove();
 
+/* Close database index. Calls IxClose and ChainRemove. */
 int far DbCloseIndex(char far *db, char far *record)
 {
-    int result;
+    int result;  /* Value returned to the caller */
 
     result = 1;
     if ((*(long far *)(record + 6))) {

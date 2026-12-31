@@ -4,6 +4,7 @@ extern int far FillPlanes();
 extern int far MoveRowsDown();
 extern int far Trill();
 
+/* Scroll history back. Uses Trill and FillPlanes. */
 void far ScrollHistoryBack(int line, int text, int color, long source)
 {
     if (color == (*(int *)((char *)&source + 2))) {

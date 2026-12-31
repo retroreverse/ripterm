@@ -1,5 +1,6 @@
 /* Button color. */
 
+/* Determine the button color. Called by DrawButton and PaintIconButton. */
 int far ButtonColor(int color, int pressed, int flags)
 {
     if (pressed) {

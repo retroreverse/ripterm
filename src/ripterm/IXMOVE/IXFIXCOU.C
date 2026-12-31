@@ -1,13 +1,14 @@
 /* Index fix counts. */
 
-extern long IxHandles;
+extern long IxHandles;  /* Index handles shared across routines */
 
+/* Handle fix counts in the index tree. Called by IxMoveKeys. */
 void far IxFixCounts(char far *index, long page, char far *key)
 {
     int value;
-    long offset;
-    long offset2;
-    char far *pagePtr;
+    long offset;  /* Displacement */
+    long offset2;  /* Offset 2 */
+    char far *pagePtr;  /* Address of the index page */
 
     offset2 = (*(long far *)(index + 4));
     offset = (*(long far *)(key + 8));

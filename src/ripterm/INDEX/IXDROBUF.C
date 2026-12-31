@@ -1,12 +1,13 @@
 /* Index drop buffers. */
 
-extern long IxCache;
-extern int BufferCount;
-extern int IxError;
-extern int IxOperation;
-extern int IxErrorSite;
+extern long IxCache;  /* Index cache shared across routines */
+extern int BufferCount;  /* Buffer count shared across routines */
+extern int IxError;  /* Index error shared across routines */
+extern int IxOperation;  /* Index operation shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 extern int far CacheShrink();
 
+/* Drop index buffers. Calls CacheShrink. */
 int far IxDropBuffers(int index)
 {
     IxOperation = 24;

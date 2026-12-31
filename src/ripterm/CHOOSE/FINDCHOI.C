@@ -1,5 +1,6 @@
 /* Find choice. */
 
+/* Find choice. Called by Choose. */
 int far FindChoice(int value, char far *dest, char limit)
 {
     int i;

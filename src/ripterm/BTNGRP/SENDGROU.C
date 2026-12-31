@@ -1,8 +1,8 @@
 /* Send group. */
 
-extern char BtngrpTxtChooseOneHilighted[];
-extern char far *WorkBuf;
-extern char far *ButtonText[];
+extern char BtngrpTxtChooseOneHilighted[];  /* Display text for SelectGroup */
+extern char far *WorkBuf;  /* Working buffer used by AboutPanel */
+extern char far *ButtonText[];  /* Button text shared across routines */
 
 void far SendHost(char far *text);
 int far ParseVar(char far *src, char far **name);
@@ -13,20 +13,26 @@ void far HideMouse(void);
 void far Message(int help, char far *text);
 unsigned int far strlen(const char far *s);
 
+/* Local call target for BCC. The object joiner resolves IsDigit36 in its own module. */
 int far IsDigit36(char ch) {}
+/* Local call target for BCC. The object joiner resolves Digit36 in its own module. */
 int far Digit36(char ch) {}
+/* Local call target for BCC. The object joiner resolves GroupButton in its own module. */
 int far GroupButton(int group) {}
+/* Local call target for BCC. The object joiner resolves InvertGroup in its own module. */
 void far InvertGroup(int group) {}
+/* Local call target for BCC. The object joiner resolves InvertButton in its own module. */
 void far InvertButton(int group) {}
 
+/* Send group. Uses IsDigit36 and SendHost. */
 void far SendGroup(char far *src)
 {
-    char far *dst;
-    char far *val;
-    char far *token;
-    char far *outBuf;
-    int len;
-    int group;
+    char far *dst;  /* Destination */
+    char far *val;  /* Result from ExpandVar */
+    char far *token;  /* Passed to strlen */
+    char far *outBuf;  /* Passed to SendHost */
+    int len;  /* Result from strlen */
+    int group;  /* Result from Digit36 */
 
     outBuf = WorkBuf + 15000;
     dst = outBuf;

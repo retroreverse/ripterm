@@ -1,7 +1,7 @@
 /* Read panes. */
 
-extern char WindowTxtErrorReadingWindow[];
-extern long WorkBuf;
+extern char WindowTxtErrorReadingWindow[];  /* Display text for ReadPanes */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
 extern int far close();
 extern int far open();
 extern int far putimage();
@@ -10,6 +10,7 @@ extern int far HideMouse();
 extern int far read();
 extern int far Message();
 
+/* Read panes. Calls Message and HideMouse. */
 int far ReadPanes(char far *window, int remove)
 {
     int i;

@@ -2,37 +2,37 @@
 
 #include <dos.h>
 
-extern char CursorCol;
-extern char CursorRow;
-extern int GraphLeft;
-extern int GraphTop;
-extern int GraphRight;
-extern int GraphBottom;
-extern char TextLeft;
-extern char TextRight;
-extern char TextTop;
-extern char TextBottom;
-extern char TextCols;
-extern char TextRows;
-extern char ScrollTop;
-extern char ScrollBottom;
-extern char ResetScreenFlag[];
-extern char ResetScreenData[];
-extern char AutoWrap;
-extern char FontNumber;
-extern char ButtonFocus;
-extern char RipDisabled;
-extern unsigned GraphClick, GraphClickSeg;
-extern unsigned TextClick, TextClickSeg;
-extern char ActiveCharset;
-extern char CharsetG0;
-extern int CaretImage;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int MaxY;
-extern int MaxX;
+extern char CursorCol;  /* Cursor column shared across routines */
+extern char CursorRow;  /* Cursor row shared across routines */
+extern int GraphLeft;  /* Graph left shared across routines */
+extern int GraphTop;  /* Graph top shared across routines */
+extern int GraphRight;  /* Graph right shared across routines */
+extern int GraphBottom;  /* Graph bottom shared across routines */
+extern char TextLeft;  /* Text left shared across routines */
+extern char TextRight;  /* Text right shared across routines */
+extern char TextTop;  /* Text top shared across routines */
+extern char TextBottom;  /* Text bottom shared across routines */
+extern char TextCols;  /* Text cols shared across routines */
+extern char TextRows;  /* Text rows shared across routines */
+extern char ScrollTop;  /* Scroll top shared across routines */
+extern char ScrollBottom;  /* Scroll bottom shared across routines */
+extern char ResetScreenFlag[];  /* Referenced by ResetScreen */
+extern char ResetScreenData[];  /* Referenced by ResetScreen */
+extern char AutoWrap;  /* Auto wrap shared across routines */
+extern char FontNumber;  /* Font number shared across routines */
+extern char ButtonFocus;  /* Button focus shared across routines */
+extern char RipDisabled;  /* RIP disabled shared across routines */
+extern unsigned GraphClick, GraphClickSeg;  /* Used together in ResetScreen */
+extern unsigned TextClick, TextClickSeg;  /* Used together in ResetScreen */
+extern char ActiveCharset;  /* Active charset shared across routines */
+extern char CharsetG0;  /* Charset g0 shared across routines */
+extern int CaretImage;  /* Caret image shared across routines */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far clearviewport();
 extern int far farfree();
 extern int far setviewport();
@@ -42,9 +42,12 @@ extern int far FreeRipFields();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Local call target for BCC. The object joiner resolves LoadPalette in its own module. */
 int far LoadPalette() { }
+/* Local call target for BCC. The object joiner resolves SelectFont in its own module. */
 int far SelectFont() { }
 
+/* Restore text and graphics defaults and discard active fields. */
 void far ResetScreen(void)
 {
     SelectFont();

@@ -1,21 +1,22 @@
 /* Show variables. */
 
-extern char HostNames[];
-extern char HostNameEnd;
-extern char VarListEnd;
-extern char VardbFmtS[];
-extern char VardbFmt12S6060S[];
+extern char HostNames[];  /* Shared by ExpandVar and ShowVariables */
+extern char HostNameEnd;  /* Shared by ExpandVar and ShowVariables */
+extern char VarListEnd;  /* Shared by ListVariables and ShowVariables */
+extern char VardbFmtS[];  /* Format template for ShowVariables */
+extern char VardbFmt12S6060S[];  /* Format template for ShowVariables */
 extern int far sprintf();
 extern int far ExpandHost();
 extern int far SendString();
 extern int far TrimRight();
 
+/* Show variables. Uses ExpandHost and SendString. */
 void far ShowVariables(void)
 {
     int i;
-    char buf[30];
-    char buf2[256];
-    char buf3[256];
+    char buf[30];  /* Passed to sprintf */
+    char buf2[256];  /* Passed to sprintf */
+    char buf3[256];  /* Passed to TrimRight */
 
     HostNameEnd = 1;
     i = 0;

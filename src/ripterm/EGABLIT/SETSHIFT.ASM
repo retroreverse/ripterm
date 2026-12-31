@@ -8,6 +8,7 @@ _DATA ends
 EGABLIT_TEXT segment byte public 'CODE'
     assume   cs:EGABLIT_TEXT, ds:DGROUP
     public   _SetShift
+; Select the glyph bit shift.
 _SetShift label far
     push     bp
     mov      bp, sp

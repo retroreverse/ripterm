@@ -1,24 +1,25 @@
 /* Remove IRQ. */
 
-extern char far IrqTable[];
-extern char far RemoveIrqValue[];
-extern char far RemoveIrqValue2[];
-extern char far RemoveIrqValue3[];
-extern char far IrqVector[];
-extern char far RemoveIrqValue4[];
-extern char far RemoveIrqValue5[];
-extern char far RemoveIrqValue6[];
-extern char far RemoveIrqValue7[];
+extern char far IrqTable[];  /* IRQ table shared across routines */
+extern char far RemoveIrqValue[];  /* Referenced by RemoveIrq */
+extern char far RemoveIrqValue2[];  /* Referenced by RemoveIrq */
+extern char far RemoveIrqValue3[];  /* Referenced by RemoveIrq */
+extern char far IrqVector[];  /* IRQ vector shared across routines */
+extern char far RemoveIrqValue4[];  /* Referenced by RemoveIrq */
+extern char far RemoveIrqValue5[];  /* Referenced by RemoveIrq */
+extern char far RemoveIrqValue6[];  /* Referenced by RemoveIrq */
+extern char far RemoveIrqValue7[];  /* Referenced by RemoveIrq */
 extern int far int86x();
 extern int far memset();
 extern int far PortIn();
 extern int far PortOut();
 
+/* Remove IRQ. Calls PortIn and PortOut. */
 int far RemoveIrq(int value)
 {
-    int i, pos;
-    char buf[8];
-    char regs[16];
+    int i, pos;  /* Result from PortIn */
+    char buf[8];  /* Passed to memset */
+    char regs[16];  /* Regs */
 
     i = 0;
     do {

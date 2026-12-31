@@ -5,6 +5,7 @@ extern int far PrinterOffline();
 extern int far PrinterPaper();
 extern int far PrinterBusy();
 
+/* Print error. Uses PrinterTimeout and PrinterBusy. */
 int far PrintError(int status)
 {
     if (status & 1) {

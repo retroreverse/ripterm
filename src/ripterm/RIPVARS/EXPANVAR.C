@@ -3,65 +3,65 @@
 #include <time.h>
 
 typedef struct {
-    char far *name;
-    int code;
+    char far *name;  /* Name string */
+    int code;  /* Operation code */
 } HostName;
 
 typedef struct {
-    char driver[106];
-    void(far *pause)();
+    char driver[106];  /* Driver */
+    void(far *pause)();  /* Pause callback */
 } Port;
 
-extern HostName HostNames[];
-extern int ComPort, ComPortSeg;
-extern int ClipImage, ClipSegment;
-extern int ClipReady, ClipWidth, ClipHeight, CaretImage, StatusVisible;
-extern int far *Setup, far *AnsiState;
-extern char StatusFlag, Doorway, DataSecurity, Vt102, FieldSelectOff;
-extern char CursorCol, CursorRow, TextLeft, TextRight, TextTop, TextBottom;
-extern char TextCols, TextRows, ScrollTop, ScrollBottom, AutoWrap;
-extern char FontNumber, HostNameEnd, ButtonFocus, VarFlag4, InTextWindow;
-extern char VarFlag;
-extern char ButtonImagePart6[];
-extern char VarFlag5[];
-extern char DateFmtd[];
-extern char VarTxtEnterData[];
-extern char VarTxtNone[];
-extern char ExpandVarTable[];
-extern char DateFmty[];
-extern char ExpandVarTable2[];
-extern char DateFmtS[];
-extern char VarTxtRipscrip015410[];
-extern char DateFmts2[];
-extern char VarTxtYes[];
-extern char VarTxtNo[];
-extern char VarFmt02D[];
-extern char VarFmt04D[];
-extern char ExpandVarTable3[];
-extern char DateFmtc[];
-extern char VarFmt02D02DCCC[];
-extern char VarFmt04D04DCCC[];
-extern char DateFmtA[];
-extern char VarFmt02D02D[];
-extern char VarFmt04D04D[];
-extern char DateFmta2[];
-extern char DateFmtB[];
-extern char DateFmtH[];
-extern char DateFmtI[];
-extern char DateFmtj[];
-extern char DateFmtm[];
-extern char DateFmtM2[];
-extern char DateFmtp[];
-extern char DateFmtU[];
-extern char DateFmtw[];
-extern char DateFmtW2[];
-extern char DateFmtY2[];
-extern char DateFmtZ[];
-extern char VarTxtNone2[];
-extern char VarTxtRiptermSav[];
-extern char VarFmtRiptermCSav[];
-extern char VarFmtS[];
-extern char ExpandVarBuf[];
+extern HostName HostNames[];  /* Shared by ExpandVar and ShowVariables */
+extern int ComPort, ComPortSeg;  /* Used together in HostChoice */
+extern int ClipImage, ClipSegment;  /* Used together in ExpandVar */
+extern int ClipReady, ClipWidth, ClipHeight, CaretImage, StatusVisible;  /* Used together in ExpandVar */
+extern int far *Setup, far *AnsiState;  /* Used together in DoEscape */
+extern char StatusFlag, Doorway, DataSecurity, Vt102, FieldSelectOff;  /* Used together in ExpandVar */
+extern char CursorCol, CursorRow, TextLeft, TextRight, TextTop, TextBottom;  /* Used together in ExpandVar */
+extern char TextCols, TextRows, ScrollTop, ScrollBottom, AutoWrap;  /* Used together in DoEscape */
+extern char FontNumber, HostNameEnd, ButtonFocus, VarFlag4, InTextWindow;  /* Used together in ExpandVar */
+extern char VarFlag;  /* Shared by ExpandVar and Terminal */
+extern char ButtonImagePart6[];  /* Referenced by ExpandVar */
+extern char VarFlag5[];  /* Variable flag 5 shared across routines */
+extern char DateFmtd[];  /* Format template for ExpandVar */
+extern char VarTxtEnterData[];  /* Display text for ExpandVar */
+extern char VarTxtNone[];  /* Display text for ExpandVar */
+extern char ExpandVarTable[];  /* Referenced by ExpandVar */
+extern char DateFmty[];  /* Format template for ExpandVar */
+extern char ExpandVarTable2[];  /* Referenced by ExpandVar */
+extern char DateFmtS[];  /* Format template for ExpandVar */
+extern char VarTxtRipscrip015410[];  /* Display text for ExpandVar */
+extern char DateFmts2[];  /* Format template for ExpandVar */
+extern char VarTxtYes[];  /* Display text for ExpandVar */
+extern char VarTxtNo[];  /* Display text for ExpandVar */
+extern char VarFmt02D[];  /* Format template for ExpandVar */
+extern char VarFmt04D[];  /* Format template for ExpandVar */
+extern char ExpandVarTable3[];  /* Referenced by ExpandVar */
+extern char DateFmtc[];  /* Format template for ExpandVar */
+extern char VarFmt02D02DCCC[];  /* Format template for ExpandVar */
+extern char VarFmt04D04DCCC[];  /* Format template for ExpandVar */
+extern char DateFmtA[];  /* Format template for ExpandVar */
+extern char VarFmt02D02D[];  /* Format template for ExpandVar */
+extern char VarFmt04D04D[];  /* Format template for ExpandVar */
+extern char DateFmta2[];  /* Format template for ExpandVar */
+extern char DateFmtB[];  /* Format template for ExpandVar */
+extern char DateFmtH[];  /* Format template for ExpandVar */
+extern char DateFmtI[];  /* Format template for ExpandVar */
+extern char DateFmtj[];  /* Format template for ExpandVar */
+extern char DateFmtm[];  /* Format template for ExpandVar */
+extern char DateFmtM2[];  /* Format template for ExpandVar */
+extern char DateFmtp[];  /* Format template for ExpandVar */
+extern char DateFmtU[];  /* Format template for ExpandVar */
+extern char DateFmtw[];  /* Format template for ExpandVar */
+extern char DateFmtW2[];  /* Format template for ExpandVar */
+extern char DateFmtY2[];  /* Format template for ExpandVar */
+extern char DateFmtZ[];  /* Format template for ExpandVar */
+extern char VarTxtNone2[];  /* Display text for ExpandVar */
+extern char VarTxtRiptermSav[];  /* Display text for ExpandVar */
+extern char VarFmtRiptermCSav[];  /* Format template for ExpandVar */
+extern char VarFmtS[];  /* Format template for ExpandVar */
+extern char ExpandVarBuf[];  /* Working buffer used by ExpandVar */
 extern int far ShowStatus();
 extern int far HideStatus();
 extern int far ResetAnsi();
@@ -93,29 +93,40 @@ extern int far sprintf();
 extern int far strcpy();
 extern int far stricmp();
 extern int far strlen();
+/* Local call target for BCC. The object joiner resolves MouseColumn in its own module. */
 int far MouseColumn() {}
+/* Local call target for BCC. The object joiner resolves MouseRow in its own module. */
 int far MouseRow() {}
+/* Local call target for BCC. The object joiner resolves ReadVar in its own module. */
 char far *ReadVar() {}
+/* Local call target for BCC. The object joiner resolves PushWindow in its own module. */
 int far PushWindow() {}
+/* Local call target for BCC. The object joiner resolves PopWindow in its own module. */
 int far PopWindow() {}
+/* Local call target for BCC. The object joiner resolves SaveClipboard in its own module. */
 int far SaveClipboard() {}
+/* Local call target for BCC. The object joiner resolves LoadClipboard in its own module. */
 int far LoadClipboard() {}
+/* Local call target for BCC. The object joiner resolves SaveTextState in its own module. */
 int far SaveTextState() {}
+/* Local call target for BCC. The object joiner resolves RestoreTextState in its own
+   module. */
 int far RestoreTextState() {}
 
 #define PAUSE(n) ((*(Port far **)&ComPort)->pause(ComPort, ComPortSeg, n))
 #define DOWN(mask) ((buttons & (mask)) ? '1' : '0')
 
+/* Expand a host name or carry out a terminal command. Return ExpandVarBuf. */
 char far *ExpandVar(char far *name)
 {
-    int active, i;
-    HostName far *entry;
-    struct tm far *clock;
+    int active, i;  /* Active */
+    HostName far *entry;  /* Dispatch selector */
+    struct tm far *clock;  /* Result from localtime */
     time_t now;
     int x, y;
-    char far *value;
-    char reply[62];
-    int buttons;
+    char far *value;  /* Result from ReadVar */
+    char reply[62];  /* Passed to strcpy */
+    int buttons;  /* Result from GetMouse */
 
     ExpandVarBuf[0] = 0;
     if (!name || !*name)

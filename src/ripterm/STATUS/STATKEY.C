@@ -1,21 +1,21 @@
 /* Status click. */
 
-extern char LastCarrier;
-extern char StatusFlag;
-extern int DefaultModem;
-extern int PrinterPort;
-extern long LogFile;
-extern int PrintEcho;
-extern int ViewLeft;
-extern int ViewTop;
-extern int ViewRight;
-extern int ViewBottom;
-extern int StatusVisible;
-extern char StatusTxtHoldDownRightMouse[];
-extern char StatusTxtHangupModem[];
-extern char StatusTxtNoModemHangup[];
-extern int MaxY;
-extern int MaxX;
+extern char LastCarrier;  /* Last carrier shared across routines */
+extern char StatusFlag;  /* Status flag shared across routines */
+extern int DefaultModem;  /* Default modem shared across routines */
+extern int PrinterPort;  /* Printer port shared across routines */
+extern long LogFile;  /* Log file shared across routines */
+extern int PrintEcho;  /* Print echo shared across routines */
+extern int ViewLeft;  /* View left shared across routines */
+extern int ViewTop;  /* View top shared across routines */
+extern int ViewRight;  /* View right shared across routines */
+extern int ViewBottom;  /* View bottom shared across routines */
+extern int StatusVisible;  /* Status visible shared across routines */
+extern char StatusTxtHoldDownRightMouse[];  /* Display text for StatusClick */
+extern char StatusTxtHangupModem[];  /* Display text for StatusClick */
+extern char StatusTxtNoModemHangup[];  /* Display text for StatusClick */
+extern int MaxY;  /* Maximum y shared across routines */
+extern int MaxX;  /* Maximum x shared across routines */
 extern int far setviewport();
 extern int far YesNo();
 extern int far Message();
@@ -28,11 +28,13 @@ extern int far EditModem();
 extern int far PauseLog();
 extern int far TogglePrinter();
 
+/* Local call target for BCC. The object joiner resolves PressStatus in its own module. */
 int far PressStatus() { }
 
+/* Determine the status click. Uses PressStatus and PhoneBook. */
 int far StatusClick(int x, int y)
 {
-    int value, j;
+    int value, j;  /* Local copy of MaxY */
     int temp;
     int temp2;
     int temp3;

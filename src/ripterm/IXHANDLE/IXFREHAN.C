@@ -1,15 +1,16 @@
 /* Index free handle. */
 
 typedef struct IxHandle {
-    struct IxHandle far *next;
+    struct IxHandle far *next;  /* Link to the next entry */
 } IxHandle;
 
-extern IxHandle far *IxHandles;
-extern int IxErrorSite;
+extern IxHandle far *IxHandles;  /* Index handles shared across routines */
+extern int IxErrorSite;  /* Index error site shared across routines */
 
 void far farfree(void far *block);
 int far IxValid(IxHandle far *handle);
 
+/* Free index handle. Calls IxValid. */
 int far IxFreeHandle(IxHandle far *handle)
 {
     IxHandle far *cur;

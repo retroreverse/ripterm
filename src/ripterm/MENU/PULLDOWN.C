@@ -1,26 +1,26 @@
 /* Pull down. */
 
-extern char ButtonImagePart8[];
-extern char MenuCount[];
-extern char MenuItems[];
-extern char MenuWidth[];
-extern char MenuLeft[];
-extern char MenuRight[];
-extern char MenuImage[];
-extern char MenuImageSeg[];
-extern char DropLeft[];
-extern char DropTop[];
-extern char DropRight[];
-extern char DropBottom[];
-extern char MenuValue[];
-extern int PenColor;
-extern int FillColor;
-extern int FillStyle;
-extern long HostBuffer;
-extern char MenuTxtBlank[];
-extern long WorkBuf;
-extern int MenuCharWidth;
-extern int MenuHeight;
+extern char ButtonImagePart8[];  /* Referenced by PullDown */
+extern char MenuCount[];  /* Menu count shared across routines */
+extern char MenuItems[];  /* Menu items shared across routines */
+extern char MenuWidth[];  /* Shared by PullDown and CountLines */
+extern char MenuLeft[];  /* Menu left shared across routines */
+extern char MenuRight[];  /* Menu right shared across routines */
+extern char MenuImage[];  /* Shared by PullDown and CountLines */
+extern char MenuImageSeg[];  /* Menu image seg shared across routines */
+extern char DropLeft[];  /* Drop left shared across routines */
+extern char DropTop[];  /* Drop top shared across routines */
+extern char DropRight[];  /* Drop right shared across routines */
+extern char DropBottom[];  /* Drop bottom shared across routines */
+extern char MenuValue[];  /* Shared by PullDown and CountLines */
+extern int PenColor;  /* Pen color shared across routines */
+extern int FillColor;  /* Fill color shared across routines */
+extern int FillStyle;  /* Fill style shared across routines */
+extern long HostBuffer;  /* Host buffer shared across routines */
+extern char MenuTxtBlank[];  /* Display text for PullDown */
+extern long WorkBuf;  /* Working buffer used by AboutPanel */
+extern int MenuCharWidth;  /* Menu character width shared across routines */
+extern int MenuHeight;  /* Menu height shared across routines */
 extern int far bar();
 extern int far imagesize();
 extern int far line();
@@ -38,15 +38,16 @@ extern int far LimitMouse();
 extern int far ShowMouse();
 extern int far HideMouse();
 
+/* Determine the pull down. Uses HideMouse and LimitMouse. */
 int far PullDown(int menu, int item)
 {
-    int value, pos;
+    int value, pos;  /* Passed to imagesize, Current position */
     int temp;
-    long offset;
+    long offset;  /* Displacement */
     int temp2;
     int temp3;
     int temp4;
-    char far *cursor;
+    char far *cursor;  /* Result from strchr */
 
     temp4 = 0;
     HideMouse();

@@ -1,13 +1,15 @@
 /* Send a character to the printer, expanding line feeds. */
 
-extern int PrinterPort;
+extern int PrinterPort;  /* Printer port shared across routines */
 extern int far biosprint();
 
+/* Local call target for BCC. The object joiner resolves PrintError in its own module. */
 int far PrintError() { }
 
+/* Send a character to the printer, expanding line feeds. Calls PrintError. */
 int far PrintChar(int ch)
 {
-    int status;
+    int status;  /* Result from biosprint */
 
     if (ch == '\n' && !PrintChar('\r'))
         return 0;

@@ -1,13 +1,15 @@
 /* Position history. */
 
-extern long HistoryList;
-extern long HistoryHead;
-extern int HistoryRows;
-extern long HistoryPos;
+extern long HistoryList;  /* History list shared across routines */
+extern long HistoryHead;  /* History head shared across routines */
+extern int HistoryRows;  /* History rows shared across routines */
+extern long HistoryPos;  /* History position shared across routines */
 extern int far ListNext();
 
+/* Local call target for BCC. The object joiner resolves HistoryBottom in its own module. */
 int far HistoryBottom() { }
 
+/* Position history. Calls ListNext and HistoryBottom. */
 long far PositionHistory(long line)
 {
     if (!HistoryHead || ((long)HistoryRows) >= HistoryList) {

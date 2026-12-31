@@ -1,55 +1,56 @@
 /* Copy a separator key to the parent page. */
 
 typedef struct {
-    int size;
-    long root, count, first, last;
-    char spare[4];
-    int depth;
-    char reserved[8];
-    void *cache;
+    int size;  /* Storage size */
+    long root, count, first, last;  /* Root, Element count, First, Last */
+    char spare[4];  /* Spare */
+    int depth;  /* Depth */
+    char reserved[8];  /* Reserved */
+    void *cache;  /* Cache */
 } IndexFile;
 
 typedef struct {
-    void *next;
-    IndexFile *file;
-    long record;
-    int status;
-    long page;
-    int slot;
+    void *next;  /* Link to the next entry */
+    IndexFile *file;  /* File reference */
+    long record;  /* Record reference */
+    int status;  /* Operation status */
+    long page;  /* Page */
+    int slot;  /* Slot number */
 } Index;
 
 typedef struct {
-    char *text;
-    int size;
-    long record;
-    int branch;
-    long child;
+    char *text;  /* Text buffer */
+    int size;  /* Storage size */
+    long record;  /* Record reference */
+    int branch;  /* Branch */
+    long child;  /* Child page reference */
 } Key;
 
 typedef struct {
-    long child, prev, next;
-    int count, level;
+    long child, prev, next;  /* Child page reference, Link to the preceding entry, Link to the next entry */
+    int count, level;  /* Element count, Level */
     struct {
-        int offset, length;
-        long record;
+        int offset, length;  /* Displacement, Data length */
+        long record;  /* Record reference */
     } key[1];
 } Page;
 
-extern int IxError, IxErrorSite;
+extern int IxError, IxErrorSite;  /* Used together in IxAddBuffers */
 extern Page *CacheRead(void *, long);
 extern int CacheRelease(void *, Page *);
 extern int IxParent(Index *, long, long *);
 extern int IxInsertPage(Index *, Key *, long, long, int);
 extern int IxFindSlot(Index *, Key *, Page *, int *);
 
+/* Copy a separator key to the parent page. Uses IxParent and IxFindSlot. */
 int IxPromote(Index *index, long page, Page *branch, long child,
               long parent, int slot, int *position)
 {
-    long number;
-    Page *leaf;
-    int status;
-    void *cache = index->file->cache;
-    Key key;
+    long number;  /* Entry number */
+    Page *leaf;  /* Result from CacheRead */
+    int status;  /* Result from IxInsertPage */
+    void *cache = index->file->cache;  /* Passed to CacheRead */
+    Key key;  /* Base address for indexed access */
 
     if (IxParent(index, child, &number) == -1)
         return -1;

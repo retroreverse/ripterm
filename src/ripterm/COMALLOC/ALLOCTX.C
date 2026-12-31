@@ -1,8 +1,9 @@
 /* Alloc tx. */
 
-extern int PortCount;
+extern int PortCount;  /* Port count shared across routines */
 extern int far calloc();
 
+/* Allocate transmit. Calls calloc. */
 long far AllocTx(int channel, int block)
 {
     if (channel >= PortCount && channel < 35) {

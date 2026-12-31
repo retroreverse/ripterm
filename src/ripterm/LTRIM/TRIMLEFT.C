@@ -2,9 +2,10 @@
 
 extern unsigned far strlen();
 
+/* Trim left. Calls strlen. */
 long far TrimLeft(char far *text)
 {
-    int len, j;
+    int len, j;  /* Result from strlen */
 
     if (!text) {
         return 0L;

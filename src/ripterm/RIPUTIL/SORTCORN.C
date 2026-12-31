@@ -2,6 +2,7 @@
 
 extern int far SwapInt();
 
+/* Sort corners. Calls SwapInt. */
 void far SortCorners(char far *left, char far *top, char far *right, char far
     *bottom)
 {
