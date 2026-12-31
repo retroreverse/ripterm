@@ -73,7 +73,7 @@ void far AutoZmodem(void)
     SetFileOpen(OpenUpload);
     HideMouse();
     if (RecoveryOff) {
-        if (TestCarrier(ComPort) == 0x80) {
+        if (TestCarrier(ComPort) == 128) {
             if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
                                         1007, 27, 1006, 1014, 0)) < 0) {
                 RingBell();
@@ -87,7 +87,7 @@ void far AutoZmodem(void)
             }
         }
     } else {
-        if (TestCarrier(ComPort) == 0x80) {
+        if (TestCarrier(ComPort) == 128) {
             if ((status = ZmodemReceive(ComPort, XferStatus, UpdateXfer,
                                         1007, 27, 1006, 1014, 1013, 0)) < 0) {
                 RingBell();

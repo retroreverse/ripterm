@@ -40,7 +40,7 @@ void far SendGroup(char far *src)
                         InvertGroup(-1);
                         InvertButton(group);
                         ShowMouse();
-                        Message(0x175, BtngrpTxtChooseOneHilighted);
+                        Message(373, BtngrpTxtChooseOneHilighted);
                         return;
                     }
                     src += 4;

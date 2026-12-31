@@ -1,7 +1,7 @@
 /* Database open index. */
 
 typedef struct {
-    char pad[0x18];
+    char pad[24];
     char far *path;
 } DbFile;
 

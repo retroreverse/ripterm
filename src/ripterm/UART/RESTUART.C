@@ -42,7 +42,7 @@ int far RestoreUart(Uart far *uart)
     irq = FindIrq(uart->vector);
     if (irq) {
         prev = irq->first;
-        if (prev->tag != 0x40fa)
+        if (prev->tag != 16634)
             return -38;
         {
             next = prev->next;

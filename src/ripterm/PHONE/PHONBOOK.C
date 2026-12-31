@@ -119,59 +119,59 @@ void far PhoneBook(void)
                     continue;
                 }
                 switch (KeyScan) {
-                case 0x47:
+                case 71:
                     bioskey(0);
                     PhoneHome(win);
                     continue;
-                case 0x4f:
+                case 79:
                     bioskey(0);
                     PhoneEnd(win);
                     continue;
-                case 0x39:
+                case 57:
                     bioskey(0);
                     SelectRow(win, 24, TermTxt250, ClearMarks);
                     continue;
-                case 0x49:
+                case 73:
                     bioskey(0);
                     SelectRow(win, 19, TermTxt250, PhonePgUp);
                     continue;
-                case 0x51:
+                case 81:
                     bioskey(0);
                     SelectRow(win, 20, TermTxt250, PhonePgDn);
                     continue;
-                case 0x48:
+                case 72:
                     bioskey(0);
                     SelectRow(win, 17, TermTxt250, PhoneUp);
                     continue;
-                case 0x50:
+                case 80:
                     bioskey(0);
                     SelectRow(win, 18, TermTxt250, PhoneDown);
                     continue;
-                case 0x12:
+                case 18:
                     bioskey(0);
                     SelectRow(win, 11, TermTxt250, EditEntries);
                     continue;
-                case 0x25:
+                case 37:
                     bioskey(0);
                     SelectRow(win, 12, TermTxt250, EraseEntries);
                     continue;
-                case 0x1f:
+                case 31:
                     bioskey(0);
                     SelectRow(win, 13, TermTxt250, CopyEntries);
                     continue;
-                case 0x26:
+                case 38:
                     bioskey(0);
                     SelectRow(win, 14, TermTxt250, LoadDirectory);
                     continue;
-                case 0x21:
+                case 33:
                     bioskey(0);
                     SelectRow(win, 15, TermTxt250, FindEntry);
                     continue;
-                case 0x19:
+                case 25:
                     bioskey(0);
                     SelectRow(win, 16, TermTxt250, PrintDirectory);
                     continue;
-                case 0x1c:
+                case 28:
                     bioskey(0);
                     SelectRow(win, 21, TermTxt250, NULL);
                     if (!CountMarked()) {
@@ -181,7 +181,7 @@ void far PhoneBook(void)
                         goto close_dlg;
                     }
                     continue;
-                case 0x20:
+                case 32:
                     bioskey(0);
                     SelectRow(win, 21, TermTxt250, NULL);
                     if (!CountMarked()) {
@@ -191,7 +191,7 @@ void far PhoneBook(void)
                         goto close_dlg;
                     }
                     continue;
-                case 0x2e:
+                case 46:
                     bioskey(0);
                     SelectRow(win, 22, TermTxt250, NULL);
                     goto close_dlg;
@@ -211,35 +211,35 @@ void far PhoneBook(void)
                     if (CountMarked())
                         ShowMarks(win, 1);
                     continue;
-                case 0x32:
+                case 50:
                     bioskey(0);
                     SelectRow(win, 23, TermTxt250, MarkRange);
                     continue;
-                case 0x16:
+                case 22:
                     bioskey(0);
                     SelectRow(win, 24, TermTxt250, ClearMarks);
                     continue;
-                case 0x14:
+                case 20:
                     bioskey(0);
                     SelectRow(win, 25, TermTxt250, PhoneFormat);
                     continue;
-                case 0x23:
-                case 0x3b:
+                case 35:
+                case 59:
                     bioskey(0);
                     SelectRow(win, 26, TermTxt250, PhoneHelp);
                     continue;
-                case 0x78:
-                case 0x79:
-                case 0x7a:
-                case 0x7b:
-                case 0x7c:
-                case 0x7d:
-                case 0x7e:
-                case 0x7f:
-                case 0x80:
-                case 0x81:
-                    if (KeyScan >= 0x78)
-                        KeyScan -= 0x78;
+                case 120:
+                case 121:
+                case 122:
+                case 123:
+                case 124:
+                case 125:
+                case 126:
+                case 127:
+                case 128:
+                case 129:
+                    if (KeyScan >= 120)
+                        KeyScan -= 120;
                     else
                         KeyScan -= 2;
                     KeyScan++;

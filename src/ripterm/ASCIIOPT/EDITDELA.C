@@ -82,24 +82,24 @@ void far EditDelays(void)
                 }
                 if (scan) {
                     switch (scan) {
-                    case 0x18:
-                    case 0x1c:
+                    case 24:
+                    case 28:
                         btn = 0;
                         break;
-                    case 0x2e:
+                    case 46:
                         btn = 1;
                         break;
-                    case 0x26:
+                    case 38:
                         btn = 2;
                         break;
-                    case 0x1e:
+                    case 30:
                         btn = 3;
                         break;
-                    case 0x23:
-                    case 0x3b:
+                    case 35:
+                    case 59:
                         btn = 6;
                         break;
-                    case 0x30:
+                    case 48:
                         btn = 7;
                         break;
                     default:

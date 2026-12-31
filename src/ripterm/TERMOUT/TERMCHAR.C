@@ -75,8 +75,8 @@ void far TermChar(unsigned char ch)
         DrawChar(ch);
         return;
     }
-    if (ch == 0x1b) {
-        EscapeText[0] = 0x1b;
+    if (ch == 27) {
+        EscapeText[0] = 27;
         EscapeText[1] = 0;
         return;
     }
@@ -91,11 +91,11 @@ void far TermChar(unsigned char ch)
         ShowCaret();
         return;
     }
-    if (ch == 0x0d) {
+    if (ch == 13) {
         EscapeText[0] = 0;
         HideCaret();
         CursorCol = 0;
-        CaptureChar(0x0a);
+        CaptureChar(10);
         NewHistoryLine();
         if (AddCrLf) {
             CursorRow++;
@@ -144,7 +144,7 @@ void far TermChar(unsigned char ch)
         }
         return;
     }
-    if (ch == 0x0c) {
+    if (ch == 12) {
         EscapeText[0] = 0;
         HideCaret();
         CaretEnabled = 0;

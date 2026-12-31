@@ -113,7 +113,7 @@ void far AboutBox(void)
             if (scan == 0x1c || scan == 0x23 || scan == 0x18 ||
                 (!key && scan) || (scan && (shifts & 8))) {
                 switch (scan) {
-                case 0x3f:
+                case 63:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (++c1 > 15)
@@ -123,7 +123,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x58:
+                case 88:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (--c1 < 0)
@@ -133,7 +133,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x40:
+                case 64:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (++c2 > 15)
@@ -143,7 +143,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x59:
+                case 89:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (--c2 < 0)
@@ -153,7 +153,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x41:
+                case 65:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (++c3 > 15)
@@ -163,7 +163,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x5a:
+                case 90:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (--c3 < 0)
@@ -173,7 +173,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x42:
+                case 66:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (++c4 > 15)
@@ -183,7 +183,7 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x5b:
+                case 91:
                     *(char far * *)((char *)&AboutRedPtr + 2) = AboutTxtCrew;
                     bioskey(0);
                     if (--c4 < 0)
@@ -193,13 +193,13 @@ void far AboutBox(void)
                     ShowButton(win, 2, AboutOkRect);
                     ShowMouse();
                     continue;
-                case 0x18:
-                case 0x1c:
+                case 24:
+                case 28:
                     bioskey(0);
                     scan = 0;
                     break;
-                case 0x23:
-                case 0x3b:
+                case 35:
+                case 59:
                     bioskey(0);
                     scan = 1;
                     break;

@@ -46,7 +46,7 @@ int far ReadIcon(int x, int y, int mode, int clip, char far *name)
         return 0;
     }
     strupr(name);
-    if ((fd = open(name, 0x8001, 0x100)) == -1) {
+    if ((fd = open(name, 0x8001, 256)) == -1) {
         MissingIcon(x, y, IconTxtIcon, path);
         ComPort->pause(ComPort, 0);
         return 0;
@@ -61,7 +61,7 @@ int far ReadIcon(int x, int y, int mode, int clip, char far *name)
         ClipHeight += GraphTop;
         ClipReady = size;
     } else {
-        if (size <= 0x7fffU) {
+        if (size <= 32767U) {
             if (read(fd, WorkBuf, size) != size)
                 return IconError(fd, 313, IconTxtErrorReadingFile);
             putimage(x, y, WorkBuf, mode);
@@ -71,7 +71,7 @@ int far ReadIcon(int x, int y, int mode, int clip, char far *name)
             height = hdr[1] + 1;
             stride = 0;
             rows = 0;
-            while (stride < 0x7fffU)
+            while (stride < 32767U)
                 stride = IconStride(++rows, hdr);
             stride = IconStride(--rows, hdr);
             movmem(hdr, WorkBuf, 4);

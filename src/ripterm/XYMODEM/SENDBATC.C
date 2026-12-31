@@ -5,7 +5,7 @@
 typedef struct {
     int (far *nextFile)(void far *ctx);
     char pad1[8];
-    char fileName[0x80];
+    char fileName[128];
     long fileSize;
     long fileTime;
 } BatchContext;
@@ -16,7 +16,7 @@ typedef struct {
     long sent;
     char pad1[4];
     long total;
-    char pad2[0x0c];
+    char pad2[12];
     char far *buf;
     void far *handle;
     char pad3[8];
@@ -29,7 +29,7 @@ typedef struct {
     int blockErrs;
     int pad4b;
     char stripPath;
-    char pad5[0x16];
+    char pad5[22];
 } XferState;
 
 #pragma option -a.

@@ -59,7 +59,7 @@ int far DoDialog(Window far *win, int mx, int my, int count,
     byMouse = 0;
     if (ButtonKey(count, buttons) || DefaultButton(count, buttons)) {
         scan = bioskey(1) >> 8;
-        if (scan == 0x3b)
+        if (scan == 59)
             return -1;
     } else {
         scan = 0;

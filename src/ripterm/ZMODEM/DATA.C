@@ -28,7 +28,7 @@ char ZFmtSendfileFrameTypeD[24] = "SendFile: frame type %d";
 char ZTxtNone[7] = "<none>";
 char ZTxtGetfilenameSending[27] = "GetFileName: sending RINIT";
 ZOptions ZGetFileNameData = {               /* full duplex, CRC-32 */
-    {0, 0, 0, 0x27}, 0
+    {0, 0, 0, 39}, 0
 };
 char ZTxtGetfilenameErrorSe[33] = "GetFileName: Error sending RINIT";
 char ZTxtGetfilenameGoodZsi[25] = "GetFileName: good ZSINIT";

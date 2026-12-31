@@ -198,7 +198,7 @@ int FileType(void)              /* 1 = Telix, 2 = TeleMate, 0 = neither */
         SysError("Unable to analyze the Header of file %s", InName);
         Quit(31);
     }
-    else if (TelixHdr.id == 0x2e2b291aL)
+    else if (TelixHdr.id == 774580506L)
         return 1;
     else if (fseek(InFile, 0L, SEEK_SET)) {
         SysError("Cannot seek to beginning of file %s", InName);

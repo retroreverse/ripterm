@@ -3,9 +3,9 @@
 #pragma option -a-
 
 typedef struct {
-    char pad1[0x0a];
+    char pad1[10];
     int status;
-    char pad2[0x5e];
+    char pad2[94];
     void (far *setFlow)(void far *port, int enable);
 } PortRec;
 
@@ -13,7 +13,7 @@ typedef struct {
     char pad1[8];
     long blocks;
     long pos;
-    char pad2[0x10];
+    char pad2[16];
     void far *buf;
     void far *fp;
     PortRec far *port;
@@ -23,7 +23,7 @@ typedef struct {
     char pad4[8];
     int totalErrs;
     int blockErrs;
-    char pad5[0x17];
+    char pad5[23];
     int flowCtrl;
 } ZState;
 
@@ -126,8 +126,8 @@ void far ZReadFileData(ZState far *state)
                     XferLog(state, ZFmtReadfiledataReadLd, state->pos);
                     state->pos += state->count;
                     switch (res) {
-                    case 0x6a:
-                    case 0x6b:
+                    case 106:
+                    case 107:
                         XferLog(state, ZTxtSendingZack);
                         ZSendPosition(state, 3);
                         break;

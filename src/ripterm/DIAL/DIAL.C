@@ -12,26 +12,26 @@ typedef struct {
 } WinRect;
 
 typedef struct {
-    char pad1[0x12];
+    char pad1[18];
     int (far *readChar)(void far *port);
     int (far *rxCount)(void far *port);
     char pad2[4];
     void (far *closePort)(void far *port);
     void (far *setParams)(void far *port, long baud, char parity,
                           int dataBits, int stopBits);
-    char pad3[0x0c];
+    char pad3[12];
     void (far *setDtr)(void far *port, int state);
 } PortRec;
 
 typedef struct {
-    char name[0x19];
-    char number[0x19];
+    char name[25];
+    char number[25];
     int port;
     long baud;
     char dataBits;
     char stopBits;
     char parity;
-    char pad[0x15];
+    char pad[21];
     char hasNumber;
 } PhoneRec;
 
@@ -169,13 +169,13 @@ void far Dial(PhoneRec far *entry, int index)
     DialValue11 = winRight = winX + win->width - 1;
     DialValue12 = winBottom = winY + win->height - 1;
     if (index >= 0) {
-        DialCtrl = 0x42;
-        DialCancelRect = 0xd9;
-        DialDeleteRect = 0x16c;
+        DialCtrl = 66;
+        DialCancelRect = 217;
+        DialDeleteRect = 364;
         btnCount = 5;
     } else {
-        DialCtrl = 0x67;
-        DialCancelRect = 0x126;
+        DialCtrl = 103;
+        DialCancelRect = 294;
         btnCount = 4;
     }
     RaisedBox(win->left + 12, win->top + 9,
@@ -245,10 +245,10 @@ redial:
             strftime(DialBuf, 80, DialFmtX, localtime(&DialValue21));
             DialValue23 = DialValue21;
             DialValue14 = DialValue15 - (int)(DialValue21 - DialValue19);
-            DialText(DialX + 0x10f, DialY + 0x34, DialX + 0x155,
-                     DialY + 0x40, DialBuf);
-            DialText(DialX + 0x1a3, DialY + 0x34, DialX + 0x1ce,
-                     DialY + 0x40, Format(DialFmtD, DialValue14));
+            DialText(DialX + 271, DialY + 52, DialX + 341,
+                     DialY + 64, DialBuf);
+            DialText(DialX + 419, DialY + 52, DialX + 462,
+                     DialY + 64, Format(DialFmtD, DialValue14));
             ShowMouse();
             if (DialValue14 <= 0) {
                 SendControl(FoldReply(DialTxtM));
@@ -299,7 +299,7 @@ redial:
             goto finish;
         }
         if ((KeyCode = ComPort->readChar(ComPort)) > 0) {
-            if (KeyCode == 0x0c) {
+            if (KeyCode == 12) {
                 reply[0] = 0;
                 DialValue24 = 0;
             } else if (KeyCode == 0x0a || KeyCode == 0x0d) {
@@ -340,7 +340,7 @@ redial:
                 delay(25);
                 while (!gotEol && ComPort->rxCount(ComPort) > 0) {
                     if ((KeyCode = ComPort->readChar(ComPort)) > 0) {
-                        if (KeyCode == 0x0c) {
+                        if (KeyCode == 12) {
                             gotEol = 1;
                         } else if (KeyCode == 0x0a || KeyCode == 0x0d) {
                             gotEol = 1;
@@ -476,21 +476,21 @@ redial:
                 goto finish;
             }
             KeyCode = KeyCode >> 8;
-            if (KeyCode == 0x48) {
+            if (KeyCode == 72) {
                 bioskey(0);
                 if (++DialValue15 > 99)
                     DialValue15 = 99;
-            } else if (KeyCode == 0x50) {
+            } else if (KeyCode == 80) {
                 bioskey(0);
                 if (--DialValue15 <= 0)
                     DialValue15 = 0;
             }
-            if (KeyCode == 0x3b) {
+            if (KeyCode == 59) {
                 bioskey(0);
                 ShowHelp(10);
                 goto poll_mouse;
             }
-            if (KeyCode == 0x39) {
+            if (KeyCode == 57) {
                 bioskey(0);
                 HideMouse();
                 DialMessage(DialTxtReDialing);

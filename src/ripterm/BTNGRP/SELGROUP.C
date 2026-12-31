@@ -48,7 +48,7 @@ char far * far SelectGroup(char far *text, int count, int far *groups)
                 InvertGroup(-1);
                 InvertButton(group);
                 ShowMouse();
-                Message(0x175, BtngrpTxtChooseOneHilighted);
+                Message(373, BtngrpTxtChooseOneHilighted);
                 return 0;
             }
             continue;
@@ -75,7 +75,7 @@ char far * far SelectGroup(char far *text, int count, int far *groups)
                             InvertGroup(-1);
                             InvertButton(group);
                             ShowMouse();
-                            Message(0x175, BtngrpTxtChooseOneHilighted);
+                            Message(373, BtngrpTxtChooseOneHilighted);
                             return 0;
                         }
                         src += 4;

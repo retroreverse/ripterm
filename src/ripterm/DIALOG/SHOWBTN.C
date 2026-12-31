@@ -110,7 +110,7 @@ void far ShowButton(Window far *win, int index, DlgButton far *buttons)
                 buttons[index].label[0] != 0 && HotlabelValue &&
                 HotlabelValue2) {
                 setcolor(8);
-                setlinestyle(4, 0xaaaaU, 1);
+                setlinestyle(4, 43690U, 1);
                 if (buttons[index].face == 0) {
                     rectangle(HotlabelValue - 4, by + 5,
                               HotlabelValue2 + 1, ry - 5);

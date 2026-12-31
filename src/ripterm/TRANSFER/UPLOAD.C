@@ -101,7 +101,7 @@ void far Upload(void)
     }
     farfree(probe);
     HideMouse();
-    if (TestCarrier(ComPort) == 0x80) {
+    if (TestCarrier(ComPort) == 128) {
         switch (proto) {
         case 1:
             if ((status = XSend(ComPort, TransferBuf, XferStatus,

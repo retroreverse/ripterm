@@ -245,27 +245,27 @@ void far InitTerminal(int argc, char far * far *argv)
         ErrorBox(StartupTxtInsufficientMemory2);
         Quit(99);
     }
-    if ((EscapeBuf = ClearAlloc(0x28)) == 0)
+    if ((EscapeBuf = ClearAlloc(40)) == 0)
         Quit(99);
-    if ((EscapeText = ClearAlloc(0x50)) == 0)
+    if ((EscapeText = ClearAlloc(80)) == 0)
         Quit(99);
-    if ((EscapeState = ClearAlloc(0x50)) == 0)
+    if ((EscapeState = ClearAlloc(80)) == 0)
         Quit(99);
-    if ((RipArgs = ClearAlloc(0x400)) == 0)
+    if ((RipArgs = ClearAlloc(1024)) == 0)
         Quit(99);
-    if ((RipText = ClearAlloc(0x400)) == 0)
+    if ((RipText = ClearAlloc(1024)) == 0)
         Quit(99);
-    if ((Buttons = ClearAlloc(0x2400)) == 0)
+    if ((Buttons = ClearAlloc(9216)) == 0)
         Quit(99);
-    if ((CaptureBuf = ClearAlloc(0x3d)) == 0)
+    if ((CaptureBuf = ClearAlloc(61)) == 0)
         Quit(99);
-    if ((TransferBuf = ClearAlloc(0x400)) == 0)
+    if ((TransferBuf = ClearAlloc(1024)) == 0)
         Quit(99);
-    if ((InitBuf = ClearAlloc(0x101)) == 0)
+    if ((InitBuf = ClearAlloc(257)) == 0)
         Quit(99);
-    if ((RipBuffer = ClearAlloc(0x1000)) == 0)
+    if ((RipBuffer = ClearAlloc(4096)) == 0)
         Quit(99);
-    setmem(ButtonText, 0x90, 0);
+    setmem(ButtonText, 144, 0);
     if ((idx = InitBuffers()) > 0)
         Quit(idx);
     if (idx < 0) {
@@ -289,7 +289,7 @@ void far InitTerminal(int argc, char far * far *argv)
     EditMetrics();
     HideMouse();
     MouseEnabled = 0;
-    setmem(Buttons, 0x2400, 0);
+    setmem(Buttons, 9216, 0);
     OpenVariables();
     WaitTitle();
     StatusFlag2 = 0;
@@ -307,10 +307,10 @@ void far InitTerminal(int argc, char far * far *argv)
     Setup->status = DefaultStatus;
     Setup->hotKeys = !HotKeysOff;
     if (HotKeysOff) {
-        ClearShift(0x10);
+        ClearShift(16);
         Setup->hotKeys = 0;
     } else {
-        SetShift(0x10);
+        SetShift(16);
         Setup->hotKeys = 1;
     }
     bioskey(1);

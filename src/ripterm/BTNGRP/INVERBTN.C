@@ -5,7 +5,7 @@ typedef struct {
     unsigned int flags;
     char mid[6];
     int group;
-    char tail[0x36];
+    char tail[54];
 } RipButton;
 
 extern RipButton far *Buttons;

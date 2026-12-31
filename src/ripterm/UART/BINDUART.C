@@ -34,7 +34,7 @@ int far BindUart(Port far *port, long baud, char parity, int bits, int stops)
     int number, result;
     Uart far *uart = port->uart;
 
-    uart->tag = 0x40fa;
+    uart->tag = 16634;
     number = port->number;
     uart->status = 0;
     uart->mask = 0;

@@ -104,7 +104,7 @@ void far Download(void)
     farfree(probe);
     SetFileOpen(OpenUpload);
     HideMouse();
-    if (TestCarrier(ComPort) == 0x80) {
+    if (TestCarrier(ComPort) == 128) {
         switch (proto) {
         case 1:
             if ((status = XReceive(ComPort, TransferBuf, XferStatus,

@@ -151,18 +151,18 @@ void far ShowHelp(register int topic)
             btnCount = 3;
         }
         if (btnCount == 3) {
-            HelpContentsRect = 0x65;
-            HelpCancelRect = 0x112;
-            HelpBackRect = 0x1c1;
+            HelpContentsRect = 101;
+            HelpCancelRect = 274;
+            HelpBackRect = 449;
         } else {
-            HelpContentsRect = 0x9e;
-            HelpCancelRect = 0x186;
+            HelpContentsRect = 158;
+            HelpCancelRect = 390;
         }
         FreeLinks();
         if (topic == 0)
             break;
         if (HelpBuf->count <= topic) {
-            Message(0x147, HelpFmtCantViewHelpScreen, topic);
+            Message(327, HelpFmtCantViewHelpScreen, topic);
             goto cleanup;
         }
         if (firstOpen) {
@@ -392,7 +392,7 @@ void far ShowHelp(register int topic)
                             break;
                         goto zoom_out;
                     }
-                    Message(0x14a, HelpFmtItemDOutRange, cur);
+                    Message(330, HelpFmtItemDOutRange, cur);
                     KeyClick();
                 } else if ((key >> 8) == 0x18) {
                     bioskey(0);
@@ -444,7 +444,7 @@ void far ShowHelp(register int topic)
                                     goto next_topic;
                                 goto zoom_out;
                             }
-                            Message(0x148, HelpFmtItemDDoesNotExist,
+                            Message(328, HelpFmtItemDDoesNotExist,
                                     linkIdx);
                             KeyClick();
                             break;

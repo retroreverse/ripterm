@@ -96,60 +96,60 @@ int far EditEntry(void far *unused, void far *entry)
             }
             if ((!KeyCode && KeyScan) || (KeyScan && (ShiftState & 8))) {
                 switch (KeyScan) {
-                case 0x18:
+                case 24:
                     bioskey(0);
                     canceled = 0;
                     goto close_dlg;
-                case 0x10:
+                case 16:
                     bioskey(0);
                     canceled = 1;
                     goto close_dlg;
-                case 0x23:
-                case 0x3b:
+                case 35:
+                case 59:
                     bioskey(0);
                     ShowHelp(521);
                     continue;
-                case 0x31:
+                case 49:
                     bioskey(0);
                     btn = 3;
                     break;
-                case 0x19:
+                case 25:
                     bioskey(0);
                     btn = 4;
                     break;
-                case 0x17:
+                case 23:
                     bioskey(0);
                     btn = 5;
                     break;
-                case 0x2e:
+                case 46:
                     bioskey(0);
                     btn = 9;
                     break;
-                case 0x30:
+                case 48:
                     bioskey(0);
                     btn = 10;
                     break;
-                case 0x20:
+                case 32:
                     bioskey(0);
                     btn = 11;
                     break;
-                case 0x1e:
+                case 30:
                     bioskey(0);
                     btn = 12;
                     break;
-                case 0x1f:
+                case 31:
                     bioskey(0);
                     btn = 13;
                     break;
-                case 0x2d:
+                case 45:
                     bioskey(0);
                     btn = 14;
                     break;
-                case 0x16:
+                case 22:
                     bioskey(0);
                     btn = 15;
                     break;
-                case 0x12:
+                case 18:
                     bioskey(0);
                     btn = 23;
                     break;
